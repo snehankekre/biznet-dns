@@ -1,0 +1,30 @@
+# lines per hour, Dec 17
+sh: uniq: not found
+# non-wifi lines Dec 17 before 21:31
+Dec 17 04:48:14 ntp: start NTP update
+Dec 17 05:56:22 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7738)]update_enable : 1 , update_time : 5:56
+Dec 17 05:56:22 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7826)]do webs_update
+Dec 17 05:56:32 kernel: _nvram_free: 32169(firmware_check_) nvram_idx(1 / 2)
+Dec 17 05:56:32 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7844)]retrieve firmware information
+Dec 17 05:56:32 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7859)]fimrware update check first time
+Dec 17 05:56:32 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7890)]no need to upgrade firmware
+Dec 17 11:09:03 kernel: WiFi@C03L1,CmdExtStaRecUpdateRsp() 1751: BUG::EID(0x25), CmdResult.u4Status = 0x10003
+Dec 17 11:09:03 kernel: CmdExtStaRecUpdate:(FW Ret = 0x10003 retry=3)
+Dec 17 16:48:12 ntp: start NTP update
+# May 5 2018 (pre-NTP boot clock) lines
+358
+May  5 13:05:27 avahi-daemon[1369]: WARNING: No NSS support for mDNS detected, consider installing nss-mdns!
+May  5 13:05:34 wan: finish adding multi routes
+May  5 13:05:35 wan_up: Restart DDNS
+May  5 13:05:41 WAN(0) Connection: WAN(0) was restored (1000).
+# stubby/dnsmasq/WAN anywhere
+Dec 16 16:48:16 ntp: start NTP update
+Dec 17 04:48:14 ntp: start NTP update
+Dec 17 16:48:12 ntp: start NTP update
+May  5 13:05:35 wan_up: Restart DDNS
+May  5 13:05:35 dhcp client: bound 192.168.18.79/255.255.255.0 via 192.168.18.1 for 3600 seconds.
+May  5 13:05:43 ntp: start NTP update
+Dec 17 21:35:15 rc_service: ntp 1903:notify_rc restart_stubby
+Dec 17 21:59:24 rc_service: service 4696:notify_rc restart_dnsmasq
+Dec 17 22:00:08 rc_service: service 4788:notify_rc restart_stubby
+Dec 17 22:09:32 rc_service: service 5648:notify_rc restart_stubby

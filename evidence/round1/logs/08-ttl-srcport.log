@@ -1,0 +1,47 @@
+=== 2026-12-17 22:14:56 WITA ===
+$ for n in google.com github.com o-o.myaddr.l.google.com; do echo "## $n"; echo -n " udp@8.8.8.8: "; dig +noall +answer $n @8.8.8.8 | awk "{print \$2}" | head -1; echo -n " tcp@8.8.8.8: "; dig +tcp +noall +answer $n @8.8.8.8 | awk "{print \$2}" | head -1; done
+## google.com
+ udp@8.8.8.8: 1558
+ tcp@8.8.8.8: 300
+## github.com
+ udp@8.8.8.8: 3588
+ tcp@8.8.8.8: 60
+## o-o.myaddr.l.google.com
+ udp@8.8.8.8:  tcp@8.8.8.8: [exit 0]
+
+=== 2026-12-17 22:14:58 WITA ===
+$ N=ttl-$(date +%s).example.org; for i in 1 2 3; do dig +noall +answer +comments $N @8.8.8.8 | grep -E "status|SOA"; done; dig +noall +authority $N @8.8.8.8; dig +tcp +noall +authority $N @8.8.8.8
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 11211
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7616
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52333
+example.org.		3600	IN	SOA	katelyn.ns.cloudflare.com. dns.cloudflare.com. 2422149896 10000 2400 604800 1800
+example.org.		1800	IN	SOA	katelyn.ns.cloudflare.com. dns.cloudflare.com. 2422149896 10000 2400 604800 1800
+[exit 0]
+
+=== 2026-12-17 22:14:58 WITA ===
+$ for p in 53 123 5353 40000 61000; do echo -n "srcport $p: "; dig -b 192.168.50.205#$p +time=2 +tries=1 +short CH TXT hostname.bind @8.8.8.8 2>&1 | head -1; done
+srcport 53: dig: isc_socket_bind: permission denied
+srcport 123: dig: isc_socket_bind: permission denied
+srcport 5353: "dns-btv-redirect"
+srcport 40000: "dns-btv-redirect"
+srcport 61000: "dns-btv-redirect"
+[exit 0]
+
+=== 2026-12-17 22:14:59 WITA ===
+$ for p in 5353 54 443 853; do echo -n "udp dst 8.8.8.8:$p: "; dig -p $p +time=2 +tries=1 +short CH TXT hostname.bind @8.8.8.8 2>&1 | head -1; done
+udp dst 8.8.8.8:5353: ;; connection timed out; no servers could be reached
+udp dst 8.8.8.8:54: ;; connection timed out; no servers could be reached
+udp dst 8.8.8.8:443: ;; connection timed out; no servers could be reached
+udp dst 8.8.8.8:853: ;; connection timed out; no servers could be reached
+[exit 0]
+
+=== 2026-12-17 22:15:07 WITA ===
+$ echo -n "no-EDNS: "; dig +noedns +time=2 +tries=1 example.com @8.8.8.8 | grep -E "flags:|EDNS" | tr "
+" " "; echo; echo -n "EDNS bufsize 4096: "; dig +bufsize=4096 +time=2 +tries=1 example.com @8.8.8.8 | grep -E "EDNS" ; echo -n "EDNS version 1: "; dig +edns=1 +noednsneg +time=2 +tries=1 example.com @8.8.8.8 | grep -E "status|EDNS" | tr "
+" " "; echo; echo -n "ECS sent: "; dig +subnet=1.2.3.0/24 +time=2 +tries=1 TXT o-o.myaddr.l.google.com @8.8.8.8 +short
+no-EDNS: ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0 
+EDNS bufsize 4096: ; EDNS: version: 0, flags:; udp: 1232
+EDNS version 1: ;; ->>HEADER<<- opcode: QUERY, status: BADVERS, id: 9180 ; EDNS: version: 0, flags:; udp: 1232 
+ECS sent: "2404:8000:11:2:250:56ff:fe88:859e"
+[exit 0]
+

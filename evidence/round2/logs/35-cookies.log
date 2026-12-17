@@ -1,0 +1,32 @@
+=== 2026-12-17 22:45:26 WITA ===
+$ ../venv/bin/python edns.py cookie 8.8.8.8
+udp 8.8.8.8: NOERROR flags=QR RD RA client_cookie=8b24b4657388f9ea reply_options=[]
+tcp 8.8.8.8: NOERROR flags=QR RD RA client_cookie=8b24b4657388f9ea reply_options=[]
+[exit 0]
+
+=== 2026-12-17 22:45:26 WITA ===
+$ ../venv/bin/python edns.py cookie 1.1.1.1
+udp 1.1.1.1: NOERROR flags=QR RD RA client_cookie=a9a35378fcd70a7c reply_options=[]
+tcp 1.1.1.1: NOERROR flags=QR RD RA client_cookie=a9a35378fcd70a7c reply_options=[]
+[exit 0]
+
+=== 2026-12-17 22:45:27 WITA ===
+$ ../venv/bin/python edns.py cookie 192.0.2.1
+udp 192.0.2.1: NOERROR flags=QR RD RA client_cookie=5aae2aec1fe0fb8e reply_options=[]
+tcp 192.0.2.1: ERROR Timeout The DNS operation timed out.
+[exit 0]
+
+=== 2026-12-17 22:45:30 WITA ===
+$ dig +ignore +ednsopt=10:0102030405060708 example.com @8.8.8.8 | grep -E 'OPT|EDNS|COOKIE|10:'
+; <<>> DiG 9.10.6 <<>> +ignore +ednsopt=10:0102030405060708 example.com @8.8.8.8
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+[exit 0]
+
+=== 2026-12-17 22:45:30 WITA ===
+$ dig +tcp +ednsopt=10:0102030405060708 example.com @8.8.8.8 | grep -E 'OPT|EDNS|COOKIE|10:'
+; <<>> DiG 9.10.6 <<>> +tcp +ednsopt=10:0102030405060708 example.com @8.8.8.8
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+[exit 0]
+

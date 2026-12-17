@@ -1,0 +1,62 @@
+=== 2026-12-17 22:11:35 WITA ===
+$ ~/biznet-dns-investigation/round1/scope.sh
+8.8.8.8           Google-DNS                                   udp NOERROR   flags=[qr rd ra] ans=3600/104.20.23.154 3600/172.66.147.243  t=32ms
+8.8.8.8           Google-DNS                                   tcp NOERROR   flags=[qr rd ra ad] ans=300/104.20.23.154 300/172.66.147.243  t=38ms
+1.1.1.1           Cloudflare-DNS                               udp NOERROR   flags=[qr rd ra] ans=3600/104.20.23.154 3600/172.66.147.243  t=21ms
+1.1.1.1           Cloudflare-DNS                               tcp NOERROR   flags=[qr rd ra ad] ans=53/104.20.23.154 53/172.66.147.243  t=21ms
+9.9.9.9           Quad9                                        udp NOERROR   flags=[qr rd ra] ans=3599/172.66.147.243 3599/104.20.23.154  t=21ms
+9.9.9.9           Quad9                                        tcp NOERROR   flags=[qr rd ra ad] ans=180/172.66.147.243 180/104.20.23.154  t=21ms
+94.140.14.14      AdGuard                                      udp NOERROR   flags=[qr rd ra] ans=3599/104.20.23.154 3599/172.66.147.243  t=33ms
+94.140.14.14      AdGuard                                      tcp NOERROR   flags=[qr rd ra ad] ans=60/172.66.147.243 60/104.20.23.154  t=33ms
+208.67.222.222    OpenDNS                                      udp NOERROR   flags=[qr rd ra] ans=3599/104.20.23.154 3599/172.66.147.243  t=33ms
+208.67.222.222    OpenDNS                                      tcp NOERROR   flags=[qr rd ra ad] ans=139/104.20.23.154 139/172.66.147.243  t=31ms
+76.76.2.0         ControlD                                     udp NOERROR   flags=[qr rd ra] ans=3599/172.66.147.243 3599/104.20.23.154  t=33ms
+76.76.2.0         ControlD                                     tcp NOERROR   flags=[qr rd ra ad] ans=296/172.66.147.243 296/104.20.23.154  t=34ms
+45.90.28.0        NextDNS                                      udp NOERROR   flags=[qr rd ra] ans=3599/172.66.147.243 3599/104.20.23.154  t=33ms
+45.90.28.0        NextDNS                                      tcp NOERROR   flags=[qr rd ra ad] ans=204/172.66.147.243 204/104.20.23.154  t=33ms
+194.242.2.2       Mullvad-DNS                                  udp NO-REPLY(timed out) flags=[] ans= t=ms
+194.242.2.2       Mullvad-DNS                                  tcp NO-REPLY(timed out) flags=[] ans= t=ms
+198.41.0.4        a.root-servers.net(authoritative-only)       udp NOERROR   flags=[qr rd ra] ans=3595/104.20.23.154 3595/172.66.147.243  t=33ms
+198.41.0.4        a.root-servers.net(authoritative-only)       tcp NOERROR   flags=[qr rd] ans= t=307ms
+216.239.32.10     ns1.google.com(authoritative-only)           udp NOERROR   flags=[qr rd ra] ans=3594/104.20.23.154 3594/172.66.147.243  t=33ms
+216.239.32.10     ns1.google.com(authoritative-only)           tcp REFUSED   flags=[qr rd] ans= t=33ms
+192.5.6.30        a.gtld-servers.net(authoritative-only)       udp NOERROR   flags=[qr rd ra] ans=3594/104.20.23.154 3594/172.66.147.243  t=34ms
+192.5.6.30        a.gtld-servers.net(authoritative-only)       tcp NOERROR   flags=[qr rd] ans= t=306ms
+151.101.1.140     Fastly-web                                   udp NOERROR   flags=[qr rd ra] ans=3593/172.66.147.243 3593/104.20.23.154  t=33ms
+151.101.1.140     Fastly-web                                   tcp NO-REPLY(timed out) flags=[] ans= t=ms
+17.253.144.10     Apple-web                                    udp NOERROR   flags=[qr rd ra] ans=3591/104.20.23.154 3591/172.66.147.243  t=32ms
+17.253.144.10     Apple-web                                    tcp NO-REPLY(timed out) flags=[] ans= t=ms
+23.192.228.80     Akamai-web                                   udp NOERROR   flags=[qr rd ra] ans=3589/172.66.147.243 3589/104.20.23.154  t=32ms
+23.192.228.80     Akamai-web                                   tcp NO-REPLY(timed out) flags=[] ans= t=ms
+140.82.112.3      GitHub-web                                   udp NOERROR   flags=[qr rd ra] ans=3587/172.66.147.243 3587/104.20.23.154  t=32ms
+140.82.112.3      GitHub-web                                   tcp NO-REPLY(timed out) flags=[] ans= t=ms
+13.107.42.14      Microsoft-web                                udp NOERROR   flags=[qr rd ra] ans=3585/172.66.147.243 3585/104.20.23.154  t=33ms
+13.107.42.14      Microsoft-web                                tcp NO-REPLY(refused) flags=[] ans= t=ms
+112.78.100.100    Biznet-customer-range                        udp NO-REPLY(timed out) flags=[] ans= t=ms
+112.78.100.100    Biznet-customer-range                        tcp NO-REPLY(timed out) flags=[] ans= t=ms
+182.253.187.117   Biznet-router-hop                            udp NOERROR   flags=[qr rd ra] ans=3581/104.20.23.154 3581/172.66.147.243  t=32ms
+182.253.187.117   Biznet-router-hop                            tcp NO-REPLY(timed out) flags=[] ans= t=ms
+85.214.132.117    Germany-Strato                               udp NOERROR   flags=[qr rd ra] ans=3579/172.66.147.243 3579/104.20.23.154  t=32ms
+85.214.132.117    Germany-Strato                               tcp NO-REPLY(timed out) flags=[] ans= t=ms
+133.130.96.1      Japan-GMO                                    udp NOERROR   flags=[qr rd ra] ans=3577/172.66.147.243 3577/104.20.23.154  t=32ms
+133.130.96.1      Japan-GMO                                    tcp NO-REPLY(refused) flags=[] ans= t=ms
+200.160.2.3       Brazil-NICbr                                 udp NOERROR   flags=[qr rd ra] ans=3576/172.66.147.243 3576/104.20.23.154  t=33ms
+200.160.2.3       Brazil-NICbr                                 tcp NO-REPLY(timed out) flags=[] ans= t=ms
+1.2.3.4           APNIC-research(unannounced)                  udp NO-REPLY(timed out) flags=[] ans= t=ms
+1.2.3.4           APNIC-research(unannounced)                  tcp NO-REPLY(timed out) flags=[] ans= t=ms
+192.0.2.1         TEST-NET-1(bogon)                            udp NOERROR   flags=[qr rd ra] ans=3570/104.20.23.154 3570/172.66.147.243  t=21ms
+192.0.2.1         TEST-NET-1(bogon)                            tcp NO-REPLY(timed out) flags=[] ans= t=ms
+198.51.100.1      TEST-NET-2(bogon)                            udp NO-REPLY(timed out) flags=[] ans= t=ms
+198.51.100.1      TEST-NET-2(bogon)                            tcp NO-REPLY(timed out) flags=[] ans= t=ms
+203.0.113.1       TEST-NET-3(bogon)                            udp NO-REPLY(timed out) flags=[] ans= t=ms
+203.0.113.1       TEST-NET-3(bogon)                            tcp NO-REPLY(timed out) flags=[] ans= t=ms
+10.255.255.1      RFC1918(bogon)                               udp NO-REPLY(timed out) flags=[] ans= t=ms
+10.255.255.1      RFC1918(bogon)                               tcp NO-REPLY(timed out) flags=[] ans= t=ms
+100.64.0.1        CGNAT(bogon)                                 udp NO-REPLY(timed out) flags=[] ans= t=ms
+100.64.0.1        CGNAT(bogon)                                 tcp NO-REPLY(timed out) flags=[] ans= t=ms
+240.0.0.1         Class-E(bogon)                               udp NO-REPLY(timed out) flags=[] ans= t=ms
+240.0.0.1         Class-E(bogon)                               tcp NO-REPLY(timed out) flags=[] ans= t=ms
+192.168.18.1      Biznet-ONT                                   udp NOERROR   flags=[qr rd ra] ans=30/172.66.147.243 30/104.20.23.154  t=7ms
+192.168.18.1      Biznet-ONT                                   tcp NOERROR   flags=[qr rd ra] ans=30/104.20.23.154 30/172.66.147.243  t=6ms
+[exit 0]
+

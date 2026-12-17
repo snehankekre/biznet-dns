@@ -1,0 +1,80 @@
+=== 2026-12-17 22:49:25 WITA ===
+$ ../venv/bin/python quic.py h3 104.20.23.154 example.org vimeo.com pornhub.com xvideos.com bet365.com thepiratebay.org 1337x.to stake.com
+QUIC h3 104.20.23.154:443 SNI=example.org: handshake ok 46ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=vimeo.com: handshake ok 42ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=pornhub.com: FAIL ConnectionError  after 444ms
+QUIC h3 104.20.23.154:443 SNI=xvideos.com: handshake ok 44ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=bet365.com: FAIL ConnectionError  after 421ms
+QUIC h3 104.20.23.154:443 SNI=thepiratebay.org: handshake ok 41ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=1337x.to: handshake ok 45ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=stake.com: handshake ok 42ms alpn=h3
+[exit 0]
+
+=== 2026-12-17 22:49:29 WITA ===
+$ ../venv/bin/python quic.py h3 162.159.138.60 vimeo.com
+QUIC h3 162.159.138.60:443 SNI=vimeo.com: handshake ok 27ms alpn=h3
+[exit 0]
+
+=== 2026-12-17 22:49:29 WITA ===
+$ ../venv/bin/python quic.py h3 172.64.150.27 stake.com
+QUIC h3 172.64.150.27:443 SNI=stake.com: handshake ok 41ms alpn=h3
+[exit 0]
+
+=== 2026-12-17 22:49:30 WITA ===
+$ ../venv/bin/python quic.py h3 66.254.114.41 pornhub.com
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 66.254.114.41:443 SNI=pornhub.com: FAIL TimeoutError  after 6603ms
+[exit 0]
+
+=== 2026-12-17 22:50:01 WITA ===
+$ ../venv/bin/python quic.py h3 104.20.23.154 xvideos.com bet365.com pornhub.com www.bet365.com nyaa.si example.org
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=xvideos.com: FAIL TimeoutError  after 6604ms
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=bet365.com: FAIL TimeoutError  after 6603ms
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=pornhub.com: FAIL TimeoutError  after 6603ms
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=www.bet365.com: FAIL TimeoutError  after 6604ms
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=nyaa.si: FAIL TimeoutError  after 6603ms
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+QUIC h3 104.20.23.154:443 SNI=example.org: FAIL TimeoutError  after 6603ms
+[exit 0]
+
+=== 2026-12-17 22:50:41 WITA ===
+$ curl -sI -m 8 https://www.bet365.com/ --resolve www.bet365.com:443:104.20.23.154 | grep -iE '^(HTTP|alt-svc|server)'
+HTTP/2 403 
+server: cloudflare
+[exit 0]
+
+=== 2026-12-17 22:50:41 WITA ===
+$ curl -s -m 5 -H 'accept: application/dns-json' 'https://1.1.1.1/dns-query?name=bet365.com&type=HTTPS'; echo; curl -s -m 5 -H 'accept: application/dns-json' 'https://1.1.1.1/dns-query?name=www.bet365.com&type=A'
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"bet365.com","type":65}],"Authority":[{"name":"bet365.com","type":6,"TTL":21600,"data":"a1.uberns.com. td.bet365.com. 2026121703 3600 600 2419200 21600"}]}
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"www.bet365.com","type":1}],"Answer":[{"name":"www.bet365.com","type":5,"TTL":3501,"data":"www.bet365.com.cdn.cloudflare.net."},{"name":"www.bet365.com.cdn.cloudflare.net","type":1,"TTL":201,"data":"172.64.155.195"},{"name":"www.bet365.com.cdn.cloudflare.net","type":1,"TTL":201,"data":"104.18.32.61"}]}[exit 0]
+
+NOTE: the 22:50:01 run above is void: with wait_connected=False aioquic never sent the Initial (6 packets in capture, none from the server). Fixed by calling transmit().
+=== 2026-12-17 22:50:53 WITA ===
+$ ../venv/bin/python quic.py h3 104.20.23.154 xvideos.com bet365.com pornhub.com www.bet365.com nyaa.si example.org
+QUIC h3 104.20.23.154:443 SNI=xvideos.com: handshake ok 45ms alpn=h3
+QUIC h3 104.20.23.154:443 SNI=bet365.com: FAIL closed after 392ms: error_code=0x128 frame_type=0 reason=''
+QUIC h3 104.20.23.154:443 SNI=pornhub.com: FAIL closed after 389ms: error_code=0x128 frame_type=0 reason=''
+QUIC h3 104.20.23.154:443 SNI=www.bet365.com: FAIL closed after 380ms: error_code=0x128 frame_type=0 reason=''
+QUIC h3 104.20.23.154:443 SNI=nyaa.si: FAIL closed after 423ms: error_code=0x128 frame_type=0 reason=''
+QUIC h3 104.20.23.154:443 SNI=example.org: handshake ok 46ms alpn=h3
+[exit 0]
+

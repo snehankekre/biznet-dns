@@ -1,0 +1,123 @@
+=== 2026-12-17 22:10:57 WITA ===
+$ netstat -rn -f inet | head -20
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            192.168.50.1       UGdScg                en0       
+default            link#36            UCSIg               utun9       
+<tailnet-ip>/32    link#36            UCS                 utun9       
+100.100.100.100/32 link#36            UCS                 utun9       
+<tailnet-ip>     <tailnet-ip>     UH                  utun9       
+127                127.0.0.1          UCS                   lo0       
+127.0.0.1          127.0.0.1          UH                    lo0       
+127.51.24.132      127.51.24.132      UH                    lo0       
+169.254            link#14            UCS                   en0      !
+192.168.50         link#14            UCS                   en0      !
+192.168.50.1/32    link#14            UCS                   en0      !
+192.168.50.1       [MAC]  UHLWIir               en0   1148
+192.168.50.205/32  link#14            UCS                   en0      !
+192.168.50.205     [MAC]  UHLWI                 lo0       
+192.168.50.255     [MAC]  UHLWbI                en0      !
+224.0.0/4          link#14            UmCS                  en0      !
+[exit 0]
+
+=== 2026-12-17 22:10:57 WITA ===
+$ netstat -rn -f inet6 | grep -v fe80 | head
+Routing tables
+
+Internet6:
+Destination                             Gateway                                 Flags               Netif Expire
+default                                 fd7a:115c:a1e0::                        UGcIg               utun9       
+::1                                     ::1                                     UHL                   lo0       
+fd7a:115c:a1e0::53/128                  link#36                                 UCS                 utun9       
+<tailnet-ip6>               link#36                                 UHL                   lo0       
+ff00::/8                                ::1                                     UmCI                  lo0       
+ff00::/8                                link#14                                 UmCI                  en0       
+[exit 0]
+
+=== 2026-12-17 22:10:57 WITA ===
+$ scutil --dns | head -30
+DNS configuration
+
+resolver #1
+  nameserver[0] : 192.168.50.1
+  if_index : 14 (en0)
+  flags    : Request A records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+
+resolver #2
+  domain   : local
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300000
+
+resolver #3
+  domain   : 254.169.in-addr.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300200
+
+resolver #4
+  domain   : 8.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+[exit 0]
+
+=== 2026-12-17 22:10:57 WITA ===
+$ ssh -i ~/.ssh/<router-key> -o BatchMode=yes admin@192.168.50.1 "ls /usr/sbin/tcpdump /usr/bin/tcpdump /jffs 2>&1; ip -6 addr show dev eth1; ip -6 route; cat /proc/sys/net/ipv6/conf/eth1/disable_ipv6"
+ls: /usr/sbin/tcpdump: No such file or directory
+ls: /usr/bin/tcpdump: No such file or directory
+/jffs:
+ahs
+asd
+asd.log
+awscerts
+ca_files
+cert.tgz
+curllst
+nmp_cl_json.js
+nmp_vc_json.js
+security_recored.log
+syslog.log
+syslog.log-1
+usericon
+webs_upgrade.log
+webs_upgrade.log-1
+wglst
+wlcnt.json
+1
+[exit 0]
+
+=== 2026-12-17 22:11:03 WITA ===
+$ route -n get 1.1.1.1 | grep -E "interface|gateway"
+    gateway: 192.168.50.1
+  interface: en0
+[exit 0]
+
+=== 2026-12-17 22:11:03 WITA ===
+$ route -n get 94.140.14.14 | grep -E "interface|gateway"
+    gateway: 192.168.50.1
+  interface: en0
+[exit 0]
+
+=== 2026-12-17 22:11:03 WITA ===
+$ route -n get -inet6 2606:4700:4700::1111 2>&1 | grep -E "interface|gateway"
+[exit 1]
+
+=== 2026-12-17 22:11:03 WITA ===
+$ curl -6 -s -m 5 https://ifconfig.co/ip || echo no-v6
+112.78.x.x
+[exit 0]
+
+=== 2026-12-17 22:11:03 WITA ===
+$ (tailscale status 2>/dev/null || /Applications/Tailscale.app/Contents/MacOS/Tailscale status) | head -5
+[tailscale device list removed]
+[exit 0]
+

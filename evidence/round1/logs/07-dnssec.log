@@ -1,0 +1,80 @@
+=== 2026-12-17 22:14:37 WITA ===
+$ dig +dnssec +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 48090
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;dnssec-failed.org.		IN	A
+[exit 0]
+
+=== 2026-12-17 22:14:37 WITA ===
+$ dig +tcp +dnssec +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 34856
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 512
+;dnssec-failed.org.		IN	A
+[exit 0]
+
+=== 2026-12-17 22:14:38 WITA ===
+$ dig +dnssec +time=3 +tries=1 dnssec-failed.org A @192.168.18.1 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27556
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;dnssec-failed.org.		IN	A
+dnssec-failed.org.	300	IN	A	96.99.227.255
+dnssec-failed.org.	300	IN	RRSIG	A 13 2 300 20261224015706 20261216225206 32784 dnssec-failed.org. 5aVENlQ0/DRo/ph8yG1DphDvsQabUByQDOlUNjN9YF2VPqYAX+OAFEsU 1wA+hSHXrrDbb2LD5hb5DRgOSNF9Fg==
+[exit 0]
+
+=== 2026-12-17 22:14:38 WITA ===
+$ dig +dnssec +time=3 +tries=1 cloudflare.com A @1.1.1.1 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 19869
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;cloudflare.com.			IN	A
+cloudflare.com.		3600	IN	A	104.16.133.229
+cloudflare.com.		3600	IN	A	104.16.132.229
+cloudflare.com.		3600	IN	RRSIG	A 13 2 300 20261218151249 20261216131249 34505 cloudflare.com. yQxy+SIfOnkUmhbrraT3SZNHyAmZrbj704mfe12D5mACGKMd9eighplG Bheaghk4B5Yem91nEM5C2GsFBHj3FA==
+[exit 0]
+
+=== 2026-12-17 22:14:38 WITA ===
+$ dig +tcp +dnssec +time=3 +tries=1 cloudflare.com A @1.1.1.1 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27869
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;cloudflare.com.			IN	A
+cloudflare.com.		28	IN	A	104.16.133.229
+cloudflare.com.		28	IN	A	104.16.132.229
+cloudflare.com.		28	IN	RRSIG	A 13 2 300 20261218151006 20261216131006 34505 cloudflare.com. kIkxJSsZNvUeu9JcQlr0vBIa6V+h3+oHEbeprMqUXL6IBw/RrTOIhPsw OKxrHJaTKV8qiEddTYUUAxOXzz9rJg==
+[exit 0]
+
+=== 2026-12-17 22:14:39 WITA ===
+$ dig +dnssec +cd +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 2236
+;; flags: qr rd ra cd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;dnssec-failed.org.		IN	A
+[exit 0]
+
+=== 2026-12-17 22:14:39 WITA ===
+$ dig +adflag +time=3 +tries=1 cloudflare.com A @1.1.1.1 | grep -E 'status|flags:'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29108
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+[exit 0]
+
+=== 2026-12-17 22:14:39 WITA ===
+$ dig +dnssec +time=3 +tries=1 vimeo.com A @8.8.8.8 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62586
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;vimeo.com.			IN	A
+vimeo.com.		3600	IN	A	202.169.44.80
+[exit 0]
+
+=== 2026-12-17 22:14:39 WITA ===
+$ dig +dnssec +time=3 +tries=1 rhybar.cz A @8.8.8.8 | grep -E 'status|flags:|IN\s+(A|RRSIG)'
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 12462
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;rhybar.cz.			IN	A
+[exit 0]
+

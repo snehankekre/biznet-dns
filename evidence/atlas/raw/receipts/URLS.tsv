@@ -1,0 +1,6 @@
+r1	https://atlas.ripe.net/api/v2/measurements/10301/results/?probe_ids=23473,33512,1002497&start=1737417600&stop=1737507600&format=json
+r2	https://atlas.ripe.net/api/v2/measurements/10201/results/?probe_ids=23473,33512,1002497,1010039&start=1737331200&stop=1737676800&format=json
+r3	https://atlas.ripe.net/api/v2/measurements/10301/results/?probe_ids=22272,64388,1010039&start=1797379200&stop=1797382800&format=json
+r4	https://atlas.ripe.net/api/v2/measurements/10101/results/?probe_ids=22272,64388,1010039&start=1797379200&stop=1797382800&format=json
+r5	https://atlas.ripe.net/api/v2/measurements/10001/results/?probe_ids=22272,64388,1010039&start=1796083200&stop=1796086800&format=json
+r6	https://atlas.ripe.net/api/v2/measurements/10201/results/?probe_ids=22272,33512,1002497,1010039,64388&start=1767225600&stop=1767312000&format=json

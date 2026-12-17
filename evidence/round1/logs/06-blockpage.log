@@ -1,0 +1,66 @@
+=== 2026-12-17 22:14:24 WITA ===
+$ whois 202.169.44.80 | grep -iE '^(inetnum|netname|descr|country|org-name|route|origin)' | head -8
+inetnum:      202.0.0.0 - 202.255.255.255
+inetnum:        202.169.32.0 - 202.169.47.255
+netname:        BIZNET-AP
+descr:          Biznet Networks
+descr:          Internet Service Provider
+country:        ID
+country:        ID
+route:          202.169.32.0/19
+[exit 0]
+
+=== 2026-12-17 22:14:25 WITA ===
+$ whois 185.113.30.30 | grep -iE '^(inetnum|netname|descr|country|org-name|route|origin)' | head -8
+inetnum:      185.0.0.0 - 185.255.255.255
+inetnum:        185.113.28.0 - 185.113.31.255
+netname:        CY-ADGUARD-20150812
+country:        CY
+org-name:       AdGuard Software Limited
+country:        CY
+route:          185.113.30.0/24
+origin:         AS212772
+[exit 0]
+
+=== 2026-12-17 22:14:26 WITA ===
+$ dig +short -x 202.169.44.80 @192.168.18.1
+[exit 0]
+
+=== 2026-12-17 22:14:26 WITA ===
+$ curl -s -m 10 -D - -o ~/biznet-dns-investigation/round1/blockpage/vimeo.html -H 'Host: vimeo.com' http://202.169.44.80/ ; wc -c ~/biznet-dns-investigation/round1/blockpage/vimeo.html; grep -io '<title>[^<]*' ~/biznet-dns-investigation/round1/blockpage/vimeo.html
+HTTP/1.1 302 Moved Temporarily
+Server: nginx
+Date: Thu, 17 Dec 2026 14:14:26 GMT
+Content-Type: text/html
+Content-Length: 138
+Connection: keep-alive
+Location: https://www.biznetnetworks.com/safesurf
+
+     138 ~/biznet-dns-investigation/round1/blockpage/vimeo.html
+<title>302 Found
+[exit 0]
+
+=== 2026-12-17 22:14:26 WITA ===
+$ curl -s -m 10 -o /dev/null -w '%{http_code} %{redirect_url}
+' -H 'Host: pornhub.com' http://202.169.44.80/
+302 https://www.biznetnetworks.com/safesurf
+[exit 0]
+
+=== 2026-12-17 22:14:26 WITA ===
+$ curl -sv -m 10 -o /dev/null https://202.169.44.80/ 2>&1 | grep -E 'Connected|subject|issuer|SSL|error' | head
+[exit 0]
+
+=== 2026-12-17 22:14:26 WITA ===
+$ curl -s -m 10 --connect-to vimeo.com:443:202.169.44.80:443 https://vimeo.com/ -o /dev/null -w '%{http_code}
+' 2>&1
+000
+[exit 7]
+
+=== 2026-12-17 22:14:30 WITA ===
+$ curl -sL -m 15 -o ~/biznet-dns-investigation/round1/blockpage/safesurf.html -w '%{http_code} %{url_effective}
+' https://www.biznetnetworks.com/safesurf; grep -io '<title>[^<]*' ~/biznet-dns-investigation/round1/blockpage/safesurf.html; python3 -c "import re,html,sys;t=open('~/biznet-dns-investigation/round1/blockpage/safesurf.html',errors='ignore').read();t=re.sub(r'(?s)<(script|style).*?</\1>','',t);t=re.sub(r'<[^>]+>',' ',t);print(re.sub(r'\s+',' ',html.unescape(t))[:1500])"
+200 https://www.biznetnetworks.com/safesurf
+<title>Safesurf Source - Biznet Networks
+ Safesurf Source - Biznet Networks Skip to main content Close Search Menu Indonesia (ID) Indonesia (ID) English (EN) Menu Situs Terlarang Forbidden Site Mohon maaf, Situs ini tidak dapat diakses. Situs ini termasuk dalam situs yang tidak boleh diakses melalui jaringan ini karena terindikasi mengandung pornografi, judi, phising/malware, SARA ataupun Proxy . Sesuai dengan Peraturan Pemerintah Republik Indonesia yang menunjuk pada Undang-Undang Nomor 36 Tahun 1999 tentang Telekomunikasi Pasal 21 , “Penyelenggara telekomunikasi dilarang melakukan kegiatan usaha penyelenggaraan telekomunikasi yang bertentangan dengan kepentingan umum, kesusilaan, keamanan atau ketertiban umum.” Ke Halaman Utama We are sorry, This site is prohibited. The site is included in the list that should not be accessed through this network because contains porn, gambling, phising/malware, SARA or Proxy . In accordance with Indonesian Government Regulation refers to Law Number 36 of Year 1999 on Telecommunications Article 21 , “Telecommunication provider is prohibited from conducting business telecommunications operation contrary to the public interest, morality, security or public order.” Go To Main Page BIZNET FIBER - DAFTAR KOTA TAUTAN CEPAT Perusahaan Internet Data Center Biznet IPTV Berita & Media Dukungan Cakupan Area Biznet Store MEDIA SOSIAL --> INFORMASI KONTAK Biznet – 1500-988 Biznet Home – 1500-933 HOTLINE 24 Jam sales@biznetnetworks.com Hubungi sales kami MidPlaza 2, 8th Floor Jl Jendral Sudirma
+[exit 0]
+

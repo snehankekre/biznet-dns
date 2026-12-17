@@ -1,0 +1,96 @@
+=== 2026-12-17 22:44:52 WITA ===
+$ dig +ignore ANY cloudflare.com @8.8.8.8 | grep -E 'status|flags:|IN\s|SIZE'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45250
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;cloudflare.com.			IN	ANY
+cloudflare.com.		3595	IN	A	104.16.133.229
+cloudflare.com.		3595	IN	A	104.16.132.229
+cloudflare.com.		3595	IN	RRSIG	A 13 2 300 20261218154355 20261216134355 34505 cloudflare.com. OOWRIsdX+iR0gwR1WFTW6tiGQ9ZNbI7HVnAJtlAuKKGXu8a//rJgiWIU 1VRBX+6MbdukZf6t3KfqkgE9UJe0Cg==
+;; MSG SIZE  rcvd: 185
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ dig +tcp ANY cloudflare.com @8.8.8.8 | grep -E 'status|flags:|IN\s|SIZE' | head -8
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33640
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 512
+;cloudflare.com.			IN	ANY
+cloudflare.com.		3600	IN	HINFO	"RFC8482" ""
+cloudflare.com.		3600	IN	RRSIG	HINFO 13 2 3600 20261218154452 20261216134452 34505 cloudflare.com. D23GX4kINCQEWD1Vt/p5DPUjXHANYrA3LDwWKt5vmIe3G7YcW/y3HdI8 PYVK7mClMGKHUVxv7c06+G3hu3c91g==
+;; MSG SIZE  rcvd: 174
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ dig +ignore ANY isc.org @8.8.8.8 | grep -E 'status|flags:|SIZE'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62937
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; MSG SIZE  rcvd: 193
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ ../venv/bin/python q.py udp 8.8.8.8 zonetransfer.me AXFR
+udp 8.8.8.8 zonetransfer.me AXFR/IN: REFUSED flags=QR RD 36ms ans=[]
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ ../venv/bin/python q.py udp 192.0.2.1 zonetransfer.me AXFR
+udp 192.0.2.1 zonetransfer.me AXFR/IN: REFUSED flags=QR RD 22ms ans=[]
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ ../venv/bin/python q.py udp 8.8.8.8 zonetransfer.me IXFR
+udp 8.8.8.8 zonetransfer.me IXFR/IN: REFUSED flags=QR RD 34ms ans=[]
+[exit 0]
+
+=== 2026-12-17 22:44:52 WITA ===
+$ dig +ignore zonetransfer.me NS @8.8.8.8 +short
+nsztm2.digi.ninja.
+nsztm1.digi.ninja.
+[exit 0]
+
+=== 2026-12-17 22:44:53 WITA ===
+$ ../venv/bin/python q.py udp 81.4.108.41 zonetransfer.me AXFR
+udp 81.4.108.41 zonetransfer.me AXFR/IN: REFUSED flags=QR RD 35ms ans=[]
+[exit 0]
+
+=== 2026-12-17 22:44:53 WITA ===
+$ dig +tcp AXFR zonetransfer.me @81.4.108.41 | grep -cE 'IN'
+53
+[exit 0]
+
+=== 2026-12-17 22:44:54 WITA ===
+$ dig +ignore +norecurse example.com A @8.8.8.8 | grep -E 'status|flags:|^example'
+;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 26876
+;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+[exit 0]
+
+=== 2026-12-17 22:44:54 WITA ===
+$ dig +ignore +norecurse uncached-$RANDOM$RANDOM.example.org A @8.8.8.8 | grep -E 'status|flags:'
+;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 15467
+;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+[exit 0]
+
+=== 2026-12-17 22:44:54 WITA ===
+$ dig +ignore CH TXT version.server @8.8.8.8 +short; dig +ignore CH TXT authors.bind @8.8.8.8 +short
+"unbound 1.19.2"
+[exit 0]
+
+=== 2026-12-17 22:44:54 WITA ===
+$ dig +ignore -x 202.169.44.80 @8.8.8.8 +short; dig +tcp -x 202.169.44.80 @8.8.8.8 +short
+[exit 0]
+
+=== 2026-12-17 22:44:54 WITA ===
+$ dig +ignore +opcode=status example.com @8.8.8.8 | grep -E 'status|flags:'; dig +ignore +opcode=notify example.com @8.8.8.8 | grep -E 'status|flags:'
+; <<>> DiG 9.10.6 <<>> +ignore +opcode=status example.com @8.8.8.8
+;; ->>HEADER<<- opcode: STATUS, status: NOTIMP, id: 21112
+;; flags: qr rd ad; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 4096
+;; ->>HEADER<<- opcode: NOTIFY, status: REFUSED, id: 6066
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+[exit 0]
+

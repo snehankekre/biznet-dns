@@ -1,0 +1,130 @@
+=== 2026-12-17 22:44:18 WITA ===
+$ dig +ignore +bufsize=1232 TXT microsoft.com @8.8.8.8 | grep -E 'flags:|MSG SIZE|Query time'
+;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; Query time: 123 msec
+;; MSG SIZE  rcvd: 42
+[exit 0]
+
+=== 2026-12-17 22:44:18 WITA ===
+$ dig +ignore +bufsize=4096 +dnssec DNSKEY se. @8.8.8.8 | grep -E 'flags:|MSG SIZE|udp:'
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;; MSG SIZE  rcvd: 873
+[exit 0]
+
+=== 2026-12-17 22:44:18 WITA ===
+$ dig +tcp +bufsize=4096 +dnssec DNSKEY se. @8.8.8.8 | grep -E 'flags:|MSG SIZE|udp:'
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 512
+;; MSG SIZE  rcvd: 873
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +ignore +bufsize=1232 +dnssec DNSKEY se. @192.0.2.1 | grep -E 'flags:|MSG SIZE|udp:'
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;; MSG SIZE  rcvd: 873
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +bufsize=1232 +dnssec DNSKEY se. @192.0.2.1 | grep -E 'flags:|MSG SIZE|udp:|Truncated|connection'
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;; MSG SIZE  rcvd: 873
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +bufsize=1232 +dnssec DNSKEY se. @8.8.8.8 | grep -E 'flags:|MSG SIZE|udp:|Truncated|SERVER'
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;; SERVER: 8.8.8.8#53(8.8.8.8)
+;; MSG SIZE  rcvd: 873
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +ignore +bufsize=512 TXT google.com @8.8.8.8 | grep -E 'flags:|MSG SIZE'
+;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; MSG SIZE  rcvd: 39
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +bufsize=512 +nsid TXT google.com @8.8.8.8 | grep -E 'flags:|MSG SIZE|NSID|Truncated'
+;; Truncated, retrying in TCP mode.
+;; flags: qr rd ra; QUERY: 1, ANSWER: 14, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 512
+; NSID: 67 70 64 6e 73 2d 73 69 6e ("gpdns-sin")
+;; MSG SIZE  rcvd: 1042
+[exit 0]
+
+=== 2026-12-17 22:44:19 WITA ===
+$ dig +ignore +noedns TXT microsoft.com @8.8.8.8 | grep -E 'flags:|MSG SIZE'
+;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 0
+;; MSG SIZE  rcvd: 31
+[exit 0]
+
+=== 2026-12-17 22:44:26 WITA ===
+$ dig +bufsize=1232 +nsid TXT microsoft.com @8.8.8.8 | grep -E 'flags:|MSG SIZE|NSID|Truncated|udp:'
+;; Truncated, retrying in TCP mode.
+;; flags: qr rd ra; QUERY: 1, ANSWER: 63, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 512
+; NSID: 67 70 64 6e 73 2d 73 69 6e ("gpdns-sin")
+;; MSG SIZE  rcvd: 4856
+[exit 0]
+
+=== 2026-12-17 22:44:26 WITA ===
+$ dig +bufsize=1232 +nsid TXT microsoft.com @1.1.1.1 | grep -E 'flags:|MSG SIZE|NSID|Truncated|udp:'
+;; Truncated, retrying in TCP mode.
+;; flags: qr rd ra; QUERY: 1, ANSWER: 63, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+; NSID: 63 67 6b 30 37 ("cgk07")
+;; MSG SIZE  rcvd: 4852
+[exit 0]
+
+=== 2026-12-17 22:44:26 WITA ===
+$ dig +bufsize=1232 +time=3 +tries=1 TXT microsoft.com @192.0.2.1 | grep -vE '^$|^;; (global|Got)|^; <<>>' | head -8
+;; Truncated, retrying in TCP mode.
+;; connection timed out; no servers could be reached
+;; Connection to 192.0.2.1#53(192.0.2.1) for microsoft.com failed: timed out.
+[exit 0]
+
+=== 2026-12-17 22:44:29 WITA ===
+$ dig +ignore +bufsize=1232 TXT microsoft.com @94.140.14.14 | grep -E 'flags:|MSG SIZE'
+;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; MSG SIZE  rcvd: 42
+[exit 0]
+
+=== 2026-12-17 22:44:29 WITA ===
+$ dig +bufsize=1232 TXT microsoft.com @94.140.14.14 | grep -E 'flags:|MSG SIZE|Truncated'
+;; Truncated, retrying in TCP mode.
+[exit 0]
+
+=== 2026-12-17 22:44:33 WITA ===
+$ dig +bufsize=1232 +time=5 TXT microsoft.com @94.140.14.14 | grep -vE '^microsoft.com|^$' | head -20
+;; Truncated, retrying in TCP mode.
+; <<>> DiG 9.10.6 <<>> +bufsize=1232 +time=5 TXT microsoft.com @94.140.14.14
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5180
+;; flags: qr rd ra; QUERY: 1, ANSWER: 63, AUTHORITY: 0, ADDITIONAL: 1
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 0
+;; QUESTION SECTION:
+;microsoft.com.			IN	TXT
+;; ANSWER SECTION:
+;; Query time: 39 msec
+;; SERVER: 94.140.14.14#53(94.140.14.14)
+;; WHEN: Thu Dec 17 22:44:33 WITA 2026
+;; MSG SIZE  rcvd: 4843
+[exit 0]
+
+=== 2026-12-17 22:44:33 WITA ===
+$ dig +tcp +time=5 TXT microsoft.com @94.140.14.14 | grep -E 'flags|SIZE|timed|status'
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51305
+;; flags: qr rd ra; QUERY: 1, ANSWER: 63, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 0
+;; MSG SIZE  rcvd: 4843
+[exit 0]
+

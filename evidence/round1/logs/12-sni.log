@@ -1,0 +1,52 @@
+=== 2026-12-17 22:17:47 WITA ===
+$ ~/biznet-dns-investigation/round1/venv/bin/python -I ~/biznet-dns-investigation/round1/sni.py 1.1.1.1:853:dns.adguard-dns.com 1.1.1.1:443:dns.adguard-dns.com 1.1.1.1:443:pornhub.com 1.1.1.1:443:vimeo.com 1.1.1.1:443:cloudflare-dns.com 94.140.14.14:443:cloudflare-dns.com 94.140.14.14:443:dns.adguard-dns.com 94.140.14.14:853:cloudflare-dns.com 8.8.8.8:443:dns.adguard-dns.com 66.254.114.41:443:pornhub.com 66.254.114.41:443:example.com 162.159.138.60:443:vimeo.com
+1.1.1.1:853 SNI=dns.adguard-dns.com: TLS handshake completed 67ms, server cert subject= /C=US/ST=California/L=San Francisco/O=Cloudflare, Inc./CN=cloudflare-dns.com
+1.1.1.1:443 SNI=dns.adguard-dns.com: TLS handshake completed 63ms, server cert subject= /CN=adguard-dns.com
+1.1.1.1:443 SNI=pornhub.com: TLS handshake completed 63ms, server cert subject= /C=US/ST=California/L=San Francisco/O=Cloudflare, Inc./CN=cloudflare-dns.com
+1.1.1.1:443 SNI=vimeo.com: TLS handshake completed 62ms, server cert subject= /CN=vimeo.com
+1.1.1.1:443 SNI=cloudflare-dns.com: TLS handshake completed 62ms, server cert subject= /C=US/ST=California/L=San Francisco/O=Cloudflare, Inc./CN=cloudflare-dns.com
+94.140.14.14:443 SNI=cloudflare-dns.com: TLS SSLError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081) after 75ms
+94.140.14.14:443 SNI=dns.adguard-dns.com: TLS handshake completed 91ms, server cert subject= /CN=dns.adguard-dns.com
+94.140.14.14:853 SNI=cloudflare-dns.com: TCP fail TimeoutError
+8.8.8.8:443 SNI=dns.adguard-dns.com: TLS handshake completed 105ms, server cert subject= /CN=dns.google
+66.254.114.41:443 SNI=pornhub.com: TCP fail TimeoutError
+66.254.114.41:443 SNI=example.com: TCP fail TimeoutError
+162.159.138.60:443 SNI=vimeo.com: TLS handshake completed 75ms, server cert subject= /CN=vimeo.com
+[exit 0]
+
+=== 2026-12-17 22:18:03 WITA ===
+$ curl -s -m 10 -o /dev/null -w 'https://vimeo.com/ via real IP: %{http_code} %{time_connect}s
+' --resolve vimeo.com:443:162.159.138.60 https://vimeo.com/
+https://vimeo.com/ via real IP: 302 0.021850s
+[exit 0]
+
+=== 2026-12-17 22:18:03 WITA ===
+$ curl -s -m 10 -o /dev/null -w 'https://adguard.com/ : %{http_code}
+' https://adguard.com/
+https://adguard.com/ : 302
+[exit 0]
+
+=== 2026-12-17 22:18:04 WITA ===
+$ curl -s -m 10 -o /dev/null -w 'https://adguard-dns.io/ : %{http_code}
+' https://adguard-dns.io/
+https://adguard-dns.io/ : 302
+[exit 0]
+
+=== 2026-12-17 22:18:04 WITA ===
+$ ping -c 3 -t 5 94.140.14.14 | tail -2
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 33.932/36.820/38.314/2.043 ms
+[exit 0]
+
+=== 2026-12-17 22:18:06 WITA ===
+$ ping -c 3 -t 5 94.140.15.15 | tail -2
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 34.087/34.458/34.678/0.264 ms
+[exit 0]
+
+=== 2026-12-17 22:18:08 WITA ===
+$ ping -c 3 -t 5 194.242.2.2 | tail -2
+--- 194.242.2.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100.0% packet loss
+[exit 0]
+

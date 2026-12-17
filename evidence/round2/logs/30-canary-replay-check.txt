@@ -1,0 +1,3 @@
+hits: 135; names sent: 73; hits for names not in send logs: 0
+hits more than 60 s after their send: none
+hits from a source outside the expected networks for the path: none

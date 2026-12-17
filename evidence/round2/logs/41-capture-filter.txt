@@ -1,0 +1,1 @@
+(tcp port 80 or tcp port 443) and (host 66.254.114.41 or host 89.222.127.7 or host 5.226.179.10 or host 162.159.136.6 or host 162.159.138.60 or host 152.233.100.1 or host 172.67.188.67 or host 186.2.163.20 or host 172.64.150.27 or host 104.20.23.154 or host 23.192.228.80)

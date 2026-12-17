@@ -1,0 +1,51 @@
+Dec 17 21:31:33 aaews[1979]: Tunnel built successfully.
+Dec 17 21:31:38 kernel: _nvram_free: 1383(httpds) nvram_idx(0 / 2)
+Dec 17 21:31:45 kernel: _nvram_free: 1383(httpds) nvram_idx(1 / 2)
+Dec 17 21:31:48 kernel: _nvram_free: 1383(httpds) nvram_idx(0 / 2)
+Dec 17 21:31:48 HTTPD: [LOGIN][https][APP] successed (127.0.0.1)
+Dec 17 21:32:22 kernel: _nvram_free: 1383(httpds) nvram_idx(1 / 2)
+Dec 17 21:32:24 kernel: _nvram_free: 1383(httpds) nvram_idx(0 / 2)
+Dec 17 21:32:24 HTTPD: [LOGIN][https][APP] successed (192.168.50.162)
+Dec 17 21:32:27 kernel: _nvram_free: 1383(httpds) nvram_idx(1 / 2)
+Dec 17 21:32:40 kernel: _nvram_free: 7586(firmware_check_) nvram_idx(0 / 2)
+Dec 17 21:33:35 rc_service: httpds 1383:notify_rc start_release_note RT-AX52 3.0.0.4.388_34314-gcbfdc54
+Dec 17 21:33:40 rc_service: cfg_server 1449:notify_rc stop_upgrade;start_webs_upgrade 1
+Dec 17 21:33:42 ahs: ===Terminate ahs daemon===
+Dec 17 21:33:43 Mastiff: Got SIGTERM
+Dec 17 21:33:45 AUTO_UPGRADE: To download fw/rsa, Start
+Dec 17 21:33:45 AUTO_UPGRADE: cfg_trigger=1
+Dec 17 21:33:45 AUTO_UPGRADE: ! IS_BCMHND
+Dec 17 21:33:45 AUTO_UPGRADE: wget fw Real RT-AX52_3004_388_34314-gcbfdc54_un.zip
+Dec 17 21:33:46 AUTO_UPGRADE: exit code: 0
+Dec 17 21:33:46 AUTO_UPGRADE: wget fw Real RT-AX52_3004_388_34314-gcbfdc54_rsa3.zip
+Dec 17 21:33:46 AUTO_UPGRADE: exit code: 0
+Dec 17 21:33:46 AUTO_UPGRADE: mv trx OK
+Dec 17 21:33:49 AUTO_UPGRADE: fw check OK
+Dec 17 21:33:49 AUTO_UPGRADE: To download fw/rsa, End
+Dec 17 21:33:49 rc_service: rc 7975:notify_rc stop_logger
+Dec 17 21:35:15 rc_service: ntp 1903:notify_rc restart_stubby
+Dec 17 21:35:22 kernel: _nvram_free: 1984(aaews) nvram_idx(0 / 2)
+Dec 17 21:35:31 crond[1362]: time disparity of 4533630 minutes detected
+Dec 17 21:36:59 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7799)]periodic_check AM 2:2
+Dec 17 21:36:59 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7843)]do webs_update
+Dec 17 21:37:09 kernel: _nvram_free: 2673(firmware_check_) nvram_idx(1 / 2)
+Dec 17 21:37:09 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7861)]retrieve firmware information
+Dec 17 21:37:09 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7876)]fimrware update check first time
+Dec 17 21:37:09 WATCHDOG: [FAUPGRADE][auto_firmware_check:(7907)]no need to upgrade firmware
+Dec 17 21:39:15 kernel: _nvram_free: 1382(httpd) nvram_idx(0 / 2)
+Dec 17 21:39:17 kernel: _nvram_free: 1382(httpd) nvram_idx(1 / 2)
+Dec 17 21:39:17 HTTPD: [LOGIN][http][APP] successful (192.168.50.162)
+Dec 17 21:40:26 kernel: _nvram_free: 1381(httpds) nvram_idx(0 / 2)
+Dec 17 21:40:28 kernel: _nvram_free: 1381(httpds) nvram_idx(1 / 2)
+Dec 17 21:40:28 HTTPD: [LOGIN][https][APP] successful (192.168.50.162)
+Dec 17 21:46:29 kernel: _nvram_free: 3495(firmware_check_) nvram_idx(0 / 2)
+Dec 17 21:49:00 HTTPD: [LOGIN][https][Web] successful (192.168.50.162)
+Dec 17 21:50:01 HTTPD: [LOGIN][https][Web] successful (192.168.50.205)
+Dec 17 21:57:30 dropbear[4469]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59118
+Dec 17 21:57:53 dropbear[4510]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59140
+Dec 17 21:58:27 dropbear[4578]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59180
+Dec 17 21:58:43 dropbear[4611]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59204
+Dec 17 21:59:03 dropbear[4661]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59222
+Dec 17 21:59:22 dropbear[4689]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:59251
+Dec 17 21:59:24 kernel: _nvram_free: 4692(nvram) nvram_idx(1 / 2)
+Dec 17 21:59:24 rc_service: service 4696:notify_rc restart_dnsmasq

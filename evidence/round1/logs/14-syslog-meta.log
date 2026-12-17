@@ -1,0 +1,14 @@
+Thu Dec 17 22:18:23 GMT 2026
+-rw-rw-rw-    1 admin    root         62074 Dec 17 22:18 /jffs/syslog.log
+-rw-rw-rw-    1 admin    root        262172 Dec 16 11:19 /jffs/syslog.log-1
+lrwxrwxrwx    1 admin    root            16 May  5  2018 /tmp/syslog.log -> /jffs/syslog.log
+lrwxrwxrwx    1 admin    root            18 May  5  2018 /tmp/syslog.log-1 -> /jffs/syslog.log-1
+Dec 16 11:27:13 kernel: 7981@C08L1ra0,ap_peer_auth_req_at_idle_action() 773: wcid3 exist in Band0 but Recv Band1, CH40 => SKIP
+Dec 16 11:27:13 kernel: 7981@C13L2ra0,MacTableDeleteEntry() 1947: Del Sta:[MAC]
+...
+Dec  2 08:33:51 kernel: 7981@C08L3rax0,ap_cmm_peer_assoc_req_action() 2241: ReASSOC Send ReASSOC response (Status=0)...
+Dec  2 08:33:51 kernel: 7981@C08L1ra0,ap_send_mlme_pkt() 817: pkt from non-connected sta, type=0, sub_type=13 to ACQ, drop
+Dec 16 11:19:58 kernel: 7981@C15L2ra0,PeerPairMsg4Action() 7090: AP SETKEYS DONE(ra0) - AKMMap=WPA2PSK, PairwiseCipher=AES, GroupCipher=AES, wcid=3 from [MAC]
+
+Dec 16 11:27:13 kernel: 7981@C08L1ra0,ap_peer_auth_req_at_idle_action() 773: wcid3 exist in Band0 but Recv Band1, CH40 => SKIP
+Dec 17 22:18:23 dropbear[6365]: Pubkey auth succeeded for 'admin' with ssh-ed25519 key SHA256:<ssh-key-fingerprint> from 192.168.50.205:62230

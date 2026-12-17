@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.mypy_cache/
+.DS_Store
+*.pcap
+evidence/atlas/raw/results/
+evidence/atlas/raw/probe_archive/
+evidence/atlas/raw/probes_*.json
+evidence/round2/logs/30-canary-state.json
+evidence/round2/logs/30-canary-raw-encrypted.jsonl

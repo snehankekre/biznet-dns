@@ -1,0 +1,54 @@
+2026-12-17 22:42:13 a1 udp-8.8.8.8 (intercepted) <cid>a10cn6atjm8zv.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a10cn6atjm8zv.oast.live A
+  178.128.210.172
+2026-12-17 22:42:13 a2 udp-1.1.1.1 (intercepted) <cid>a20nwtqasepyx.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a20nwtqasepyx.oast.live A
+  178.128.210.172
+2026-12-17 22:42:13 b1 tcp-8.8.8.8 <cid>b10semq7zu6w5.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b10semq7zu6w5.oast.live A
+  178.128.210.172
+2026-12-17 22:42:13 c1 dot-1.1.1.1 (control) <cid>c10ufrmwgssyn.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c10ufrmwgssyn.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c10ufrmwgssyn.oast.live A/IN: NOERROR flags=QR RD RA 116ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:13 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d10t44tjsfbsx.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d10t44tjsfbsx.oast.live A
+  178.128.210.172
+2026-12-17 22:42:13 e1 tcp-94.140.14.14 (AdGuard) <cid>e10q7kussf7yj.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e10q7kussf7yj.oast.live A
+  94.140.14.33
+2026-12-17 22:42:16 a1 udp-8.8.8.8 (intercepted) <cid>a11r8jwufk67e.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a11r8jwufk67e.oast.live A
+  178.128.210.172
+2026-12-17 22:42:16 a2 udp-1.1.1.1 (intercepted) <cid>a216eq4tewrke.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a216eq4tewrke.oast.live A
+  178.128.210.172
+2026-12-17 22:42:16 b1 tcp-8.8.8.8 <cid>b115twrswck3j.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b115twrswck3j.oast.live A
+  178.128.210.172
+2026-12-17 22:42:16 c1 dot-1.1.1.1 (control) <cid>c118swy5u8sma.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c118swy5u8sma.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c118swy5u8sma.oast.live A/IN: NOERROR flags=QR RD RA 158ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:16 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d11636y2vpq83.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d11636y2vpq83.oast.live A
+  178.128.210.172
+2026-12-17 22:42:16 e1 tcp-94.140.14.14 (AdGuard) <cid>e11r7u3ynqczm.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e11r7u3ynqczm.oast.live A
+  94.140.14.33
+2026-12-17 22:42:18 a1 udp-8.8.8.8 (intercepted) <cid>a12qdf8ppqug2.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a12qdf8ppqug2.oast.live A
+  178.128.210.172
+2026-12-17 22:42:18 a2 udp-1.1.1.1 (intercepted) <cid>a22jqqdyx6zhk.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a22jqqdyx6zhk.oast.live A
+  178.128.210.172
+2026-12-17 22:42:18 b1 tcp-8.8.8.8 <cid>b12k35bvd264p.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b12k35bvd264p.oast.live A
+  178.128.210.172
+2026-12-17 22:42:19 c1 dot-1.1.1.1 (control) <cid>c128spx8vrx69.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c128spx8vrx69.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c128spx8vrx69.oast.live A/IN: NOERROR flags=QR RD RA 156ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:19 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d12wvz9q8u9xw.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d12wvz9q8u9xw.oast.live A
+  178.128.210.172
+2026-12-17 22:42:19 e1 tcp-94.140.14.14 (AdGuard) <cid>e123gmrr5py7s.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e123gmrr5py7s.oast.live A
+  94.140.14.33

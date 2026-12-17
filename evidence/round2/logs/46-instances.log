@@ -1,0 +1,35 @@
+=== 2026-12-17 22:52:31 WITA ===
+$ for ip in 8.8.8.8 8.8.4.4 1.1.1.1 1.0.0.1 9.9.9.9 94.140.14.14 208.67.222.222 192.0.2.1 151.101.1.140 76.76.2.0; do for k in 1 2; do printf "%-15s " $ip; dig +time=2 +tries=1 CH TXT hostname.bind @$ip | grep -E "Query time" | tr "
+" " "; dig +time=2 +tries=1 +short TXT o-o.myaddr.l.google.com @$ip | tr "
+" " "; dig +time=2 +tries=1 +short whoami.akamai.net @$ip; done; done
+8.8.8.8         ;; Query time: 38 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+8.8.8.8         ;; Query time: 33 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+8.8.4.4         ;; Query time: 34 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+8.8.4.4         ;; Query time: 32 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+1.1.1.1         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+1.1.1.1         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+1.0.0.1         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+1.0.0.1         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+9.9.9.9         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+9.9.9.9         ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+94.140.14.14    ;; Query time: 34 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+94.140.14.14    ;; Query time: 32 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+208.67.222.222  ;; Query time: 32 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+208.67.222.222  ;; Query time: 34 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+192.0.2.1       ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+192.0.2.1       ;; Query time: 21 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+151.101.1.140   ;; Query time: 34 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+151.101.1.140   ;; Query time: 34 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+76.76.2.0       ;; Query time: 33 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+76.76.2.0       ;; Query time: 33 msec "2404:8000:11:2:250:56ff:fea4:8e7c" 203.142.84.220
+[exit 0]
+
+=== 2026-12-17 22:52:33 WITA ===
+$ ../venv/bin/python ttlprobe.py udp:8.8.8.8:53 udp:8.8.4.4:53 udp:1.1.1.1:53 udp:9.9.9.9:53 udp:192.0.2.1:53
+udp 8.8.8.8:53: first answer at IP TTL 8 (DNS reply)
+udp 8.8.4.4:53: first answer at IP TTL 8 (DNS reply)
+udp 1.1.1.1:53: first answer at IP TTL 7 (DNS reply)
+udp 9.9.9.9:53: first answer at IP TTL 7 (DNS reply)
+udp 192.0.2.1:53: first answer at IP TTL 7 (DNS reply)
+[exit 0]
+

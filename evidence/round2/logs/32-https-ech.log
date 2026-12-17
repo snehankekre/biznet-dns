@@ -1,0 +1,60 @@
+=== 2026-12-17 22:44:39 WITA ===
+$ ../venv/bin/python q.py udp 8.8.8.8 crypto.cloudflare.com HTTPS
+udp 8.8.8.8 crypto.cloudflare.com HTTPS/IN: NOERROR flags=QR RD RA 164ms ans=[3600 HTTPS 1 . alpn="h2" ipv4hint="104.18.6.137,104.18.7.137" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:689,2606:4700::6812:789"]
+[exit 0]
+
+=== 2026-12-17 22:44:39 WITA ===
+$ ../venv/bin/python q.py tcp 8.8.8.8 crypto.cloudflare.com HTTPS
+tcp 8.8.8.8 crypto.cloudflare.com HTTPS/IN: NOERROR flags=QR RD RA 79ms ans=[300 HTTPS 1 . alpn="h2" ipv4hint="104.18.6.137,104.18.7.137" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:689,2606:4700::6812:789"]
+[exit 0]
+
+=== 2026-12-17 22:44:39 WITA ===
+$ ../venv/bin/python q.py dot 1.1.1.1 crypto.cloudflare.com HTTPS IN cloudflare-dns.com
+dot 1.1.1.1 crypto.cloudflare.com HTTPS/IN: NOERROR flags=QR RD RA 144ms ans=[300 HTTPS 1 . alpn="h2" ipv4hint="104.18.6.137,104.18.7.137" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:689,2606:4700::6812:789"]
+[exit 0]
+
+=== 2026-12-17 22:44:39 WITA ===
+$ ../venv/bin/python q.py udp 192.0.2.1 crypto.cloudflare.com HTTPS
+udp 192.0.2.1 crypto.cloudflare.com HTTPS/IN: NOERROR flags=QR RD RA 23ms ans=[3600 HTTPS 1 . alpn="h2" ipv4hint="104.18.6.137,104.18.7.137" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:689,2606:4700::6812:789"]
+[exit 0]
+
+=== 2026-12-17 22:44:39 WITA ===
+$ ../venv/bin/python q.py udp 8.8.8.8 defo.ie HTTPS
+udp 8.8.8.8 defo.ie HTTPS/IN: NOERROR flags=QR RD RA 740ms ans=[3600 HTTPS 1 . ipv4hint="213.108.108.101" ech="AMD+DQA8XgAgACCAvJtUMTs9oHbeudHPBqQosfIf8B1DzDmCfOGLPOKjdwAEAAEAAQANY292ZXIuZGVmby5pZQAA/g0APPEAIAAgxMCtqMQ/AeECtirOE8+AQfOAvZ3k2fgQwzGvdA943h4ABAABAAEADWNvdmVyLmRlZm8uaWUAAP4NADw2ACAAIO5TAcmOEmWZxYLWXkqQQqEHi9LSgWY7oEAddGYs4vNcAAQAAQABAA1jb3Zlci5kZWZvLmllAAA=" ipv6hint="2a00:c6c0:0:116:5::10"]
+[exit 0]
+
+=== 2026-12-17 22:44:40 WITA ===
+$ ../venv/bin/python q.py tcp 8.8.8.8 defo.ie HTTPS
+tcp 8.8.8.8 defo.ie HTTPS/IN: NOERROR flags=QR RD RA 682ms ans=[1800 HTTPS 1 . ipv4hint="213.108.108.101" ech="AMD+DQA8XgAgACCAvJtUMTs9oHbeudHPBqQosfIf8B1DzDmCfOGLPOKjdwAEAAEAAQANY292ZXIuZGVmby5pZQAA/g0APPEAIAAgxMCtqMQ/AeECtirOE8+AQfOAvZ3k2fgQwzGvdA943h4ABAABAAEADWNvdmVyLmRlZm8uaWUAAP4NADw2ACAAIO5TAcmOEmWZxYLWXkqQQqEHi9LSgWY7oEAddGYs4vNcAAQAAQABAA1jb3Zlci5kZWZvLmllAAA=" ipv6hint="2a00:c6c0:0:116:5::10"]
+[exit 0]
+
+=== 2026-12-17 22:44:41 WITA ===
+$ ../venv/bin/python q.py dot 1.1.1.1 defo.ie HTTPS IN cloudflare-dns.com
+dot 1.1.1.1 defo.ie HTTPS/IN: NOERROR flags=QR RD RA 889ms ans=[1800 HTTPS 1 . ipv4hint="213.108.108.101" ech="AMD+DQA8XgAgACCAvJtUMTs9oHbeudHPBqQosfIf8B1DzDmCfOGLPOKjdwAEAAEAAQANY292ZXIuZGVmby5pZQAA/g0APPEAIAAgxMCtqMQ/AeECtirOE8+AQfOAvZ3k2fgQwzGvdA943h4ABAABAAEADWNvdmVyLmRlZm8uaWUAAP4NADw2ACAAIO5TAcmOEmWZxYLWXkqQQqEHi9LSgWY7oEAddGYs4vNcAAQAAQABAA1jb3Zlci5kZWZvLmllAAA=" ipv6hint="2a00:c6c0:0:116:5::10"]
+[exit 0]
+
+=== 2026-12-17 22:44:42 WITA ===
+$ ../venv/bin/python q.py udp 192.0.2.1 defo.ie HTTPS
+udp 192.0.2.1 defo.ie HTTPS/IN: NOERROR flags=QR RD RA 23ms ans=[3598 HTTPS 1 . ipv4hint="213.108.108.101" ech="AMD+DQA8XgAgACCAvJtUMTs9oHbeudHPBqQosfIf8B1DzDmCfOGLPOKjdwAEAAEAAQANY292ZXIuZGVmby5pZQAA/g0APPEAIAAgxMCtqMQ/AeECtirOE8+AQfOAvZ3k2fgQwzGvdA943h4ABAABAAEADWNvdmVyLmRlZm8uaWUAAP4NADw2ACAAIO5TAcmOEmWZxYLWXkqQQqEHi9LSgWY7oEAddGYs4vNcAAQAAQABAA1jb3Zlci5kZWZvLmllAAA=" ipv6hint="2a00:c6c0:0:116:5::10"]
+[exit 0]
+
+=== 2026-12-17 22:44:42 WITA ===
+$ ../venv/bin/python q.py udp 8.8.8.8 cloudflare-ech.com HTTPS
+udp 8.8.8.8 cloudflare-ech.com HTTPS/IN: NOERROR flags=QR RD RA 54ms ans=[3600 HTTPS 1 . alpn="h3,h2" ipv4hint="104.18.10.118,104.18.11.118" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:a76,2606:4700::6812:b76"]
+[exit 0]
+
+=== 2026-12-17 22:44:42 WITA ===
+$ ../venv/bin/python q.py tcp 8.8.8.8 cloudflare-ech.com HTTPS
+tcp 8.8.8.8 cloudflare-ech.com HTTPS/IN: NOERROR flags=QR RD RA 73ms ans=[300 HTTPS 1 . alpn="h3,h2" ipv4hint="104.18.10.118,104.18.11.118" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:a76,2606:4700::6812:b76"]
+[exit 0]
+
+=== 2026-12-17 22:44:42 WITA ===
+$ ../venv/bin/python q.py dot 1.1.1.1 cloudflare-ech.com HTTPS IN cloudflare-dns.com
+dot 1.1.1.1 cloudflare-ech.com HTTPS/IN: NOERROR flags=QR RD RA 140ms ans=[248 HTTPS 1 . alpn="h3,h2" ipv4hint="104.18.10.118,104.18.11.118" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:a76,2606:4700::6812:b76"]
+[exit 0]
+
+=== 2026-12-17 22:44:43 WITA ===
+$ ../venv/bin/python q.py udp 192.0.2.1 cloudflare-ech.com HTTPS
+udp 192.0.2.1 cloudflare-ech.com HTTPS/IN: NOERROR flags=QR RD RA 23ms ans=[3599 HTTPS 1 . alpn="h3,h2" ipv4hint="104.18.10.118,104.18.11.118" ech="AEX+DQBBLwAgACA4wMoJ8+5JEC2oiiHV6/ziqx5oOTCrAWq+ikF2akqDdQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=" ipv6hint="2606:4700::6812:a76,2606:4700::6812:b76"]
+[exit 0]
+

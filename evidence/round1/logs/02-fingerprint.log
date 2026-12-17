@@ -1,0 +1,123 @@
+=== 2026-12-17 22:12:40 WITA ===
+$ ~/biznet-dns-investigation/round1/fp.sh
+##### @1.1.1.1 udp
+--- CH TXT version.bind: "unbound 1.19.2" 
+--- CH TXT hostname.bind: "dns-btv-redirect" 
+--- CH TXT id.server: "dns-btv-redirect" 
+--- TXT o-o.myaddr.l.google.com: "2404:8000:11:2:250:56ff:fe88:859e" 
+--- A whoami.akamai.net: 203.142.84.212 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 31944
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+##### @1.1.1.1 tcp
+--- CH TXT version.bind: 
+--- CH TXT hostname.bind: 
+--- CH TXT id.server: "cgk02" 
+--- TXT o-o.myaddr.l.google.com: "172.68.208.140" 
+--- A whoami.akamai.net: 172.68.153.60 
+--- TXT whoami.cloudflare CH: "112.78.x.x" 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10192
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+; NSID: 63 67 6b 30 31 ("cgk01")
+;; ANSWER SECTION:
+##### @8.8.8.8 udp
+--- CH TXT version.bind: "unbound 1.19.2" 
+--- CH TXT hostname.bind: "dns-btv-redirect" 
+--- CH TXT id.server: "dns-btv-redirect" 
+--- TXT o-o.myaddr.l.google.com: "2404:8000:11:2:250:56ff:fe88:859e" 
+--- A whoami.akamai.net: 203.142.84.212 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48827
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+##### @8.8.8.8 tcp
+--- CH TXT version.bind: 
+--- CH TXT hostname.bind: 
+--- CH TXT id.server: 
+--- TXT o-o.myaddr.l.google.com: "172.217.43.158" "edns0-client-subnet 112.78.x.x/24" 
+--- A whoami.akamai.net: 172.253.211.27 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 32677
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 512
+; NSID: 67 70 64 6e 73 2d 73 69 6e ("gpdns-sin")
+;; ANSWER SECTION:
+##### @94.140.14.14 udp
+--- CH TXT version.bind: "unbound 1.19.2" 
+--- CH TXT hostname.bind: "dns-btv-redirect" 
+--- CH TXT id.server: "dns-btv-redirect" 
+--- TXT o-o.myaddr.l.google.com: "2404:8000:11:2:250:56ff:fe88:859e" 
+--- A whoami.akamai.net: 203.142.84.212 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14756
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+##### @94.140.14.14 tcp
+--- CH TXT version.bind: ;; Warning: Message parser reports malformed message packet. 
+--- CH TXT hostname.bind: ;; Warning: Message parser reports malformed message packet. 
+--- CH TXT id.server: ;; Warning: Message parser reports malformed message packet. 
+--- TXT o-o.myaddr.l.google.com: "edns0-client-subnet 203.142.82.0/24" "2a02:6ea0:d16a::8" 
+--- A whoami.akamai.net: 149.102.250.14 
+--- TXT whoami.cloudflare CH: ;; Warning: Message parser reports malformed message packet. 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36154
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 0
+; NSID
+;; ANSWER SECTION:
+##### @192.0.2.1 udp
+--- CH TXT version.bind: "unbound 1.19.2" 
+--- CH TXT hostname.bind: "dns-btv-redirect" 
+--- CH TXT id.server: "dns-btv-redirect" 
+--- TXT o-o.myaddr.l.google.com: "2404:8000:11:2:250:56ff:fe88:859e" 
+--- A whoami.akamai.net: 203.142.84.212 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 16979
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+##### @192.0.2.1 tcp
+--- CH TXT version.bind: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for version.bind failed: timed out. 
+--- CH TXT hostname.bind: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for hostname.bind failed: timed out. 
+--- CH TXT id.server: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for id.server failed: timed out. 
+--- TXT o-o.myaddr.l.google.com: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for o-o.myaddr.l.google.com failed: timed out. 
+--- A whoami.akamai.net: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for whoami.akamai.net failed: timed out. 
+--- TXT whoami.cloudflare CH: ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for whoami.cloudflare failed: timed out. 
+--- +nsid example.com:
+##### @192.168.18.1 udp
+--- CH TXT version.bind: ;; connection timed out; no servers could be reached 
+--- CH TXT hostname.bind: 
+--- CH TXT id.server: 
+--- TXT o-o.myaddr.l.google.com: "203.142.72.98" 
+--- A whoami.akamai.net: 182.253.196.238 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38672
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+##### @192.168.18.1 tcp
+--- CH TXT version.bind: ;; communications error to 192.168.18.1#53: end of file 
+--- CH TXT hostname.bind: 
+--- CH TXT id.server: 
+--- TXT o-o.myaddr.l.google.com: "182.253.196.238" 
+--- A whoami.akamai.net: 182.253.196.238 
+--- TXT whoami.cloudflare CH: 
+--- +nsid example.com:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14715
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 4096
+;; ANSWER SECTION:
+[exit 0]
+

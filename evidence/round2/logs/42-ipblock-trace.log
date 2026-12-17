@@ -1,0 +1,66 @@
+=== 2026-12-17 22:48:18 WITA ===
+$ traceroute -n -w 1 -q 1 -m 20 -P tcp -p 443 66.254.114.41 2>&1
+traceroute to 66.254.114.41 (66.254.114.41), 20 hops max, 40 byte packets
+ 1  192.168.50.1  2.808 ms
+ 2  192.168.18.1  2.864 ms
+ 3  10.109.64.1  4.623 ms
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+11  *
+12  *
+13  *
+14  *
+15  *
+16  *
+17  *
+18  *
+19  *
+20  *
+[exit 0]
+
+=== 2026-12-17 22:48:35 WITA ===
+$ traceroute -n -w 1 -q 1 -m 20 -P tcp -p 443 5.226.179.10 2>&1
+traceroute to 5.226.179.10 (5.226.179.10), 20 hops max, 40 byte packets
+ 1  192.168.50.1  2.620 ms
+ 2  192.168.18.1  2.997 ms
+ 3  10.109.64.1  4.736 ms
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+11  *
+12  *
+13  *
+14  *
+15  *
+16  *
+17  *
+18  *
+19  *
+20  *
+[exit 0]
+
+=== 2026-12-17 22:48:52 WITA ===
+$ ping -c 3 -t 5 66.254.114.41 | tail -2; ping -c 3 -t 5 5.226.179.10 | tail -2
+--- 66.254.114.41 ping statistics ---
+3 packets transmitted, 0 packets received, 100.0% packet loss
+--- 5.226.179.10 ping statistics ---
+3 packets transmitted, 0 packets received, 100.0% packet loss
+[exit 0]
+
+=== 2026-12-17 22:49:02 WITA ===
+$ curl -s -m 5 -o /dev/null -w '%{http_code} connect=%{time_connect}
+' http://66.254.114.1/ ; curl -s -m 5 -o /dev/null -w '%{http_code} connect=%{time_connect}
+' http://5.226.179.1/
+000 connect=0.000000
+403 connect=0.023257
+[exit 0]
+

@@ -1,0 +1,184 @@
+isp	year	probes_answered	intercepted_any	of_which_rt_under_2ms	genuine_only	empty_only	noanswer_only
+Bali Fiber	2021	1	0	0	1	0	0
+Bali Fiber	2022	3	0	0	3	0	0
+Bali Fiber	2023	1	0	0	1	0	0
+Bali Fiber	2024	1	0	0	1	0	0
+Bali Fiber	2025	2	0	0	2	0	0
+Bali Fiber	2026	3	0	0	3	0	0
+Biznet	2016	1	1	0	0	0	1
+Biznet	2017	2	1	0	1	0	4
+Biznet	2018	3	0	0	3	0	8
+Biznet	2019	1	0	0	1	0	2
+Biznet	2020	0	0	0	0	0	3
+Biznet	2021	3	0	0	3	0	3
+Biznet	2022	4	0	0	4	0	2
+Biznet	2023	6	1	0	5	0	4
+Biznet	2024	6	1	1	5	0	1
+Biznet	2025	6	6	1	0	0	0
+Biznet	2026	5	5	0	0	0	0
+Biznet Gio (datacentre)	2020	3	0	0	3	0	0
+Biznet Gio (datacentre)	2021	2	0	0	2	0	0
+Biznet Gio (datacentre)	2022	2	0	0	2	0	0
+Biznet Gio (datacentre)	2023	2	0	0	2	0	0
+Biznet Gio (datacentre)	2024	3	0	0	3	0	0
+Biznet Gio (datacentre)	2025	4	0	0	4	0	0
+Biznet Gio (datacentre)	2026	2	0	0	2	0	0
+CBN	2014	2	0	0	2	0	0
+CBN	2015	3	0	0	3	0	0
+CBN	2016	2	0	0	2	0	0
+CBN	2017	2	0	0	2	0	1
+CBN	2018	2	0	0	2	0	1
+CBN	2019	2	0	0	2	0	1
+CBN	2020	1	0	0	1	0	0
+CBN	2021	4	0	0	4	0	0
+CBN	2022	4	0	0	4	0	0
+CBN	2023	6	1	0	5	0	0
+CBN	2024	2	0	0	2	0	0
+CBN	2025	1	0	0	1	0	0
+CBN	2026	1	0	0	1	0	0
+CBN Broadband	2021	1	0	0	1	0	0
+CBN Broadband	2022	1	0	0	1	0	0
+CBN Broadband	2023	1	0	0	1	0	0
+CBN Broadband	2024	1	0	0	1	0	0
+CBN Broadband	2025	2	0	0	2	0	0
+CBN Broadband	2026	3	0	0	3	0	0
+GMedia	2015	2	0	0	2	0	0
+GMedia	2016	3	1	1	2	0	0
+GMedia	2017	1	0	0	1	0	0
+GMedia	2018	1	0	0	1	0	0
+GMedia	2019	1	0	0	1	0	0
+GMedia	2020	1	0	0	1	0	0
+GMedia	2021	1	0	0	1	0	0
+GMedia	2023	3	0	0	3	0	0
+GMedia	2024	3	1	1	2	0	0
+GMedia	2025	4	1	0	3	0	0
+GMedia	2026	5	0	0	5	0	0
+Indosat	2015	2	0	0	2	0	0
+Indosat	2016	2	0	0	2	0	0
+Indosat	2017	1	0	0	1	0	0
+Indosat	2018	3	0	0	3	0	1
+Indosat	2019	5	0	0	5	0	0
+Indosat	2023	1	0	0	1	0	0
+Indosat	2024	2	0	0	2	0	0
+Indosat	2025	3	0	0	3	0	0
+Indosat	2026	3	0	0	3	0	0
+JSN	2017	2	2	0	0	0	0
+JSN	2018	2	2	2	0	0	0
+JSN	2025	2	1	1	1	0	0
+JSN	2026	2	1	1	1	0	0
+Kings Network	2015	1	0	0	1	0	0
+Kings Network	2016	4	0	0	4	0	0
+Kings Network	2017	7	0	0	7	0	0
+Kings Network	2018	7	0	0	7	0	0
+Kings Network	2019	8	3	0	5	0	0
+Kings Network	2020	1	1	1	0	0	0
+Kings Network	2021	1	1	0	0	0	0
+Kings Network	2022	1	1	0	0	0	0
+Kings Network	2023	1	1	0	0	0	1
+Kings Network	2024	2	1	1	1	0	0
+Kings Network	2025	2	1	0	1	0	0
+Kings Network	2026	2	1	0	1	0	0
+Link Net (First Media)	2015	3	0	0	3	0	0
+Link Net (First Media)	2016	3	0	0	3	0	0
+Link Net (First Media)	2017	2	0	0	2	0	0
+Link Net (First Media)	2018	1	0	0	1	0	0
+Link Net (First Media)	2019	1	1	0	0	0	0
+Link Net (First Media)	2020	3	3	0	0	0	0
+Link Net (First Media)	2021	5	5	0	0	0	0
+Link Net (First Media)	2022	6	6	0	0	0	0
+Link Net (First Media)	2023	7	7	0	0	0	0
+Link Net (First Media)	2024	5	5	1	0	0	0
+Link Net (First Media)	2025	5	5	1	0	0	0
+Link Net (First Media)	2026	5	5	1	0	0	0
+Moratelindo	2015	1	1	1	0	0	0
+Moratelindo	2016	2	1	1	1	0	1
+Moratelindo	2017	1	0	0	1	0	2
+Moratelindo	2018	8	0	0	8	0	3
+Moratelindo	2019	4	0	0	4	0	0
+MyRepublic	2017	1	1	0	0	0	0
+MyRepublic	2018	1	1	1	0	0	0
+MyRepublic	2019	4	4	1	0	0	0
+MyRepublic	2020	1	1	0	0	0	0
+MyRepublic	2023	2	1	1	1	0	0
+MyRepublic	2024	3	1	0	2	0	0
+MyRepublic	2025	3	0	0	3	0	0
+MyRepublic	2026	4	0	0	4	0	0
+Orion	2017	1	0	0	1	0	0
+Orion	2018	1	0	0	1	0	0
+Orion	2019	1	0	0	1	0	0
+Orion	2020	1	0	0	1	0	0
+Orion	2022	1	0	0	1	0	0
+Orion	2023	3	1	1	2	0	0
+Orion	2024	3	1	1	2	0	0
+Orion	2025	2	1	1	1	0	0
+Orion	2026	4	1	1	3	0	0
+TMD	2025	2	0	0	2	0	0
+TMD	2026	4	0	0	4	0	0
+Telkom	2017	1	0	0	1	0	0
+Telkom	2018	4	3	0	1	0	0
+Telkom	2019	5	5	0	0	0	0
+Telkom	2020	5	5	0	0	0	0
+Telkom	2021	9	9	0	0	0	0
+Telkom	2022	7	6	0	1	0	0
+Telkom	2023	9	8	1	1	0	1
+Telkom	2024	7	7	0	0	0	1
+Telkom	2025	5	5	0	0	0	0
+Telkom	2026	6	4	0	2	0	0
+Telkom (IndiHome)	2014	1	1	0	0	0	0
+Telkom (IndiHome)	2015	6	2	0	4	0	0
+Telkom (IndiHome)	2016	6	4	1	2	0	1
+Telkom (IndiHome)	2017	11	9	2	2	0	3
+Telkom (IndiHome)	2018	12	11	3	1	0	0
+Telkom (IndiHome)	2019	3	2	0	1	0	0
+Telkomsel	2017	0	0	0	0	0	1
+Telkomsel	2018	0	0	0	0	0	3
+Telkomsel	2019	0	0	0	0	0	4
+Telkomsel	2020	1	0	0	1	0	0
+Telkomsel	2021	0	0	0	0	0	1
+Telkomsel	2023	1	0	0	1	0	0
+Telkomsel	2024	0	0	0	0	0	1
+Telkomsel	2025	1	1	0	0	0	0
+Telkomsel	2026	2	2	0	0	0	0
+XL Axiata	2015	1	1	0	0	0	0
+XL Axiata	2017	1	1	0	0	0	0
+XL Axiata	2018	2	2	0	0	0	0
+XL Axiata	2019	4	4	0	0	0	0
+XL Axiata	2022	1	1	0	0	0	0
+XL Axiata	2023	1	1	0	0	0	0
+XL Axiata	2024	1	1	0	0	0	0
+XL Axiata	2026	1	1	0	0	0	0
+XL Axiata FTTH	2022	1	0	0	1	0	0
+XL Axiata FTTH	2023	1	0	0	1	0	0
+XL Axiata FTTH	2024	1	0	0	1	0	0
+XL Axiata FTTH	2025	2	0	0	2	0	0
+XL Axiata FTTH	2026	4	1	1	3	0	0
+other	2014	4	0	0	4	0	0
+other	2015	40	2	1	38	0	5
+other	2016	45	3	1	42	0	5
+other	2017	68	9	2	59	0	3
+other	2018	62	3	2	59	0	5
+other	2019	50	6	4	44	0	5
+other	2020	35	9	3	26	0	2
+other	2021	42	8	5	34	0	1
+other	2022	53	8	5	45	0	1
+other	2023	73	14	9	59	0	6
+other	2024	94	15	9	79	0	6
+other	2025	112	17	11	95	0	3
+other	2026	115	11	10	104	0	10
+
+identity strings of interceptor answers (count = probe-samples):
+Biznet {'REFUSED aa=0 ra=1': 75, 'NOERROR aa=0 ra=1': 16, 'SERVFAIL aa=0 ra=1': 1}
+CBN {'NOERROR aa=0 ra=1': 1}
+GMedia {'REFUSED aa=0 ra=0': 3, 'NOERROR aa=0 ra=1': 3}
+JSN {'NOERROR aa=0 ra=1': 21, 'NOERROR aa=1 ra=0': 2}
+Kings Network {'NOERROR aa=0 ra=1': 62}
+Link Net (First Media) {'NOERROR aa=0 ra=1': 248}
+Moratelindo {'NOERROR aa=0 ra=1': 6}
+MyRepublic {'NOERROR aa=0 ra=1': 23, 'NOERROR aa=1 ra=1': 13, 'REFUSED aa=0 ra=0': 5}
+Orion {'NOERROR aa=0 ra=1': 7}
+Telkom {'NOERROR aa=0 ra=1': 276, 'REFUSED aa=0 ra=1': 3}
+Telkom (IndiHome) {'NOERROR aa=0 ra=1': 126}
+Telkomsel {'NOERROR aa=0 ra=1': 20}
+XL Axiata {'NOERROR aa=0 ra=1': 42}
+XL Axiata FTTH {'NOERROR aa=0 ra=1': 3}
+other {'NOERROR aa=0 ra=1': 505, 'REFUSED aa=0 ra=1': 27, 'NOERROR aa=0 ra=0': 20, 'NOERROR aa=1 ra=1': 14, 'SERVFAIL aa=0 ra=1': 9, 'NOERROR aa=1 ra=0': 2}

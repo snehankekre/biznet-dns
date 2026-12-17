@@ -1,0 +1,124 @@
+=== 2026-12-17 22:14:07 WITA ===
+$ ~/biznet-dns-investigation/round1/tamper.sh
+## reddit.com
+  udp@8.8.8.8 (intercepted): NOERROR: 151.101.193.140 151.101.129.140 151.101.1.140 151.101.65.140
+  udp@192.168.18.1 (ONT)   : NOERROR: 151.101.129.140 151.101.193.140 151.101.65.140 151.101.1.140
+  tcp@8.8.8.8              : NOERROR: 151.101.193.140 151.101.1.140 151.101.65.140 151.101.129.140
+  DoH 1.1.1.1 (truth)      : NOERROR: 151.101.193.140 151.101.65.140 151.101.129.140 151.101.1.140
+## vimeo.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 162.159.138.60 162.159.128.61
+  DoH 1.1.1.1 (truth)      : NOERROR: 162.159.138.60 162.159.128.61
+## pornhub.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 66.254.114.41
+  DoH 1.1.1.1 (truth)      : NOERROR: 66.254.114.41
+## xvideos.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 89.222.127.7 89.222.127.15 89.222.127.12 89.222.127.10 89.222.127.5 89.222.127.11 89.222.127.1 89.222.127.9 89.222.127.6 89.222.127.2 89.222.127.4 89.222.127.8 89.222.127.13 89.222.127.3 89.222.127.14
+  DoH 1.1.1.1 (truth)      : NOERROR: 89.222.127.12 89.222.127.10 89.222.127.1 89.222.127.3 89.222.127.13 89.222.127.14 89.222.127.5 89.222.127.4 89.222.127.2 89.222.127.8 89.222.127.9 89.222.127.11 89.222.127.15 89.222.127.7 89.222.127.6
+## bet365.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 5.226.179.10
+  DoH 1.1.1.1 (truth)      : NOERROR: 5.226.179.10
+## 1xbet.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 172.64.146.192 104.18.41.64
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.18.41.64 172.64.146.192
+## stake.com
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 104.18.37.229 172.64.150.27
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.18.37.229 172.64.150.27
+## thepiratebay.org
+  udp@8.8.8.8 (intercepted): NOERROR: 202.169.44.80
+  udp@192.168.18.1 (ONT)   : NOERROR: 202.169.44.80
+  tcp@8.8.8.8              : NOERROR: 162.159.136.6 162.159.137.6
+  DoH 1.1.1.1 (truth)      : NOERROR: 162.159.137.6 162.159.136.6
+## archive.org
+  udp@8.8.8.8 (intercepted): NOERROR: 207.241.224.2
+  udp@192.168.18.1 (ONT)   : NOERROR: 207.241.224.2
+  tcp@8.8.8.8              : NOERROR: 207.241.224.2
+  DoH 1.1.1.1 (truth)      : NOERROR: 207.241.224.2
+## tumblr.com
+  udp@8.8.8.8 (intercepted): NOERROR: 192.0.77.40
+  udp@192.168.18.1 (ONT)   : NOERROR: 192.0.77.40
+  tcp@8.8.8.8              : NOERROR: 192.0.77.40
+  DoH 1.1.1.1 (truth)      : NOERROR: 192.0.77.40
+## adguard-dns.io
+  udp@8.8.8.8 (intercepted): NOERROR: 195.216.190.134
+  udp@192.168.18.1 (ONT)   : NOERROR: 195.216.190.134
+  tcp@8.8.8.8              : NOERROR: 195.216.190.134
+  DoH 1.1.1.1 (truth)      : NOERROR: 195.216.190.134
+## adguard.com
+  udp@8.8.8.8 (intercepted): NOERROR: 104.18.189.9 104.18.188.9
+  udp@192.168.18.1 (ONT)   : NOERROR: 104.18.188.9 104.18.189.9
+  tcp@8.8.8.8              : NOERROR: 104.18.188.9 104.18.189.9
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.18.188.9 104.18.189.9
+## dns.adguard-dns.com
+  udp@8.8.8.8 (intercepted): NOERROR: 185.113.30.30
+  udp@192.168.18.1 (ONT)   : NOERROR: 185.113.30.30
+  tcp@8.8.8.8              : NOERROR: 185.113.30.30
+  DoH 1.1.1.1 (truth)      : NOERROR: 94.140.15.15 94.140.14.14
+## nextdns.io
+  udp@8.8.8.8 (intercepted): NOERROR: 172.67.68.89 104.26.11.186 104.26.10.186
+  udp@192.168.18.1 (ONT)   : NOERROR: 104.26.10.186 172.67.68.89 104.26.11.186
+  tcp@8.8.8.8              : NOERROR: 104.26.11.186 104.26.10.186 172.67.68.89
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.26.10.186 104.26.11.186 172.67.68.89
+## dns.nextdns.io
+  udp@8.8.8.8 (intercepted): NOERROR: steering.nextdns.io. 172.232.251.168 103.168.146.141
+  udp@192.168.18.1 (ONT)   : NOERROR: steering.nextdns.io. 172.232.251.168 103.168.146.141
+  tcp@8.8.8.8              : NOERROR: steering.nextdns.io. 172.232.251.168 103.168.146.141
+  DoH 1.1.1.1 (truth)      : NOERROR: steering.nextdns.io. 172.232.251.168 103.168.146.141
+## controld.com
+  udp@8.8.8.8 (intercepted): NOERROR: 147.185.34.1
+  udp@192.168.18.1 (ONT)   : NOERROR: 147.185.34.1
+  tcp@8.8.8.8              : NOERROR: 147.185.34.1
+  DoH 1.1.1.1 (truth)      : NOERROR: 147.185.34.1
+## mullvad.net
+  udp@8.8.8.8 (intercepted): NOERROR: 45.83.223.209
+  udp@192.168.18.1 (ONT)   : NOERROR: 45.83.223.209
+  tcp@8.8.8.8              : NOERROR: 45.83.223.209
+  DoH 1.1.1.1 (truth)      : NOERROR: 45.83.223.209
+## protonvpn.com
+  udp@8.8.8.8 (intercepted): NOERROR: 185.159.159.140
+  udp@192.168.18.1 (ONT)   : NOERROR: 185.159.159.140
+  tcp@8.8.8.8              : NOERROR: 185.159.159.140
+  DoH 1.1.1.1 (truth)      : NOERROR: 185.159.159.140
+## nordvpn.com
+  udp@8.8.8.8 (intercepted): NOERROR: 104.19.159.190 104.16.208.203
+  udp@192.168.18.1 (ONT)   : NOERROR: 104.19.159.190 104.16.208.203
+  tcp@8.8.8.8              : NOERROR: 104.16.208.203 104.19.159.190
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.19.159.190 104.16.208.203
+## dns.google
+  udp@8.8.8.8 (intercepted): NOERROR: 8.8.4.4 8.8.8.8
+  udp@192.168.18.1 (ONT)   : NOERROR: 8.8.4.4 8.8.8.8
+  tcp@8.8.8.8              : NOERROR: 8.8.4.4 8.8.8.8
+  DoH 1.1.1.1 (truth)      : NOERROR: 8.8.8.8 8.8.4.4
+## cloudflare-dns.com
+  udp@8.8.8.8 (intercepted): NOERROR: 104.16.249.249 104.16.248.249
+  udp@192.168.18.1 (ONT)   : NOERROR: 104.16.249.249 104.16.248.249
+  tcp@8.8.8.8              : NOERROR: 104.16.249.249 104.16.248.249
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.16.248.249 104.16.249.249
+## dns.quad9.net
+  udp@8.8.8.8 (intercepted): NOERROR: 9.9.9.9 149.112.112.112
+  udp@192.168.18.1 (ONT)   : NOERROR: 9.9.9.9 149.112.112.112
+  tcp@8.8.8.8              : NOERROR: 9.9.9.9 149.112.112.112
+  DoH 1.1.1.1 (truth)      : NOERROR: 9.9.9.9 149.112.112.112
+## example.com
+  udp@8.8.8.8 (intercepted): NOERROR: 104.20.23.154 172.66.147.243
+  udp@192.168.18.1 (ONT)   : NOERROR: 104.20.23.154 172.66.147.243
+  tcp@8.8.8.8              : NOERROR: 104.20.23.154 172.66.147.243
+  DoH 1.1.1.1 (truth)      : NOERROR: 104.20.23.154 172.66.147.243
+## nx-1797516847-qzv.com
+  udp@8.8.8.8 (intercepted): NXDOMAIN:
+  udp@192.168.18.1 (ONT)   : NXDOMAIN:
+  tcp@8.8.8.8              : NXDOMAIN:
+  DoH 1.1.1.1 (truth)      : NXDOMAIN: 
+[exit 0]
+

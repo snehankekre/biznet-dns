@@ -1,0 +1,33 @@
+=== 2026-12-17 22:25:51 WITA ===
+$ curl -s -m 5 -D - -o /tmp/ont.$$ http://192.168.18.1/ | head -8; grep -io "<title>[^<]*" /tmp/ont.$$; rm -f /tmp/ont.$$
+HTTP/1.1 200 OK
+Cache-control:no-cache, no-store, max-age=0
+Content-Type:text/html; charset=UTF-8
+Pragma:no-cache
+Transfer-Encoding:chunked
+X-Frame-Options:SAMEORIGIN
+Connection:Keep-Alive
+X-XSS-Protection:1; mode=block
+<title>
+[exit 0]
+
+=== 2026-12-17 22:25:52 WITA ===
+$ curl -sk -m 5 -o /dev/null -w "https %{http_code}
+" https://192.168.18.1/
+https 000
+[exit 7]
+
+=== 2026-12-17 22:25:52 WITA ===
+$ dig +short CH TXT version.bind @192.168.18.1; dig +short CH TXT version.server @192.168.18.1
+;; connection timed out; no servers could be reached
+[exit 0]
+
+=== 2026-12-17 22:26:07 WITA ===
+$ echo "ARIN:"; whois -h whois.arin.net 154.18.17.2 | grep -E "^(OrgName|NetName)"; whois -h whois.arin.net 154.54.92.70 | grep -E "^(OrgName|NetName)"
+ARIN:
+NetName:        COGENT-154-18-16
+OrgName:        Cogent Communications, LLC
+NetName:        COGENT-154-54-16
+OrgName:        Cogent Communications, LLC
+[exit 0]
+

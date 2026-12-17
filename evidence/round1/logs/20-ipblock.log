@@ -1,0 +1,31 @@
+=== 2026-12-17 22:26:18 WITA ===
+$ for hp in 66.254.114.41:443 66.254.114.41:80 89.222.127.7:443 5.226.179.10:443 162.159.138.60:443; do echo "biznet $hp: $(curl -s -m 4 -o /dev/null -w "connect=%{time_connect}" telnet://$hp </dev/null)"; done
+biznet 66.254.114.41:443: connect=0.000000
+biznet 66.254.114.41:80: connect=0.000000
+biznet 89.222.127.7:443: connect=0.193326
+biznet 5.226.179.10:443: connect=0.000000
+biznet 162.159.138.60:443: connect=0.023317
+[exit 0]
+
+=== 2026-12-17 22:26:38 WITA ===
+$ mullvad connect --wait >/dev/null; mullvad status | head -2
+Connected
+    Relay:                  my-kul-wg-002
+[exit 0]
+
+=== 2026-12-17 22:26:43 WITA ===
+$ for hp in 66.254.114.41:443 66.254.114.41:80 89.222.127.7:443 5.226.179.10:443 162.159.138.60:443; do echo "mullvad $hp: $(curl -s -m 4 -o /dev/null -w "connect=%{time_connect}" telnet://$hp </dev/null)"; done
+mullvad 66.254.114.41:443: connect=1.289658
+mullvad 66.254.114.41:80: connect=1.287571
+mullvad 89.222.127.7:443: connect=1.283119
+mullvad 5.226.179.10:443: connect=1.044689
+mullvad 162.159.138.60:443: connect=1.047020
+[exit 0]
+
+=== 2026-12-17 22:27:04 WITA ===
+$ mullvad disconnect --wait; mullvad status | head -1
+Disconnecting
+Disconnected
+Disconnected
+[exit 0]
+

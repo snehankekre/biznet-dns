@@ -1,0 +1,63 @@
+=== 2026-12-17 22:45:05 WITA ===
+$ echo "[] 203.142.72.98"; for q in version.bind hostname.bind id.server; do dig  +time=3 +tries=1 +short CH TXT $q @203.142.72.98 | tr '
+' ' '; echo " <- $q"; done; dig  +time=3 +tries=1 +short TXT o-o.myaddr.l.google.com @203.142.72.98 | tr '
+' ' '; echo; dig  +time=3 +tries=1 +short whoami.akamai.net @203.142.72.98; dig  +time=3 +tries=1 +short vimeo.com @203.142.72.98 | tr '
+' ' '; echo '<- vimeo'; dig  +time=3 +tries=1 +dnssec dnssec-failed.org @203.142.72.98 | grep -E 'status'; dig  +time=3 +tries=1 google.com @203.142.72.98 | grep -A1 'ANSWER SECTION' | tail -1
+[] 203.142.72.98
+ <- version.bind
+ <- hostname.bind
+ <- id.server
+"203.142.72.98" 
+203.142.72.98
+202.169.44.80 <- vimeo
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 6998
+google.com.		233	IN	A	172.253.118.138
+[exit 0]
+
+=== 2026-12-17 22:45:05 WITA ===
+$ echo "[+tcp] 203.142.72.98"; for q in version.bind hostname.bind id.server; do dig +tcp +time=3 +tries=1 +short CH TXT $q @203.142.72.98 | tr '
+' ' '; echo " <- $q"; done; dig +tcp +time=3 +tries=1 +short TXT o-o.myaddr.l.google.com @203.142.72.98 | tr '
+' ' '; echo; dig +tcp +time=3 +tries=1 +short whoami.akamai.net @203.142.72.98; dig +tcp +time=3 +tries=1 +short vimeo.com @203.142.72.98 | tr '
+' ' '; echo '<- vimeo'; dig +tcp +time=3 +tries=1 +dnssec dnssec-failed.org @203.142.72.98 | grep -E 'status'; dig +tcp +time=3 +tries=1 google.com @203.142.72.98 | grep -A1 'ANSWER SECTION' | tail -1
+[+tcp] 203.142.72.98
+ <- version.bind
+ <- hostname.bind
+ <- id.server
+"203.142.72.98" 
+203.142.72.98
+202.169.44.80 <- vimeo
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38857
+google.com.		243	IN	A	172.253.118.139
+[exit 0]
+
+=== 2026-12-17 22:45:06 WITA ===
+$ echo "[] 182.253.196.238"; for q in version.bind hostname.bind id.server; do dig  +time=3 +tries=1 +short CH TXT $q @182.253.196.238 | tr '
+' ' '; echo " <- $q"; done; dig  +time=3 +tries=1 +short TXT o-o.myaddr.l.google.com @182.253.196.238 | tr '
+' ' '; echo; dig  +time=3 +tries=1 +short whoami.akamai.net @182.253.196.238; dig  +time=3 +tries=1 +short vimeo.com @182.253.196.238 | tr '
+' ' '; echo '<- vimeo'; dig  +time=3 +tries=1 +dnssec dnssec-failed.org @182.253.196.238 | grep -E 'status'; dig  +time=3 +tries=1 google.com @182.253.196.238 | grep -A1 'ANSWER SECTION' | tail -1
+[] 182.253.196.238
+ <- version.bind
+ <- hostname.bind
+ <- id.server
+"182.253.196.238" 
+182.253.196.238
+202.169.44.80 <- vimeo
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 21827
+google.com.		143	IN	A	74.125.130.102
+[exit 0]
+
+=== 2026-12-17 22:45:08 WITA ===
+$ echo "[+tcp] 182.253.196.238"; for q in version.bind hostname.bind id.server; do dig +tcp +time=3 +tries=1 +short CH TXT $q @182.253.196.238 | tr '
+' ' '; echo " <- $q"; done; dig +tcp +time=3 +tries=1 +short TXT o-o.myaddr.l.google.com @182.253.196.238 | tr '
+' ' '; echo; dig +tcp +time=3 +tries=1 +short whoami.akamai.net @182.253.196.238; dig +tcp +time=3 +tries=1 +short vimeo.com @182.253.196.238 | tr '
+' ' '; echo '<- vimeo'; dig +tcp +time=3 +tries=1 +dnssec dnssec-failed.org @182.253.196.238 | grep -E 'status'; dig +tcp +time=3 +tries=1 google.com @182.253.196.238 | grep -A1 'ANSWER SECTION' | tail -1
+[+tcp] 182.253.196.238
+ <- version.bind
+ <- hostname.bind
+ <- id.server
+"2404:8000:a0:4302::2" 
+182.253.196.238
+202.169.44.80 <- vimeo
+google.com.		187	IN	A	74.125.130.100
+[exit 0]
+

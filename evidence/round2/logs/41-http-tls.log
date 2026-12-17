@@ -1,0 +1,60 @@
+=== 2026-12-17 22:46:53 WITA ===
+$ ./httptls.sh
+## (a) plain HTTP to the real IP with the real Host
+vimeo.com         162.159.138.60  302 redirect=https://vimeo.com/watch-home?lohp=1 connect=0.022026s total=0.049243s [curl exit 0]
+pornhub.com       66.254.114.41   000 redirect= connect=0.000000s total=8.006641s [curl exit 28]
+xvideos.com       89.222.127.7    301 redirect=https://www.xvideos.com/ connect=2.203522s total=2.411290s [curl exit 0]
+bet365.com        5.226.179.10    000 redirect= connect=0.000000s total=8.005131s [curl exit 28]
+thepiratebay.org  162.159.136.6   301 redirect=https://thepiratebay.org/ connect=0.022544s total=0.048981s [curl exit 0]
+xnxx.com          152.233.100.1   301 redirect=https://www.xnxx.com/ connect=1.193809s total=1.391755s [curl exit 0]
+1337x.to          172.67.188.67   301 redirect=https://1337x.to/ connect=0.032551s total=0.079111s [curl exit 0]
+nyaa.si           186.2.163.20    301 redirect=https://nyaa.si/ connect=0.202219s total=1.057828s [curl exit 0]
+stake.com         172.64.150.27   301 redirect=https://stake.com/ connect=0.034142s total=0.094893s [curl exit 0]
+## (a2) HTTPS to the real IP with the real SNI
+vimeo.com         162.159.138.60  302 redirect=https://vimeo.com/watch-home?lohp=1 connect=0.021738s total=0.072987s [curl exit 0]
+pornhub.com       66.254.114.41   000 redirect= connect=0.000000s total=8.006223s [curl exit 28]
+xvideos.com       89.222.127.7    301 redirect=https://www.xvideos.com/ connect=0.199601s total=1.008230s [curl exit 0]
+bet365.com        5.226.179.10    000 redirect= connect=0.000000s total=8.003066s [curl exit 28]
+thepiratebay.org  162.159.136.6   302 redirect=http://thepiratebay.org/index.html connect=0.021871s total=0.102782s [curl exit 0]
+xnxx.com          152.233.100.1   301 redirect=https://www.xnxx.com/ connect=1.194045s total=2.225550s [curl exit 0]
+1337x.to          172.67.188.67   403 redirect= connect=0.106744s total=0.350779s [curl exit 0]
+nyaa.si           186.2.163.20    200 redirect= connect=0.205180s total=1.281684s [curl exit 0]
+stake.com         172.64.150.27   200 redirect= connect=0.032379s total=1.341758s [curl exit 0]
+## (b) plain HTTP, blocked Host header, sent to unrelated allowed IPs (example.com on Cloudflare 104.20.23.154; Akamai 23.192.228.80)
+104.20.23.154   Host:example.org       HTTP/1.1 200 OK  Server: cloudflare  200 redirect= connect=0.034689s total=0.087340s  [exit 0]
+104.20.23.154   Host:vimeo.com         HTTP/1.1 302 Found  Location: https://vimeo.com/watch-home?lohp=1  Server: cloudflare  302 redirect=https://vimeo.com/watch-home?lohp=1 connect=0.033610s total=0.074257s  [exit 0]
+104.20.23.154   Host:pornhub.com       HTTP/1.1 409 Conflict  Server: cloudflare  409 redirect= connect=0.033382s total=0.073158s  [exit 0]
+104.20.23.154   Host:xvideos.com       HTTP/1.1 530 <none>  Server: cloudflare  530 redirect= connect=0.033364s total=0.083041s  [exit 0]
+104.20.23.154   Host:bet365.com        HTTP/1.1 301 Moved Permanently  Location: https://www.bet365.com/  Server: cloudflare  301 redirect=https://www.bet365.com/ connect=0.034443s total=0.070014s  [exit 0]
+104.20.23.154   Host:thepiratebay.org  HTTP/1.1 301 Moved Permanently  Location: https://thepiratebay.org/  Server: cloudflare  301 redirect=https://thepiratebay.org/ connect=0.033784s total=0.094748s  [exit 0]
+104.20.23.154   Host:xnxx.com          HTTP/1.1 530 <none>  Server: cloudflare  530 redirect= connect=0.033692s total=0.093769s  [exit 0]
+104.20.23.154   Host:1337x.to          HTTP/1.1 301 Moved Permanently  Location: https://1337x.to/  Server: cloudflare  301 redirect=https://1337x.to/ connect=0.032029s total=0.080866s  [exit 0]
+23.192.228.80   Host:example.org       HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.201800s total=0.670181s  [exit 0]
+23.192.228.80   Host:vimeo.com         HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.206769s total=0.440441s  [exit 0]
+23.192.228.80   Host:pornhub.com       HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.228957s total=0.505504s  [exit 0]
+23.192.228.80   Host:xvideos.com       HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.202877s total=1.158317s  [exit 0]
+23.192.228.80   Host:bet365.com        HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.206775s total=0.496478s  [exit 0]
+23.192.228.80   Host:thepiratebay.org  HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.206226s total=0.662535s  [exit 0]
+23.192.228.80   Host:xnxx.com          HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.202342s total=0.977101s  [exit 0]
+23.192.228.80   Host:1337x.to          HTTP/1.0 400 Bad Request  Server: AkamaiGHost  400 redirect= connect=0.201333s total=0.428820s  [exit 0]
+## (c) TLS ClientHello with blocked SNI to unrelated allowed IPs (handshake completion only, no cert verification)
+104.20.23.154:443 SNI=example.org: TLS handshake completed 115ms, server cert subject= /CN=example.org
+104.20.23.154:443 SNI=vimeo.com: TLS handshake completed 89ms, server cert subject= /CN=vimeo.com
+104.20.23.154:443 SNI=pornhub.com: TLS SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081) after 77ms
+104.20.23.154:443 SNI=xvideos.com: TLS handshake completed 112ms, server cert subject= /OU=Domain Control Validated/OU=PositiveSSL Multi-Domain/CN=xvideos.com
+104.20.23.154:443 SNI=bet365.com: TLS handshake completed 105ms, server cert subject= /CN=bet365.com
+104.20.23.154:443 SNI=thepiratebay.org: TLS handshake completed 96ms, server cert subject= /CN=thepiratebay.org
+104.20.23.154:443 SNI=xnxx.com: TLS SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081) after 78ms
+104.20.23.154:443 SNI=1337x.to: TLS handshake completed 99ms, server cert subject= /CN=1337x.to
+104.20.23.154:443 SNI=nyaa.si: TLS SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1081) after 82ms
+23.192.228.80:443 SNI=example.org: TLS handshake completed 473ms, server cert subject= /C=US/ST=California/L=Los Angeles/O=Internet Corporation for Assigned Names and Numbers/CN=*.example.org
+23.192.228.80:443 SNI=vimeo.com: TLS handshake completed 453ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=pornhub.com: TLS handshake completed 435ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=xvideos.com: TLS handshake completed 449ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=bet365.com: TLS handshake completed 453ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=thepiratebay.org: TLS handshake completed 429ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=xnxx.com: TLS handshake completed 452ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=1337x.to: TLS handshake completed 442ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+23.192.228.80:443 SNI=nyaa.si: TLS handshake completed 428ms, server cert subject= /C=US/ST=Massachusetts/L=Cambridge/O=Akamai Technologies, Inc./CN=a248.e.akamai.net
+[exit 0]
+

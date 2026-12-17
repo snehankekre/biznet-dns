@@ -1,0 +1,55 @@
+=== 2026-12-17 22:18:43 WITA ===
+$ ssh -i ~/.ssh/<router-key> -o BatchMode=yes admin@192.168.50.1 'date; for hp in 94.140.14.14:853 94.140.14.14:443 94.140.15.15:853 94.140.15.15:443 185.113.30.30:853 1.1.1.1:853 8.8.8.8:853; do r=$(curl -s -m 4 -o /dev/null -w "%{time_connect}" telnet://$hp </dev/null 2>&1); echo "router $hp time_connect=$r exit=$?"; done; cat /etc/stubby/stubby.yml 2>/dev/null | grep -vE "^\s*#|^\s*$" | head -30; ps | grep -E "stubby|dnsmasq" | grep -v grep'
+Thu Dec 17 22:18:43 GMT 2026
+router 94.140.14.14:853 time_connect= exit=0
+router 94.140.14.14:443 time_connect= exit=0
+router 94.140.15.15:853 time_connect= exit=0
+router 94.140.15.15:443 time_connect= exit=0
+router 185.113.30.30:853 time_connect= exit=0
+router 1.1.1.1:853 time_connect= exit=0
+router 8.8.8.8:853 time_connect= exit=0
+resolution_type: GETDNS_RESOLUTION_STUB
+dns_transport_list:
+  - GETDNS_TRANSPORT_TLS
+  - GETDNS_TRANSPORT_UDP
+  - GETDNS_TRANSPORT_TCP
+tls_authentication: GETDNS_AUTHENTICATION_NONE
+tls_query_padding_blocksize: 128
+tls_ca_file: "/etc/ssl/certs/ca-certificates.crt"
+appdata_dir: "/var/lib/misc"
+resolvconf: "/tmp/resolv.conf"
+edns_client_subnet_private: 1
+round_robin_upstreams: 1
+idle_timeout: 9000
+tls_connection_retries: 2
+tls_backoff_time: 900
+timeout: 3000
+limit_outstanding_queries: 450
+listen_addresses:
+  - 127.0.1.1@53
+upstream_recursive_servers:
+  - address_data: 1.1.1.1
+    tls_port: 853
+    tls_auth_name: "cloudflare-dns.com"
+  - address_data: 1.0.0.1
+    tls_port: 853
+    tls_auth_name: "cloudflare-dns.com"
+ 4700 nobody    1544 S    dnsmasq --log-async
+ 4701 admin     1496 S    dnsmasq --log-async
+ 5651 admin     5648 S    /usr/sbin/stubby -g -C /etc/stubby/stubby.yml
+[exit 0]
+
+=== 2026-12-17 22:18:50 WITA ===
+$ ssh -i ~/.ssh/<router-key> -o BatchMode=yes admin@192.168.50.1 'date; for hp in 94.140.14.14:853 94.140.14.14:443 94.140.15.15:853 94.140.15.15:443 94.140.14.140:853 185.113.30.30:853 1.1.1.1:853 8.8.8.8:853; do ( echo | openssl s_client -connect $hp -servername dns.adguard-dns.com > /tmp/o.$$ 2>&1 & p=$!; sleep 5; kill $p 2>/dev/null ); r=$(grep -m1 -oE "^CONNECTED|subject=.*CN ?= ?[^,/]*|connect:errno=[0-9]+|Connection refused|Connection timed out" /tmp/o.$$ | tr "
+" " "); echo "router $hp -> ${r:-no TCP connection within 5s}"; done; rm -f /tmp/o.*'
+Thu Dec 17 22:18:50 GMT 2026
+router 94.140.14.14:853 -> no TCP connection within 5s
+router 94.140.14.14:443 -> CONNECTED 
+router 94.140.15.15:853 -> no TCP connection within 5s
+router 94.140.15.15:443 -> CONNECTED 
+router 94.140.14.140:853 -> no TCP connection within 5s
+router 185.113.30.30:853 -> no TCP connection within 5s
+router 1.1.1.1:853 -> CONNECTED 
+router 8.8.8.8:853 -> CONNECTED 
+[exit 0]
+

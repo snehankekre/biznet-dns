@@ -1,0 +1,166 @@
+2026-12-17 22:42:48 a1 udp-8.8.8.8 (intercepted) <cid>a10tc79cq2rxv.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a10tc79cq2rxv.oast.live A
+  178.128.210.172
+2026-12-17 22:42:48 a2 udp-1.1.1.1 (intercepted) <cid>a20zwafj4vrye.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a20zwafj4vrye.oast.live A
+  178.128.210.172
+2026-12-17 22:42:48 b1 tcp-8.8.8.8 <cid>b10ufa98ge6ft.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b10ufa98ge6ft.oast.live A
+  178.128.210.172
+2026-12-17 22:42:48 c1 dot-1.1.1.1 (control) <cid>c104rjtu4dwr9.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c104rjtu4dwr9.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c104rjtu4dwr9.oast.live A/IN: NOERROR flags=QR RD RA 117ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:48 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d10v6m6t4vbcd.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d10v6m6t4vbcd.oast.live A
+  178.128.210.172
+2026-12-17 22:42:49 e1 tcp-94.140.14.14 (AdGuard) <cid>e10zww97v4eg9.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e10zww97v4eg9.oast.live A
+  94.140.14.33
+2026-12-17 22:42:51 a1 udp-8.8.8.8 (intercepted) <cid>a11hcme3k6v9s.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a11hcme3k6v9s.oast.live A
+  178.128.210.172
+2026-12-17 22:42:51 a2 udp-1.1.1.1 (intercepted) <cid>a21y94bszb67b.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a21y94bszb67b.oast.live A
+  178.128.210.172
+2026-12-17 22:42:51 b1 tcp-8.8.8.8 <cid>b118wjfwfnpav.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b118wjfwfnpav.oast.live A
+  178.128.210.172
+2026-12-17 22:42:51 c1 dot-1.1.1.1 (control) <cid>c11cyyqheqwk7.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c11cyyqheqwk7.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c11cyyqheqwk7.oast.live A/IN: NOERROR flags=QR RD RA 158ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:51 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d11p5n9hrsgzu.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d11p5n9hrsgzu.oast.live A
+  178.128.210.172
+2026-12-17 22:42:51 e1 tcp-94.140.14.14 (AdGuard) <cid>e11ru49xfsyhh.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e11ru49xfsyhh.oast.live A
+  94.140.14.33
+2026-12-17 22:42:53 a1 udp-8.8.8.8 (intercepted) <cid>a127v2jpc4hym.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short <cid>a127v2jpc4hym.oast.live A
+  178.128.210.172
+2026-12-17 22:42:53 a2 udp-1.1.1.1 (intercepted) <cid>a22nwwckjmhjn.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short <cid>a22nwwckjmhjn.oast.live A
+  178.128.210.172
+2026-12-17 22:42:53 b1 tcp-8.8.8.8 <cid>b122j2huk2gce.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short <cid>b122j2huk2gce.oast.live A
+  178.128.210.172
+2026-12-17 22:42:54 c1 dot-1.1.1.1 (control) <cid>c12ztt3wc7erb.oast.live
+  $ ~/Downloads/biznet-dns-investigation/round2-local/scripts/../venv/bin/python ~/Downloads/biznet-dns-investigation/round2-local/scripts/q.py dot 1.1.1.1 <cid>c12ztt3wc7erb.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 <cid>c12ztt3wc7erb.oast.live A/IN: NOERROR flags=QR RD RA 155ms ans=[3600 A 178.128.210.172]
+2026-12-17 22:42:54 d1 udp-ONT 192.168.18.1 (Biznet resolvers) <cid>d12dvxfhn6fu6.oast.live
+  $ dig +time=3 +tries=1 @192.168.18.1 +short <cid>d12dvxfhn6fu6.oast.live A
+  178.128.210.172
+2026-12-17 22:42:54 e1 tcp-94.140.14.14 (AdGuard) <cid>e124h3hfuuaen.oast.live
+  $ dig +tcp +time=3 +tries=1 @94.140.14.14 +short <cid>e124h3hfuuaen.oast.live A
+  94.140.14.33
+2026-12-17 22:45:52 f0 udp-8.8.8.8 with ECS+NSID+cookie+opt65001 <cid>f04jtgb9qjyt.oast.live
+  $ dig +short +time=3 +tries=1 +subnet=1.2.3.0/24 +nsid +ednsopt=10:0102030405060708 +ednsopt=65001:cafe <cid>f04jtgb9qjyt.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:52 g0 udp-8.8.8.8 mixed-case qname <cid>g05Gn43K4DnJ.OaSt.lIvE
+  $ dig +short +time=3 +tries=1 <cid>g05Gn43K4DnJ.OaSt.lIvE @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:52 h0 udp-8.8.8.8 deep name x3.x2.x1.<cid>h07sh8w4ty7c.oast.live
+  $ dig +short +time=3 +tries=1 x3.x2.x1.<cid>h07sh8w4ty7c.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:52 i0 tcp-8.8.8.8 deep name x3.x2.x1.<cid>i0zm7jncpg6q.oast.live
+  $ dig +tcp +short +time=3 +tries=1 x3.x2.x1.<cid>i0zm7jncpg6q.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:52 j0 dot-1.1.1.1 deep name x3.x2.x1.<cid>j0edbem5zp7n.oast.live
+  $ ../venv/bin/python q.py dot 1.1.1.1 x3.x2.x1.<cid>j0edbem5zp7n.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 x3.x2.x1.<cid>j0edbem5zp7n.oast.live A/IN: NOERROR flags=QR RD RA 251ms ans=[3600 A 178.128.210.172] 
+2026-12-17 22:45:53 k0 udp-8.8.8.8 AAAA <cid>k0pgb3e46qwr.oast.live
+  $ dig +short +time=3 +tries=1 AAAA <cid>k0pgb3e46qwr.oast.live @8.8.8.8
+  
+2026-12-17 22:45:56 f1 udp-8.8.8.8 with ECS+NSID+cookie+opt65001 <cid>f1n6huf6jv7p.oast.live
+  $ dig +short +time=3 +tries=1 +subnet=1.2.3.0/24 +nsid +ednsopt=10:0102030405060708 +ednsopt=65001:cafe <cid>f1n6huf6jv7p.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:56 g1 udp-8.8.8.8 mixed-case qname <cid>g1uFqB8FkDy5.OaSt.lIvE
+  $ dig +short +time=3 +tries=1 <cid>g1uFqB8FkDy5.OaSt.lIvE @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:56 h1 udp-8.8.8.8 deep name x3.x2.x1.<cid>h1uww4vbtunb.oast.live
+  $ dig +short +time=3 +tries=1 x3.x2.x1.<cid>h1uww4vbtunb.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:57 i1 tcp-8.8.8.8 deep name x3.x2.x1.<cid>i1e3vpgr9e64.oast.live
+  $ dig +tcp +short +time=3 +tries=1 x3.x2.x1.<cid>i1e3vpgr9e64.oast.live @8.8.8.8
+  178.128.210.172 
+2026-12-17 22:45:57 j1 dot-1.1.1.1 deep name x3.x2.x1.<cid>j1d6xafwf6e3.oast.live
+  $ ../venv/bin/python q.py dot 1.1.1.1 x3.x2.x1.<cid>j1d6xafwf6e3.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 x3.x2.x1.<cid>j1d6xafwf6e3.oast.live A/IN: NOERROR flags=QR RD RA 244ms ans=[3600 A 178.128.210.172] 
+2026-12-17 22:45:57 k1 udp-8.8.8.8 AAAA <cid>k1bywycbsvy8.oast.live
+  $ dig +short +time=3 +tries=1 AAAA <cid>k1bywycbsvy8.oast.live @8.8.8.8
+  
+2026-12-17 22:53:50 l0 udp direct to authoritative 178.128.210.172 <cid>l05wbw6c4rn7.oast.live
+  $ dig +norecurse +time=3 +tries=1 <cid>l05wbw6c4rn7.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +norecurse +time=3 +tries=1 <cid>l05wbw6c4rn7.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 20954 ;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1  ;; OPT PSEUDOSECTION: ; EDNS: version: 0, flags:; udp: 1232 ;; QUESTION SECTION: ;<cid>l05wbw6c4rn7.oast.live. IN A  ;; Query time: 32 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:50 WITA 2026 ;; MSG SIZE  rcvd: 71  
+2026-12-17 22:53:50 m0 tcp direct to authoritative 178.128.210.172 <cid>m0wuvpwcumhd.oast.live
+  $ dig +tcp +norecurse +time=3 +tries=1 <cid>m0wuvpwcumhd.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +tcp +norecurse +time=3 +tries=1 <cid>m0wuvpwcumhd.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 46508 ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 2  ;; QUESTION SECTION: ;<cid>m0wuvpwcumhd.oast.live. IN A  ;; ANSWER SECTION: <cid>m0wuvpwcumhd.oast.live. 3600 IN A 178.128.210.172  ;; AUTHORITY SECTION: <cid>m0wuvpwcumhd.oast.live. 3600 IN NS ns1.oast.live. <cid>m0wuvpwcumhd.oast.live. 3600 IN NS ns2.oast.live.  ;; ADDITIONAL SECTION: ns1.oast.live.		3600	IN	A	178.128.210.172 ns2.oast.live.		3600	IN	A	178.128.210.172  ;; Query time: 33 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:50 WITA 2026 ;; MSG SIZE  rcvd: 314  
+2026-12-17 22:53:51 l1 udp direct to authoritative 178.128.210.172 <cid>l1des5kuvvd9.oast.live
+  $ dig +norecurse +time=3 +tries=1 <cid>l1des5kuvvd9.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +norecurse +time=3 +tries=1 <cid>l1des5kuvvd9.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 52783 ;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1  ;; OPT PSEUDOSECTION: ; EDNS: version: 0, flags:; udp: 1232 ;; QUESTION SECTION: ;<cid>l1des5kuvvd9.oast.live. IN A  ;; Query time: 37 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:51 WITA 2026 ;; MSG SIZE  rcvd: 71  
+2026-12-17 22:53:51 m1 tcp direct to authoritative 178.128.210.172 <cid>m1tzubfx8azj.oast.live
+  $ dig +tcp +norecurse +time=3 +tries=1 <cid>m1tzubfx8azj.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +tcp +norecurse +time=3 +tries=1 <cid>m1tzubfx8azj.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49624 ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 2  ;; QUESTION SECTION: ;<cid>m1tzubfx8azj.oast.live. IN A  ;; ANSWER SECTION: <cid>m1tzubfx8azj.oast.live. 3600 IN A 178.128.210.172  ;; AUTHORITY SECTION: <cid>m1tzubfx8azj.oast.live. 3600 IN NS ns1.oast.live. <cid>m1tzubfx8azj.oast.live. 3600 IN NS ns2.oast.live.  ;; ADDITIONAL SECTION: ns1.oast.live.		3600	IN	A	178.128.210.172 ns2.oast.live.		3600	IN	A	178.128.210.172  ;; Query time: 31 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:51 WITA 2026 ;; MSG SIZE  rcvd: 314  
+2026-12-17 22:53:52 l2 udp direct to authoritative 178.128.210.172 <cid>l2mp5t6jt9hd.oast.live
+  $ dig +norecurse +time=3 +tries=1 <cid>l2mp5t6jt9hd.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +norecurse +time=3 +tries=1 <cid>l2mp5t6jt9hd.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 41999 ;; flags: qr ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1  ;; OPT PSEUDOSECTION: ; EDNS: version: 0, flags:; udp: 1232 ;; QUESTION SECTION: ;<cid>l2mp5t6jt9hd.oast.live. IN A  ;; Query time: 33 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:52 WITA 2026 ;; MSG SIZE  rcvd: 71  
+2026-12-17 22:53:52 m2 tcp direct to authoritative 178.128.210.172 <cid>m25krpejy25w.oast.live
+  $ dig +tcp +norecurse +time=3 +tries=1 <cid>m25krpejy25w.oast.live @178.128.210.172
+   ; <<>> DiG 9.10.6 <<>> +tcp +norecurse +time=3 +tries=1 <cid>m25krpejy25w.oast.live @178.128.210.172 ;; global options: +cmd ;; Got answer: ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39765 ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 2  ;; QUESTION SECTION: ;<cid>m25krpejy25w.oast.live. IN A  ;; ANSWER SECTION: <cid>m25krpejy25w.oast.live. 3600 IN A 178.128.210.172  ;; AUTHORITY SECTION: <cid>m25krpejy25w.oast.live. 3600 IN NS ns1.oast.live. <cid>m25krpejy25w.oast.live. 3600 IN NS ns2.oast.live.  ;; ADDITIONAL SECTION: ns1.oast.live.		3600	IN	A	178.128.210.172 ns2.oast.live.		3600	IN	A	178.128.210.172  ;; Query time: 33 msec ;; SERVER: 178.128.210.172#53(178.128.210.172) ;; WHEN: Thu Dec 17 22:53:53 WITA 2026 ;; MSG SIZE  rcvd: 314  
+2026-12-17 22:54:02 n0 udp RD=1 direct to authoritative 178.128.210.172 <cid>n0w3qx7qmqwr.oast.live
+  $ dig +time=3 +tries=1 <cid>n0w3qx7qmqwr.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39161 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>n0w3qx7qmqwr.oast.live. IN A <cid>n0w3qx7qmqwr.oast.live. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:03 n1 udp RD=1 direct to authoritative 178.128.210.172 <cid>n1ju9vfcj2vv.oast.live
+  $ dig +time=3 +tries=1 <cid>n1ju9vfcj2vv.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30056 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>n1ju9vfcj2vv.oast.live. IN A <cid>n1ju9vfcj2vv.oast.live. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:04 n2 udp RD=1 direct to authoritative 178.128.210.172 <cid>n2hk3fc6ahbz.oast.live
+  $ dig +time=3 +tries=1 <cid>n2hk3fc6ahbz.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54051 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>n2hk3fc6ahbz.oast.live. IN A <cid>n2hk3fc6ahbz.oast.live. 3600 IN A 178.128.210.172 
+NOTE 2026-12-17 22:54:26: batch-2 names above (tags f-n) had 32-character labels; interactsh records only 33-character labels (20 cid + 13 nonce), so they were never logged. Resent below as batch 3 with 33-character labels.
+2026-12-17 22:54:26 f0 udp-8.8.8.8 with ECS+NSID+cookie+opt65001 <cid>f0yzpwxgczyss.oast.live
+  $ dig +time=3 +tries=1 +subnet=1.2.3.0/24 +nsid +ednsopt=10:0102030405060708 +ednsopt=65001:cafe <cid>f0yzpwxgczyss.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45668 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>f0yzpwxgczyss.oast.live. IN	A <cid>f0yzpwxgczyss.oast.live. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:26 g0 udp-8.8.8.8 mixed-case qname <cid>g0jXgVk6h7t3w.oAsT.LiVe
+  $ dig +time=3 +tries=1 <cid>g0jXgVk6h7t3w.oAsT.LiVe @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 21046 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>g0jXgVk6h7t3w.oAsT.LiVe. IN	A <cid>g0jXgVk6h7t3w.oAsT.LiVe. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:26 h0 udp-8.8.8.8 deep name x3.x2.x1.<cid>h0adnuhtmbeb7.oast.live
+  $ dig +time=3 +tries=1 x3.x2.x1.<cid>h0adnuhtmbeb7.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22078 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;x3.x2.x1.<cid>h0adnuhtmbeb7.oast.live. IN A x3.x2.x1.<cid>h0adnuhtmbeb7.oast.live. 3600 IN A	178.128.210.172 
+2026-12-17 22:54:27 i0 tcp-8.8.8.8 deep name x3.x2.x1.<cid>i0fc6xqtg3jpj.oast.live
+  $ dig +tcp +time=3 +tries=1 x3.x2.x1.<cid>i0fc6xqtg3jpj.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61208 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 512 ;x3.x2.x1.<cid>i0fc6xqtg3jpj.oast.live. IN A x3.x2.x1.<cid>i0fc6xqtg3jpj.oast.live. 3600 IN A	178.128.210.172 
+2026-12-17 22:54:27 j0 dot-1.1.1.1 deep name x3.x2.x1.<cid>j0xm2cdxarg7p.oast.live
+  $ ../venv/bin/python q.py dot 1.1.1.1 x3.x2.x1.<cid>j0xm2cdxarg7p.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 x3.x2.x1.<cid>j0xm2cdxarg7p.oast.live A/IN: NOERROR flags=QR RD RA 245ms ans=[3600 A 178.128.210.172] 
+2026-12-17 22:54:27 k0 udp-8.8.8.8 AAAA <cid>k04kcxgwp83kd.oast.live
+  $ dig +time=3 +tries=1 AAAA <cid>k04kcxgwp83kd.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35193 ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>k04kcxgwp83kd.oast.live. IN	AAAA 
+2026-12-17 22:54:28 m0 tcp direct to authoritative 178.128.210.172 <cid>m0gg3sfdfxdbw.oast.live
+  $ dig +tcp +norecurse +time=3 +tries=1 <cid>m0gg3sfdfxdbw.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50640 ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 2 ;<cid>m0gg3sfdfxdbw.oast.live. IN	A <cid>m0gg3sfdfxdbw.oast.live. 3600 IN A 178.128.210.172 ns1.oast.live.		3600	IN	A	178.128.210.172 ns2.oast.live.		3600	IN	A	178.128.210.172 
+2026-12-17 22:54:28 n0 udp RD=1 direct to authoritative 178.128.210.172 <cid>n0g52xb68etkp.oast.live
+  $ dig +time=3 +tries=1 <cid>n0g52xb68etkp.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33147 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>n0g52xb68etkp.oast.live. IN	A <cid>n0g52xb68etkp.oast.live. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:30 f1 udp-8.8.8.8 with ECS+NSID+cookie+opt65001 <cid>f1pdfxhx99juj.oast.live
+  $ dig +time=3 +tries=1 +subnet=1.2.3.0/24 +nsid +ednsopt=10:0102030405060708 +ednsopt=65001:cafe <cid>f1pdfxhx99juj.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 53529 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>f1pdfxhx99juj.oast.live. IN	A <cid>f1pdfxhx99juj.oast.live. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:30 g1 udp-8.8.8.8 mixed-case qname <cid>g1fT5Dw8gUpBj.oAsT.LiVe
+  $ dig +time=3 +tries=1 <cid>g1fT5Dw8gUpBj.oAsT.LiVe @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55964 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>g1fT5Dw8gUpBj.oAsT.LiVe. IN	A <cid>g1fT5Dw8gUpBj.oAsT.LiVe. 3600 IN A 178.128.210.172 
+2026-12-17 22:54:30 h1 udp-8.8.8.8 deep name x3.x2.x1.<cid>h1nyjdsyutvp8.oast.live
+  $ dig +time=3 +tries=1 x3.x2.x1.<cid>h1nyjdsyutvp8.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40203 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;x3.x2.x1.<cid>h1nyjdsyutvp8.oast.live. IN A x3.x2.x1.<cid>h1nyjdsyutvp8.oast.live. 3600 IN A	178.128.210.172 
+2026-12-17 22:54:31 i1 tcp-8.8.8.8 deep name x3.x2.x1.<cid>i1s64ma6yj5t8.oast.live
+  $ dig +tcp +time=3 +tries=1 x3.x2.x1.<cid>i1s64ma6yj5t8.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 34010 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 512 ;x3.x2.x1.<cid>i1s64ma6yj5t8.oast.live. IN A x3.x2.x1.<cid>i1s64ma6yj5t8.oast.live. 3600 IN A	178.128.210.172 
+2026-12-17 22:54:31 j1 dot-1.1.1.1 deep name x3.x2.x1.<cid>j1egzbfkcsep3.oast.live
+  $ ../venv/bin/python q.py dot 1.1.1.1 x3.x2.x1.<cid>j1egzbfkcsep3.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 x3.x2.x1.<cid>j1egzbfkcsep3.oast.live A/IN: NOERROR flags=QR RD RA 246ms ans=[3600 A 178.128.210.172] 
+2026-12-17 22:54:31 k1 udp-8.8.8.8 AAAA <cid>k1yhjj3jde6aq.oast.live
+  $ dig +time=3 +tries=1 AAAA <cid>k1yhjj3jde6aq.oast.live @8.8.8.8
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18708 ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>k1yhjj3jde6aq.oast.live. IN	AAAA 
+2026-12-17 22:54:32 m1 tcp direct to authoritative 178.128.210.172 <cid>m13n2y3keqr56.oast.live
+  $ dig +tcp +norecurse +time=3 +tries=1 <cid>m13n2y3keqr56.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 8740 ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 2 ;<cid>m13n2y3keqr56.oast.live. IN	A <cid>m13n2y3keqr56.oast.live. 3600 IN A 178.128.210.172 ns1.oast.live.		3600	IN	A	178.128.210.172 ns2.oast.live.		3600	IN	A	178.128.210.172 
+2026-12-17 22:54:32 n1 udp RD=1 direct to authoritative 178.128.210.172 <cid>n1nat4qxqsz5s.oast.live
+  $ dig +time=3 +tries=1 <cid>n1nat4qxqsz5s.oast.live @178.128.210.172
+  ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49781 ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;<cid>n1nat4qxqsz5s.oast.live. IN	A <cid>n1nat4qxqsz5s.oast.live. 3600 IN A 178.128.210.172 

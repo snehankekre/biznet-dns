@@ -1,0 +1,28 @@
+=== 2026-12-17 22:49:37 WITA ===
+$ ../venv/bin/python quic.py doq 94.140.14.14 dns.adguard-dns.com doubleclick.net
+DoQ 94.140.14.14:853 SNI=dns.adguard-dns.com: handshake ok 74ms alpn=doq; doubleclick.net -> NOERROR 0.0.0.0
+[exit 0]
+
+=== 2026-12-17 22:49:37 WITA ===
+$ ../venv/bin/python quic.py doq 94.140.15.15 dns.adguard-dns.com doubleclick.net
+DoQ 94.140.15.15:853 SNI=dns.adguard-dns.com: handshake ok 73ms alpn=doq; doubleclick.net -> NOERROR 0.0.0.0
+[exit 0]
+
+=== 2026-12-17 22:49:38 WITA ===
+$ ../venv/bin/python quic.py doq 185.113.30.30 dns.adguard-dns.com doubleclick.net
+DoQ 185.113.30.30:853 SNI=dns.adguard-dns.com: handshake ok 75ms alpn=doq; doubleclick.net -> NOERROR 0.0.0.0
+[exit 0]
+
+=== 2026-12-17 22:49:38 WITA ===
+$ ../venv/bin/python quic.py doq 45.90.28.0 dns.nextdns.io example.com
+DoQ 45.90.28.0:853 SNI=dns.nextdns.io: handshake ok 44ms alpn=doq; example.com -> NOERROR 172.66.147.243,104.20.23.154
+[exit 0]
+
+=== 2026-12-17 22:49:39 WITA ===
+$ ../venv/bin/python quic.py doq 76.76.2.0 p0.freedns.controld.com example.com
+ConnectionError exception in shielded future
+future: <Future finished exception=ConnectionError()>
+ConnectionError
+DoQ 76.76.2.0:853 SNI=p0.freedns.controld.com: FAIL TimeoutError  after 6604ms
+[exit 0]
+

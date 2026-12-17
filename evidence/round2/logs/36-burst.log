@@ -1,0 +1,10 @@
+=== 2026-12-17 22:45:30 WITA ===
+$ ../venv/bin/python edns.py burst 8.8.8.8 50 example.com
+burst 8.8.8.8 example.com: sent 50 in 2 ms, replies 50 {'NOERROR': 50}, first/median/last reply at 36/42/43 ms after first send, missing ids []
+[exit 0]
+
+=== 2026-12-17 22:45:33 WITA ===
+$ ../venv/bin/python edns.py burst 192.0.2.1 50 example.com
+burst 192.0.2.1 example.com: sent 50 in 2 ms, replies 50 {'NOERROR': 50}, first/median/last reply at 25/29/30 ms after first send, missing ids []
+[exit 0]
+

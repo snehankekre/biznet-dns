@@ -1,0 +1,16 @@
+=== 2026-12-17 22:16:06 WITA ===
+$ ~/biznet-dns-investigation/round1/cap.sh
+udp 8.8.8.8 done
+udp 192.0.2.1 done
+udp fastly done
+tcp 8.8.8.8 done
+1.1.1.1:853 connect=0.023320 exit=28
+94.140.15.15:853 connect=0.000000 exit=28
+94.140.15.15:443 connect=0.035960 exit=28
+94.140.14.14:853 connect=0.000000 exit=28
+94.140.14.14:443 connect=0.035711 exit=28
+76.76.2.0:853 connect=0.000000 exit=7
+76.76.2.0:443 connect=0.036527 exit=28
+185.113.30.30:853 connect=0.000000 exit=28
+[exit 0]
+

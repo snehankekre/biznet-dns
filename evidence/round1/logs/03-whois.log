@@ -1,0 +1,102 @@
+=== 2026-12-17 22:13:14 WITA ===
+$ for i in 203.142.84.212 203.142.82.1 203.142.72.98 182.253.196.238 2404:8000:11:2::1 112.78.x.x; do echo "## $i"; whois $i | grep -iE "^(inetnum|inet6num|netname|descr|country|route|origin|org-name|NetName|Organization)" | head -8; done
+## 203.142.84.212
+inetnum:      203.0.0.0 - 203.255.255.255
+inetnum:        203.142.80.0 - 203.142.87.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+## 203.142.82.1
+inetnum:      203.0.0.0 - 203.255.255.255
+inetnum:        203.142.80.0 - 203.142.87.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+## 203.142.72.98
+inetnum:      203.0.0.0 - 203.255.255.255
+inetnum:        203.142.64.0 - 203.142.79.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+## 182.253.196.238
+inetnum:      182.0.0.0 - 182.255.255.255
+inetnum:        182.253.0.0 - 182.253.255.255
+netname:        BIZNET-AP
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+## 2404:8000:11:2::1
+inet6num:     2400:0:0:0:0:0:0:0/12
+inet6num:       2404:8000::/32
+netname:        BIZNET-AP-IDNIC-ID-20081114
+descr:          Biznet ISP
+descr:          Internet Service Provider
+descr:          Jakarta
+country:        ID
+country:        ID
+## 112.78.x.x
+inetnum:      112.0.0.0 - 112.255.255.255
+inetnum:        112.78.x.x - 112.78.x.x
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+[exit 0]
+
+=== 2026-12-17 22:13:19 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @94.140.14.14
+"ip" "203.142.82.225"
+"ecs" "203.142.82.0/24/24"
+"ns" "149.102.250.14"
+[exit 0]
+
+=== 2026-12-17 22:13:19 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @8.8.8.8
+"ns" "2404:6800:4003:c1a::12e"
+"ip" "112.78.x.x"
+"ecs" "112.78.x.x/24/24"
+[exit 0]
+
+=== 2026-12-17 22:13:19 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @1.1.1.1
+"ecs" "112.78.x.x/24/24"
+"ip" "112.78.x.x"
+"ns" "172.68.153.90"
+[exit 0]
+
+=== 2026-12-17 22:13:20 WITA ===
+$ dig +short TXT whoami.ds.akahelp.net @8.8.8.8
+"ns" "2404:8000:11:2:250:56ff:fe88:d741"
+[exit 0]
+
+=== 2026-12-17 22:13:20 WITA ===
+$ dig +short -x 203.142.84.212 @192.168.18.1; dig +short -x 203.142.72.98 @192.168.18.1; dig +short -x 182.253.196.238 @192.168.18.1
+dns-cache2i.biz.net.id.
+[exit 0]
+
+=== 2026-12-17 22:25:34 WITA ===
+$ for i in 154.18.17.2 154.54.92.70 79.127.170.13 79.127.194.51 202.169.59.77 172.20.2.93 142.250.174.104 194.242.2.2; do echo "## $i: $(whois $i | grep -iE "^(netname|NetName|org-name|OrgName|descr|country|Country)" | head -3 | tr -s " " | tr "
+" ";")"; done
+## 154.18.17.2: netname: NET-154-18-0-0;descr: __________________________;descr: This block is allocated to an organization in the ARIN;
+## 154.54.92.70: netname: NET-154-54-0-0;descr: __________________________;descr: This block is allocated to an organization in the ARIN;
+## 79.127.170.13: netname: CDN77-SGP;country: SG;descr: CDN77 Singapore;
+## 79.127.194.51: netname: CDN77-P2P;country: GB;descr: CDN77-P2P;
+## 202.169.59.77: netname: BIZNET-AP;descr: Biznet Networks;descr: Internet Service Provider;
+## 172.20.2.93: 
+## 142.250.174.104: NetName: GOOGLE;OrgName: Google LLC;Country: US;
+## 194.242.2.2: netname: MULLVA-194-242-2-0;country: US;org-name: Mullvad VPN AB;
+[exit 0]
+

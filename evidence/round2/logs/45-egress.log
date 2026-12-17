@@ -1,0 +1,124 @@
+=== 2026-12-17 22:51:30 WITA ===
+$ dig +tcp +short CH TXT whoami.cloudflare @1.1.1.1 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"112.78.x.x"
+[exit 0]
+
+=== 2026-12-17 22:51:30 WITA ===
+$ dig +tcp +short myip.opendns.com @208.67.222.222 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+112.78.x.x
+[exit 0]
+
+=== 2026-12-17 22:51:30 WITA ===
+$ dig +tcp +short TXT o-o.myaddr.l.google.com @8.8.8.8 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"edns0-client-subnet 112.78.x.x/24"
+"172.253.236.215"
+[exit 0]
+
+=== 2026-12-17 22:51:30 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @94.140.14.14 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ns" "79.127.170.12"
+"ip" "203.142.82.242"
+"ecs" "203.142.82.0/24/24"
+[exit 0]
+
+=== 2026-12-17 22:51:31 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @94.140.15.15 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ip" "203.142.82.219"
+"ns" "79.127.170.15"
+"ecs" "203.142.82.0/24/24"
+[exit 0]
+
+=== 2026-12-17 22:51:31 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @185.113.30.30 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ip" "203.142.82.3"
+"ns" "149.102.250.14"
+"ecs" "203.142.82.0/24/24"
+[exit 0]
+
+=== 2026-12-17 22:51:31 WITA ===
+$ ../venv/bin/python q.py dot 94.140.14.14 whoami.ds.akahelp.net TXT IN dns.adguard-dns.com | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+dot 94.140.14.14 whoami.ds.akahelp.net TXT/IN: NOERROR flags=QR RD RA 587ms ans=[60 TXT "ip" "79.127.170.16" | "ns" "79.127.170.16" | "ecs" "203.142.82.0/24/24"]
+[exit 0]
+
+=== 2026-12-17 22:51:32 WITA ===
+$ ../venv/bin/python q.py doh https://dns.adguard-dns.com/dns-query whoami.ds.akahelp.net TXT | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+doh https://dns.adguard-dns.com/dns-query whoami.ds.akahelp.net TXT/IN: NOERROR flags=QR RD RA 690ms ans=[60 TXT "ip" "203.142.82.242" | "ecs" "203.142.82.0/24/24" | "ns" "79.127.170.12"]
+[exit 0]
+
+=== 2026-12-17 22:51:33 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @9.9.9.11 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ns" "66.185.119.247"
+"ecs" "112.78.x.x/24/24"
+"ip" "66.185.119.247"
+[exit 0]
+
+=== 2026-12-17 22:51:34 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @45.90.28.0 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ns" "149.28.148.222"
+[exit 0]
+
+=== 2026-12-17 22:51:34 WITA ===
+$ dig +tcp +short TXT whoami.ds.akahelp.net @208.67.222.222 | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+"ip" "112.78.x.x"
+"ns" "67.215.80.139"
+"ecs" "112.78.x.x/24/24"
+[exit 0]
+
+=== 2026-12-17 22:51:34 WITA ===
+$ curl -s -m 5 https://api.ipify.org | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'; echo; curl -s -m 5 https://ifconfig.me/ip | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'; echo; curl -s -m5 https://test.nextdns.io | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+112.78.x.x
+112.78.x.x
+[exit 0]
+
+=== 2026-12-17 22:51:54 WITA ===
+$ ../venv/bin/python q.py dot 1.1.1.1 whoami.cloudflare TXT CH cloudflare-dns.com | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+dot 1.1.1.1 whoami.cloudflare TXT/CH: NOERROR flags=QR RD RA 99ms ans=[0 TXT "112.78.x.x"]
+[exit 0]
+
+=== 2026-12-17 22:51:55 WITA ===
+$ ../venv/bin/python q.py dot 9.9.9.11 whoami.ds.akahelp.net TXT IN dns11.quad9.net | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+dot 9.9.9.11 whoami.ds.akahelp.net TXT/IN: NOERROR flags=QR RD RA 97ms ans=[20 TXT "ns" "66.185.119.247" | "ip" "66.185.119.247" | "ecs" "112.78.x.x/24/24"]
+[exit 0]
+
+=== 2026-12-17 22:51:55 WITA ===
+$ ../venv/bin/python q.py dot 8.8.8.8 o-o.myaddr.l.google.com TXT IN dns.google | sed -E 's/112\.78\.[0-9]+\.[0-9]+/112.78.x.x/g'
+dot 8.8.8.8 o-o.myaddr.l.google.com TXT/IN: NOERROR flags=QR RD RA 152ms ans=[60 TXT "172.217.43.155" | "edns0-client-subnet 112.78.x.x/24"]
+[exit 0]
+
+=== 2026-12-17 22:51:55 WITA ===
+$ whois -h whois.apnic.net 203.142.82.0 | grep -E '^(inetnum|netname|descr|country|route|origin)' | head -8
+inetnum:        203.142.80.0 - 203.142.87.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+country:        ID
+country:        ID
+inetnum:        203.142.82.0 - 203.142.82.255
+[exit 0]
+
+=== 2026-12-17 22:51:56 WITA ===
+$ whois -h whois.apnic.net 203.142.84.216 | grep -E '^(inetnum|netname|descr|route|origin)' | head -6
+inetnum:        203.142.80.0 - 203.142.87.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+inetnum:        203.142.84.0 - 203.142.84.255
+[exit 0]
+
+=== 2026-12-17 22:51:56 WITA ===
+$ for i in 202 204 205 211 216 225 242 219 3; do printf '203.142.82.$i '; dig +short -x 203.142.82.$i @1.1.1.1 +tcp | tr '
+' ' '; echo; done; dig +tcp +short -x 203.142.84.216 @1.1.1.1
+203.142.82.$i dns-cache1b.biz.net.id. 
+203.142.82.$i dns-cache1d.biz.net.id. 
+203.142.82.$i dns-cache1e.biz.net.id. 
+203.142.82.$i 
+203.142.82.$i 
+203.142.82.$i 
+203.142.82.$i 
+203.142.82.$i 
+203.142.82.$i mx2-hosting.biz.net.id. 
+dns-cache2e.biz.net.id.
+[exit 0]
+
