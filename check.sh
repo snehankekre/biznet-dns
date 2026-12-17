@@ -40,7 +40,7 @@ has_flag() { case " $FLAGS " in *" $1 "*) return 0 ;; esac; return 1; }
 show() { printf '  %-4s %-16s %-14s %-9s %s\n' "$1" "$2" "$3" "$STATUS" "${ANSWER:--}"; }
 
 echo "1. Server identity (CHAOS TXT). The same name on UDP for every address means one machine answers for all of them."
-for n in hostname.bind version.bind; do
+for n in hostname.bind id.server version.bind; do
   for s in 1.1.1.1 8.8.8.8 192.0.2.1; do
     q udp "$s" CH TXT "$n"; show udp "$s" "$n"
     [ "$n" = hostname.bind ] && eval "UDP_$(echo "$s" | tr . _)=\"\$ANSWER\"" && eval "UDPST_$(echo "$s" | tr . _)=\"\$STATUS\""

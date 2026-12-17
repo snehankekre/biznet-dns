@@ -1,0 +1,46 @@
+# Independent reruns by the author, 17-18 Dec 2026 (WITA). Commands and full relevant output.
+
+## Router stubby config, 2026-12-17 23:59:23 WITA
+$ grep -E "dns_transport_list|GETDNS_TRANSPORT|tls_authentication|address_data|tls_auth_name" /etc/stubby/stubby.yml
+dns_transport_list:
+  - GETDNS_TRANSPORT_TLS
+tls_authentication: GETDNS_AUTHENTICATION_REQUIRED
+  - address_data: 1.1.1.1
+    tls_auth_name: "cloudflare-dns.com"
+  - address_data: 1.0.0.1
+    tls_auth_name: "cloudflare-dns.com"
+  - address_data: 9.9.9.9
+    tls_auth_name: "dns.quad9.net"
+  - address_data: 149.112.112.112
+    tls_auth_name: "dns.quad9.net"
+
+## id.server over TCP vs UDP, 23:59:23
+$ dig +tcp +short CH TXT id.server @1.1.1.1
+"cgk02"
+$ dig +tcp +short CH TXT id.server @1.1.1.1
+"cgk02"
+$ dig +tcp +short CH TXT id.server @1.1.1.1
+"cgk01"
+$ dig +short CH TXT id.server @1.1.1.1
+"dns-btv-redirect"
+$ dig +tcp +short CH TXT hostname.bind @1.1.1.1
+;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 8157
+
+## Root server UDP vs TCP, 23:59:23
+$ dig example.com A @198.41.0.4
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+example.com.		3597	IN	A	104.20.23.154
+example.com.		3597	IN	A	172.66.147.243
+$ dig +tcp example.com A @198.41.0.4
+;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 13, ADDITIONAL: 27
+; EDNS: version: 0, flags:; udp: 4096
+
+## Packet capture of forged replies, 23:59:24
+$ tcpdump -i en0 -n -v -c 3 'udp and src port 53 and (src host 8.8.8.8 or src host 192.0.2.1 or src host 151.101.1.140)'
+23:59:25.625504 IP (tos 0x0, ttl 57, id 42997, offset 0, flags [none], proto UDP (17), length 137)
+    8.8.8.8.53 > 192.168.50.205.63206: 547 0/1/1 (109)
+23:59:25.678460 IP (tos 0x0, ttl 57, id 43025, offset 0, flags [none], proto UDP (17), length 137)
+    192.0.2.1.53 > 192.168.50.205.55185: 25163 0/1/1 (109)
+23:59:25.729146 IP (tos 0x0, ttl 57, id 43074, offset 0, flags [none], proto UDP (17), length 137)
+    151.101.1.140.53 > 192.168.50.205.64553: 11213 0/1/1 (109)
