@@ -1,0 +1,18 @@
+=== 2026-12-18 18:35:24 WITA ===
+$ for r in 1 2; do for s in 8.8.8.8 1.1.1.1 9.9.9.9 192.0.2.1 151.101.1.140 198.41.0.4; do echo "$s $(dig +short +time=3 +tries=1 CH TXT id.server @$s)"; done; done; dig +tcp +short +time=3 +tries=1 example.com @8.8.8.8
+8.8.8.8 "dns-btv-redirect"
+1.1.1.1 "dns-btv-redirect"
+9.9.9.9 "dns-btv-redirect"
+192.0.2.1 "dns-btv-redirect"
+151.101.1.140 "dns-btv-redirect"
+198.41.0.4 "dns-btv-redirect"
+8.8.8.8 "dns-btv-redirect"
+1.1.1.1 "dns-btv-redirect"
+9.9.9.9 "dns-btv-redirect"
+192.0.2.1 "dns-btv-redirect"
+151.101.1.140 "dns-btv-redirect"
+198.41.0.4 "dns-btv-redirect"
+172.66.147.243
+104.20.23.154
+[exit 0]
+

@@ -1,0 +1,104 @@
+=== 2026-12-18 18:48:52 WITA ===
+$ ../round2-local/venv/bin/python scripts/destmap.py
+103.102.166.224  web wikipedia.org                      INTERCEPTED  "dns-btv-redirect" 38ms
+98.82.161.185    web amazon.com                         INTERCEPTED  "dns-btv-redirect" 40ms
+124.237.177.164  web baidu.com                          INTERCEPTED  "dns-btv-redirect" 36ms
+77.88.55.88      web yandex.ru                          INTERCEPTED  "dns-btv-redirect" 40ms
+151.101.0.81     web bbc.co.uk                          INTERCEPTED  "dns-btv-redirect" 38ms
+223.130.192.247  web naver.com                          INTERCEPTED  "dns-btv-redirect" 38ms
+17.253.144.10    web apple.com                          INTERCEPTED  "dns-btv-redirect" 40ms
+150.171.110.101  web microsoft.com                      INTERCEPTED  "dns-btv-redirect" 23ms
+20.205.243.166   web github.com                         INTERCEPTED  "dns-btv-redirect" 23ms
+207.45.73.1      web netflix.com                        INTERCEPTED  "dns-btv-redirect" 36ms
+47.74.244.18     web tokopedia.com                      INTERCEPTED  "dns-btv-redirect" 28ms
+103.49.221.211   web detik.com                          INTERCEPTED  "dns-btv-redirect" 27ms
+47.130.173.164   web kompas.com                         INTERCEPTED  "dns-btv-redirect" 25ms
+151.101.0.144    web gov.uk                             INTERCEPTED  "dns-btv-redirect" 35ms
+104.83.196.95    web abc.net.au                         INTERCEPTED  "dns-btv-redirect" 38ms
+200.160.4.6      web nic.br                             INTERCEPTED  "dns-btv-redirect" 38ms
+133.237.182.225  web rakuten.co.jp                      INTERCEPTED  "dns-btv-redirect" 39ms
+47.246.136.52    web alibaba.com                        INTERCEPTED  "dns-btv-redirect" 40ms
+104.68.37.236    web mit.edu                            INTERCEPTED  "dns-btv-redirect" 27ms
+151.101.130.132  web debian.org                         INTERCEPTED  "dns-btv-redirect" 39ms
+172.105.4.254    web kernel.org                         INTERCEPTED  "dns-btv-redirect" 34ms
+193.0.11.51      web ripe.net                           INTERCEPTED  "dns-btv-redirect" 36ms
+202.12.29.1      web apnic.net                          INTERCEPTED  "dns-btv-redirect" 35ms
+172.66.147.243   web example.com                        INTERCEPTED  "dns-btv-redirect" 34ms
+104.18.12.149    web sourceforge.net                    INTERCEPTED  "dns-btv-redirect" 27ms
+198.27.92.1      web ovh.com                            INTERCEPTED  "dns-btv-redirect" 39ms
+213.133.116.44   web hetzner.com                        INTERCEPTED  "dns-btv-redirect" 34ms
+104.19.173.68    web digitalocean.com                   INTERCEPTED  "dns-btv-redirect" 27ms
+93.186.225.194   web vk.com                             INTERCEPTED  "dns-btv-redirect" 35ms
+118.98.34.240    web telkom.co.id                       INTERCEPTED  "dns-btv-redirect" 24ms
+1.8.14.18        synthetic /8 1                         timeout      timeout -
+2.15.27.35       synthetic /8 2                         INTERCEPTED  "dns-btv-redirect" 39ms
+5.36.66.86       synthetic /8 5                         INTERCEPTED  "dns-btv-redirect" 34ms
+14.99.183.239    synthetic /8 14                        INTERCEPTED  "dns-btv-redirect" 39ms
+23.162.50.142    synthetic /8 23                        timeout      timeout -
+27.190.102.210   synthetic /8 27                        INTERCEPTED  "dns-btv-redirect" 36ms
+31.218.154.28    synthetic /8 31                        INTERCEPTED  "dns-btv-redirect" 38ms
+36.3.219.113     synthetic /8 36                        INTERCEPTED  "dns-btv-redirect" 38ms
+37.10.232.130    synthetic /8 37                        INTERCEPTED  "dns-btv-redirect" 38ms
+41.38.34.198     synthetic /8 41                        INTERCEPTED  "dns-btv-redirect" 34ms
+43.52.60.232     synthetic /8 43                        timeout      timeout -
+46.73.99.33      synthetic /8 46                        INTERCEPTED  "dns-btv-redirect" 38ms
+49.94.138.84     synthetic /8 49                        INTERCEPTED  "dns-btv-redirect" 38ms
+58.157.5.237     synthetic /8 58                        INTERCEPTED  "dns-btv-redirect" 39ms
+61.178.44.38     synthetic /8 61                        INTERCEPTED  "dns-btv-redirect" 37ms
+62.185.57.55     synthetic /8 62                        timeout      timeout -
+77.40.2.60       synthetic /8 77                        INTERCEPTED  "dns-btv-redirect" 40ms
+80.61.41.111     synthetic /8 80                        INTERCEPTED  "dns-btv-redirect" 36ms
+81.68.54.128     synthetic /8 81                        INTERCEPTED  "dns-btv-redirect" 33ms
+85.96.106.196    synthetic /8 85                        INTERCEPTED  "dns-btv-redirect" 36ms
+89.124.158.14    synthetic /8 89                        INTERCEPTED  "dns-btv-redirect" 35ms
+91.138.184.48    synthetic /8 91                        INTERCEPTED  "dns-btv-redirect" 39ms
+94.159.223.99    synthetic /8 94                        INTERCEPTED  "dns-btv-redirect" 34ms
+101.208.64.218   synthetic /8 101                       timeout      timeout -
+103.222.90.2     synthetic /8 103                       timeout      timeout -
+110.21.181.121   synthetic /8 110                       INTERCEPTED  "dns-btv-redirect" 40ms
+114.49.233.189   synthetic /8 114                       INTERCEPTED  "dns-btv-redirect" 39ms
+119.84.48.24     synthetic /8 119                       INTERCEPTED  "dns-btv-redirect" 39ms
+121.98.74.58     synthetic /8 121                       INTERCEPTED  "dns-btv-redirect" 38ms
+125.126.126.126  synthetic /8 125                       INTERCEPTED  "dns-btv-redirect" 35ms
+130.161.191.211  synthetic /8 130                       INTERCEPTED  "dns-btv-redirect" 34ms
+139.224.58.114   synthetic /8 139                       INTERCEPTED  "dns-btv-redirect" 36ms
+147.30.162.250   synthetic /8 147                       INTERCEPTED  "dns-btv-redirect" 35ms
+150.51.201.51    synthetic /8 150                       timeout      timeout -
+160.121.81.221   synthetic /8 160                       timeout      timeout -
+175.226.26.226   synthetic /8 175                       INTERCEPTED  "dns-btv-redirect" 40ms
+180.11.91.61     synthetic /8 180                       INTERCEPTED  "dns-btv-redirect" 37ms
+185.46.156.146   synthetic /8 185                       timeout      timeout -
+195.116.36.66    synthetic /8 195                       INTERCEPTED  "dns-btv-redirect" 35ms
+212.235.7.105    synthetic /8 212                       INTERCEPTED  "dns-btv-redirect" 35ms
+202.169.44.80    Biznet Safesurf block page             INTERCEPTED  "dns-btv-redirect" 29ms
+203.142.72.98    Biznet published resolver              other        REFUSED 7ms
+182.253.196.238  Biznet published resolver              other        REFUSED 11ms
+182.253.187.117  Biznet router hop (T01)                INTERCEPTED  "dns-btv-redirect" 40ms
+112.78.174.229   Biznet hop 4 (R3.4)                    timeout      timeout -
+116.199.193.217  Biznet hop 7 to 1.1.1.1 (R3.4)         INTERCEPTED  "dns-btv-redirect" 28ms
+202.169.59.77    Biznet loop router (T18)               timeout      timeout -
+203.142.82.202   dns-cache1b                            other        REFUSED 25ms
+203.142.84.221   dns-cache, no PTR                      other        REFUSED 28ms
+112.78.100.100   Biznet 112.78/16 (T01)                 timeout      timeout -
+112.78.1.1       Biznet 112.78/16                       INTERCEPTED  "dns-btv-redirect" 36ms
+182.253.1.1      Biznet 182.253/16                      INTERCEPTED  "dns-btv-redirect" 28ms
+202.169.32.1     Biznet 202.169.32/19                   INTERCEPTED  "dns-btv-redirect" 28ms
+203.142.64.1     Biznet 203.142.64/18                   INTERCEPTED  "dns-btv-redirect" 24ms
+192.0.2.1        TEST-NET-1                             INTERCEPTED  "dns-btv-redirect" 28ms
+198.51.100.1     TEST-NET-2                             timeout      timeout -
+203.0.113.1      TEST-NET-3                             timeout      timeout -
+100.64.0.1       CGNAT 100.64/10                        timeout      timeout -
+240.0.0.1        Class E                                timeout      timeout -
+169.254.1.1      link-local                             timeout      timeout -
+1.2.3.4          APNIC research                         timeout      timeout -
+198.18.0.1       benchmark 198.18/15                    timeout      timeout -
+10.0.0.1         RFC1918                                timeout      timeout -
+10.255.255.1     RFC1918                                timeout      timeout -
+172.16.0.1       RFC1918                                timeout      timeout -
+172.31.255.1     RFC1918                                timeout      timeout -
+192.168.1.1      RFC1918                                timeout      timeout -
+192.168.18.1     ONT                                    other        NOTIMP 10ms
+10.109.64.1      PPPoE gateway (hop 3)                  timeout      timeout -
+summary: {'web': {'INTERCEPTED': 30}, 'synthetic': {'timeout': 9, 'INTERCEPTED': 31}, 'biznet': {'INTERCEPTED': 7, 'other': 4, 'timeout': 3}, 'bogon/private': {'INTERCEPTED': 1, 'timeout': 13, 'other': 1}}
+[exit 0]
+

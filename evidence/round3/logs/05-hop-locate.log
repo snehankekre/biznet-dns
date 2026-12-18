@@ -1,0 +1,12 @@
+=== 2026-12-18 18:35:40 WITA ===
+$ ../round2-local/venv/bin/python scripts/ttlprobe.py udp:8.8.8.8:53 udp:1.1.1.1:53 udp:9.9.9.9:53 udp:192.0.2.1:53 udp:8.8.4.4:53 tcp:8.8.8.8:53 tcp:1.1.1.1:853 tcp:94.140.14.14:853
+udp 8.8.8.8:53: first answer at IP TTL 7 (DNS reply)
+udp 1.1.1.1:53: first answer at IP TTL 7 (DNS reply)
+udp 9.9.9.9:53: first answer at IP TTL 7 (DNS reply)
+udp 192.0.2.1:53: first answer at IP TTL 7 (DNS reply)
+udp 8.8.4.4:53: first answer at IP TTL 8 (DNS reply)
+tcp 8.8.8.8:53: first answer at IP TTL 11 (open)
+tcp 1.1.1.1:853: first answer at IP TTL 10 (open)
+tcp 94.140.14.14:853: first answer at IP TTL 13 (open)
+[exit 0]
+

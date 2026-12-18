@@ -1,0 +1,1 @@
+udp and src port 53 and not src host 192.168.50.1 or (tcp and src port 53 and src host 8.8.8.8)

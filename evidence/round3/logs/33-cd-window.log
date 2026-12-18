@@ -1,0 +1,12 @@
+=== 2026-12-18 19:08:43 WITA ===
+$ ../round2-local/venv/bin/python scripts/cd_window.py
+19:08:43 first=cd:NOERROR/ttl3600 wait=1s then=nocd:NOERROR/ttl3599
+19:09:09 first=cd:NOERROR/ttl3600 wait=3s then=nocd:SERVFAIL/ttl-
+19:09:39 first=cd:NOERROR/ttl3600 wait=6s then=nocd:SERVFAIL/ttl-
+19:10:10 first=cd:NOERROR/ttl3600 wait=10s then=nocd:SERVFAIL/ttl-
+19:10:46 first=cd:NOERROR/ttl3600 wait=15s then=nocd:SERVFAIL/ttl-
+19:11:26 first=nocd:SERVFAIL/ttl- wait=1s then=cd:SERVFAIL/ttl-
+19:11:53 first=nocd:SERVFAIL/ttl- wait=6s then=cd:NOERROR/ttl3600
+19:12:25 first=nocd:SERVFAIL/ttl- wait=15s then=cd:NOERROR/ttl3600
+[exit 0]
+

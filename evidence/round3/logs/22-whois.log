@@ -1,0 +1,80 @@
+=== 2026-12-18 18:57:03 WITA ===
+$ whois 112.78.100.100 | grep -iE "^(inetnum|netname|descr|country|org-name|status|last-modified)"
+inetnum:      112.0.0.0 - 112.255.255.255
+status:       ALLOCATED
+inetnum:        112.78.96.0 - 112.78.103.255
+netname:        CNI-ID
+country:        ID
+descr:          PT Cyber Network Indonesia
+descr:          Internet Service Provider
+descr:          Jakarta
+status:         ALLOCATED PORTABLE
+last-modified:  2021-07-19T02:45:47Z
+last-modified:  2026-03-09T15:38:18Z
+country:        ID
+last-modified:  2021-02-23T05:08:57Z
+inetnum:        112.78.96.0 - 112.78.103.255
+netname:        CNI-ID
+country:        ID
+descr:          PT Cyber Network Indonesia
+descr:          Internet Service Provider
+descr:          Jakarta
+status:         ALLOCATED PORTABLE
+last-modified:  2021-07-14T04:40:04Z
+last-modified:  2025-02-11T02:17:31Z
+country:        ID
+last-modified:  2021-02-23T05:10:38Z
+[exit 0]
+
+=== 2026-12-18 18:57:04 WITA ===
+$ whois 112.78.1.1 | grep -iE "^(inetnum|netname|descr|country|status)"
+inetnum:      112.0.0.0 - 112.255.255.255
+status:       ALLOCATED
+inetnum:        112.78.0.0 - 112.78.15.255
+netname:        ODSJSC-VN
+descr:          ODS Joint Stock Company
+descr:          No. 54,Street C1, Ward 13, Tan Binh District, Ho Chi Minh city
+country:        VN
+status:         ALLOCATED PORTABLE
+country:        VN
+country:        VN
+descr:          ODSJSC-VN
+[exit 0]
+
+=== 2026-12-18 18:57:04 WITA ===
+$ whois 116.199.193.217 | grep -iE "^(inetnum|netname|descr|country|status)" | head -6
+inetnum:      116.0.0.0 - 116.255.255.255
+status:       ALLOCATED
+inetnum:        116.199.192.0 - 116.199.199.255
+netname:        BIZNET-IXP-ID
+descr:          Biznet Networks
+country:        ID
+[exit 0]
+
+=== 2026-12-18 18:57:11 WITA ===
+$ whois 182.253.1.1 | grep -iE "^(inetnum|netname|descr|country)" | head -6
+inetnum:      182.0.0.0 - 182.255.255.255
+inetnum:        182.253.0.0 - 182.253.255.255
+netname:        BIZNET-AP
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+[exit 0]
+
+=== 2026-12-18 18:57:12 WITA ===
+$ whois 112.78.x.x | grep -iE "^(inetnum|netname|descr|country)" | head -6
+inetnum:      112.0.0.0 - 112.255.255.255
+inetnum:        112.78.128.0 - 112.78.191.255
+netname:        BIZNET-ID
+descr:          Biznet Networks
+descr:          Internet Service Provider
+descr:          Jakarta, Indonesia
+[exit 0]
+
+=== 2026-12-18 18:57:12 WITA ===
+$ whois -h whois.radb.net AS38482 | grep -iE "^(aut-num|as-name|descr)" | head -4
+aut-num:        AS38482
+as-name:        BIZNET2-AS-ID
+descr:          Biznet ISP
+[exit 0]
+

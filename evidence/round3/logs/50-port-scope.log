@@ -1,0 +1,56 @@
+=== 2026-12-18 18:51:36 WITA ===
+$ for s in 192.0.2.1 8.8.8.8 1.1.1.1; do for p in 53 54 5353 5053 853 443 1053 8053 9953 123; do printf "udp %-10s port %-5s %s
+" $s $p "$(dig -p $p +time=2 +tries=1 +short CH TXT id.server @$s 2>&1 | tr "
+" " " | cut -c1-70)"; sleep 0.2; done; done
+udp 192.0.2.1  port 53    "dns-btv-redirect" 
+udp 192.0.2.1  port 54    ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 5353  ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 5053  ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 853   ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 443   ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 1053  ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 8053  ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 9953  ;; connection timed out; no servers could be reached 
+udp 192.0.2.1  port 123   ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 53    "dns-btv-redirect" 
+udp 8.8.8.8    port 54    ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 5353  ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 5053  ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 853   ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 443   ;; Warning: ID mismatch: expected ID 26226, got 29135 ;; connection ti
+udp 8.8.8.8    port 1053  ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 8053  ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 9953  ;; connection timed out; no servers could be reached 
+udp 8.8.8.8    port 123   ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 53    "dns-btv-redirect" 
+udp 1.1.1.1    port 54    ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 5353  ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 5053  ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 853   ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 443   ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 1053  ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 8053  ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 9953  ;; connection timed out; no servers could be reached 
+udp 1.1.1.1    port 123   ;; connection timed out; no servers could be reached 
+[exit 0]
+
+=== 2026-12-18 18:52:37 WITA ===
+$ for s in 192.0.2.1 151.101.1.140 17.253.144.10 23.192.228.80 2.15.27.35; do printf "tcp %-14s port 53 %s
+" $s "$(dig +tcp +time=3 +tries=1 CH TXT id.server @$s 2>&1 | grep -E "status|timed out|refused|failed|^id.server" | tr "
+" " " | cut -c1-110)"; done
+tcp 192.0.2.1      port 53 ;; connection timed out; no servers could be reached ;; Connection to 192.0.2.1#53(192.0.2.1) for id.server fa
+tcp 151.101.1.140  port 53 ;; connection timed out; no servers could be reached ;; Connection to 151.101.1.140#53(151.101.1.140) for id.s
+tcp 17.253.144.10  port 53 ;; connection timed out; no servers could be reached ;; Connection to 17.253.144.10#53(17.253.144.10) for id.s
+tcp 23.192.228.80  port 53 ;; connection timed out; no servers could be reached ;; Connection to 23.192.228.80#53(23.192.228.80) for id.s
+tcp 2.15.27.35     port 53 ;; connection timed out; no servers could be reached ;; Connection to 2.15.27.35#53(2.15.27.35) for id.server 
+[exit 0]
+
+=== 2026-12-18 18:52:53 WITA ===
+$ for s in 8.8.8.8 1.1.1.1 9.9.9.9; do printf "tcp %-8s port 53 %s
+" $s "$(dig +tcp +time=3 +tries=1 +short CH TXT id.server @$s 2>&1 | tr "
+" " ")"; done
+tcp 8.8.8.8  port 53 
+tcp 1.1.1.1  port 53 "cgk01" 
+tcp 9.9.9.9  port 53 "res711.jkt" 
+[exit 0]
+

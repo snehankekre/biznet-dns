@@ -42,6 +42,7 @@ Trimmed output (UDP rows first, then the TCP row for the same IP):
 192.0.2.1       TEST-NET-1 (bogon)    udp NOERROR ans=3570/...   tcp timed out
 1.2.3.4, 198.51.100.1, 203.0.113.1, 10.255.255.1, 100.64.0.1, 240.0.0.1: no reply on UDP or TCP
 112.78.100.100  Biznet customer range: no reply on UDP or TCP
+(Correction, round 3 T42: 112.78.100.100 is PT Cyber Network Indonesia's, not Biznet's, and is not announced in BGP.)
 194.242.2.2     Mullvad DNS: no reply on UDP or TCP
 192.168.18.1    Biznet ONT            udp NOERROR ans=30/...     tcp NOERROR ans=30/...
 ```
@@ -397,7 +398,7 @@ Finding: for pornhub.com and bet365.com, Biznet also drops traffic to the real I
 4. Only UDP with destination port 53 is intercepted. TCP/53 reaches the real servers unmodified, and other UDP ports to 8.8.8.8 are untouched. [T01, T04, T05, T08]
 5. The interceptor rewrites answers for blocked domains to 202.169.44.80, which redirects to Biznet's Safesurf page citing Law 36/1999 Article 21. The ONT's resolver returns the same block address. [T05, T06]
 6. The interceptor overrides the resolver a user picked. AdGuard's filtering (doubleclick.net = 0.0.0.0) disappears on UDP/53 and returns on TCP/53 and DoT. [T04, T11]
-7. The interceptor validates DNSSEC but never sets AD, ignores CD, and serves TTLs up to 3600 where the authoritative TTL is 60 to 1800. [T07, T08]
+7. The interceptor validates DNSSEC but never sets AD, ignores CD (corrected in round 3 T43: a query on its own is handled as CD asks, but a second query for the same name within one to two seconds gets the first one's result; T07's +cd query followed a query without CD), and serves TTLs up to 3600 where the authoritative TTL is 60 to 1800. [T07, T08]
 8. NXDOMAIN is not rewritten, and none of the tested DNS-provider or VPN-provider domains are DNS-blocked. [T05]
 9. Between 22:15 and 22:19, TCP/853 to all five AdGuard addresses failed from both the laptop and the router while TCP/443 to the same addresses worked, and AdGuard DoT worked from Kuala Lumpur in the same minutes. [T09, T10, T11, T13, T15]
 10. The 853 failures in that window were silent SYN drops or RSTs carrying the far end's TTL. No forged RST, no ICMP, and no SNI-based filtering were observed. [T10, T12, T17]
@@ -415,7 +416,7 @@ Finding: for pornhub.com and bet365.com, Biznet also drops traffic to the real I
 - **The interceptor runs on VMware.** Based on the 00:50:56 OUI inside its EUI-64 IPv6 addresses. Strong inference.
 - **unbound `cache-min-ttl: 3600`.** Inferred from served TTLs. The config itself was not seen.
 - **Why some unrouted destinations get intercepted and others do not.** 192.0.2.1 is answered, 198.51.100.1, 203.0.113.1 and 1.2.3.4 are not. T18 shows 192.0.2.1 reaching a 172.20.x core router and 198.51.100.1 dying earlier, which suggests interception happens only for packets routed to the interceptor's hop. The routing tables were not seen.
-- **Why a Biznet customer IP (112.78.100.100) is not intercepted.** Probably routed internally before reaching the interceptor. Not tested further.
+- **Why a Biznet customer IP (112.78.100.100) is not intercepted.** Probably routed internally before reaching the interceptor. Not tested further. (Round 3 T42: the address is not Biznet's and is not announced; packets to it loop between 202.169.59.77 and .78 from hop 5.)
 - **The `dns-btv-redirect` name.** Its meaning is unknown.
 - **The ONT model.** Huawei, inferred from `Cuscss/login.css`.
 - **Not tested:** DoQ on UDP/853 (no QUIC client), AdGuard over IPv6 2a10:50c0::ad1:ff (home has no IPv6, and the Mullvad attempt failed on shell quoting), source ports below 1024 (need root), and whether interception existed before tonight.

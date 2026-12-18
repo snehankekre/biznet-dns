@@ -1,0 +1,21 @@
+=== 2026-12-18 18:58:40 WITA ===
+$ for u in https://api.ipify.org https://ifconfig.me/ip https://icanhazip.com https://ipinfo.io/ip; do printf "%-26s %s
+" $u "$(curl -s -m 8 $u)"; done
+https://api.ipify.org      112.78.x.x
+https://ifconfig.me/ip     112.78.x.x
+https://icanhazip.com      112.78.x.x
+https://ipinfo.io/ip       112.78.x.x
+[exit 0]
+
+=== 2026-12-18 18:58:42 WITA ===
+$ dig +tcp +short CH TXT whoami.cloudflare @1.1.1.1
+"112.78.x.x"
+[exit 0]
+
+=== 2026-12-18 18:58:42 WITA ===
+$ curl -s -m 8 https://ipinfo.io/json | grep -E "\"(city|region|org|hostname)\""
+  "city": "Denpasar",
+  "region": "Bali",
+  "org": "AS17451 BIZNET NETWORKS",
+[exit 0]
+

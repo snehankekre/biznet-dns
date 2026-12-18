@@ -1,0 +1,17 @@
+(Not written by r.sh. Copied from the terminal output of a check.sh rerun after round 3, with the egress /24 masked by hand. "exit 0" is the exit status of tail, not of check.sh.)
+=== 2026-12-18 19:14:46 WITA ===
+$ cd ~/Downloads/biznet-dns; date; sh check.sh 2>&1 | tail -8; echo "exit $?"; for s in 8.8.8.8 1.1.1.1; do dig +short +time=3 +tries=1 @$s id.server CH TXT; done; ps -p $(cat ~/Downloads/biznet-dns-investigation/round3-local/sampler.pid) -o pid,etime,command | tail -1; tail -2 ~/Downloads/biznet-dns-investigation/round3-local/sampler.log | cut -c1-300
+Fri Dec 18 19:14:46 WITA 2026
+Evidence:
+  - UDP/53 to 192.0.2.1, a reserved address with no server, got a reply (NOERROR, hostname.bind "dns-btv-redirect").
+  - hostname.bind from 1.1.1.1 is "dns-btv-redirect" over UDP and empty over TCP.
+  - hostname.bind from 8.8.8.8 is "dns-btv-redirect" over UDP and empty over TCP.
+  - a.root-servers.net (198.41.0.4) replied over UDP with the RA flag set and an answer (172.66.147.243 104.20.23.154). The real root returns a referral without RA.
+  - Over UDP, Google's authoritative servers were reached from "2404:8000:11:2:250:56ff:fe88:d741". Over TCP, from Google's resolver ("172.253.5.20" "edns0-client-subnet 112.78.x.0/24").
+Something on your path (your router, a local DNS filter, or your ISP) answers UDP/53 itself.
+To find out which, run this again from another network or with your router's DNS redirect off.
+exit 0
+"dns-btv-redirect"
+"dns-btv-redirect"
+92231   17:18 /opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python scripts/sampler3.py
+(the two sampler.log lines that followed are the 18:57:29 and 19:00:00 entries already in sampler.log)

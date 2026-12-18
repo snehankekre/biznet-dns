@@ -1,0 +1,31 @@
+=== 2026-12-18 18:35:12 WITA ===
+$ for s in 8.8.8.8 1.1.1.1 9.9.9.9; do for t in "" +tcp; do printf "%-8s %-4s %s
+" $s "${t:-udp}" "$(dig $t +dnssec +adflag +time=3 +tries=1 cloudflare.com A @$s | grep -E "^;; flags|^cloudflare.com\." | tr "
+" " " | cut -c1-200)"; done; done
+8.8.8.8  udp  ;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		3598	IN	A	104.16.132.229 cloudflare.com.		3598	IN	A	104.16.133.229 cloudflare.com.		3598	IN	RRSIG	A 13 2 300 20261
+8.8.8.8  +tcp ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		300	IN	A	104.16.132.229 cloudflare.com.		300	IN	A	104.16.133.229 cloudflare.com.		300	IN	RRSIG	A 13 2 300 20261
+1.1.1.1  udp  ;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		3598	IN	A	104.16.132.229 cloudflare.com.		3598	IN	A	104.16.133.229 cloudflare.com.		3598	IN	RRSIG	A 13 2 300 20261
+1.1.1.1  +tcp ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		300	IN	A	104.16.132.229 cloudflare.com.		300	IN	A	104.16.133.229 cloudflare.com.		300	IN	RRSIG	A 13 2 300 20261
+9.9.9.9  udp  ;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		3598	IN	A	104.16.132.229 cloudflare.com.		3598	IN	A	104.16.133.229 cloudflare.com.		3598	IN	RRSIG	A 13 2 300 20261
+9.9.9.9  +tcp ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 cloudflare.com.		74	IN	A	104.16.132.229 cloudflare.com.		74	IN	A	104.16.133.229 cloudflare.com.		74	IN	RRSIG	A 13 2 300 20261219
+[exit 0]
+
+=== 2026-12-18 18:35:12 WITA ===
+$ for n in github.com google.com example.org; do for t in "" +tcp; do printf "%-12s %-4s %s
+" $n "${t:-udp}" "$(dig $t +time=3 +tries=1 +noall +answer $n A @8.8.8.8 | awk "{print \$2}" | tr "
+" " ")"; done; done
+github.com   udp  3533 
+github.com   +tcp 60 
+google.com   udp  471 471 471 471 471 471 
+google.com   +tcp 300 300 300 300 300 300 
+example.org  udp  3599 3599 
+example.org  +tcp 300 300 
+[exit 0]
+
+=== 2026-12-18 18:35:13 WITA ===
+$ n=ttl-$(date +%s).example.org; for t in "" +tcp; do printf "%-4s NODATA SOA TTL %s
+" "${t:-udp}" "$(dig $t +time=3 +tries=1 +noall +authority $n A @8.8.8.8 | awk "{print \$2}")"; done
+udp  NODATA SOA TTL 3600
++tcp NODATA SOA TTL 1800
+[exit 0]
+

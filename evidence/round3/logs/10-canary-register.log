@@ -1,0 +1,6 @@
+=== 2026-12-18 18:38:06 WITA ===
+$ ../../round2-local/venv/bin/python canary3.py register | sed -E 's/"(secret|aes)[^,]*//g' | cut -c1-120
+2026-12-18 18:38:06 200 {"message":"registration successful"}
+
+[exit 0]
+

@@ -1,0 +1,13 @@
+=== 2026-12-18 18:53:38 WITA ===
+$ ../round2-local/venv/bin/python scripts/case_canary.py
+18:53:38 9u dig +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8 cGvAoJkPo4tB4RnBeB4Q9UcWqWuHzGzT.OaSt.LiVe -> 178.128.210.172
+18:53:38 9t dig +tcp +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8 cGvAoJkPo4tB4RnBeB4Q9TqWfPbDsPrQ.OaSt.LiVe -> 178.128.210.172
+[exit 0]
+
+(18:53:38 send above: labels were 32 characters, interactsh needs 33, so these two names produced no hits; resent below with 33-character labels)
+=== 2026-12-18 18:55:11 WITA ===
+$ ../round2-local/venv/bin/python scripts/case_canary.py
+18:55:11 9u0 dig +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8 cGvAoJkPo4tB4RnBeB4Q9U0KvWdCkFzMy.OaSt.LiVe -> 178.128.210.172
+18:55:11 9t0 dig +tcp +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8 cGvAoJkPo4tB4RnBeB4Q9T0XkEaTmGzRz.OaSt.LiVe -> 178.128.210.172
+[exit 0]
+

@@ -1,0 +1,19 @@
+{"name": "cgvaojkpo4tb4rnbeb4q1a0k9gk7gwtqg.oast.live", "tag": "1a", "desc": "udp-8.8.8.8 (intercepted)", "sent": 1797590286.894721}
+{"name": "cgvaojkpo4tb4rnbeb4q1b0bjfqmzrmgu.oast.live", "tag": "1b", "desc": "udp-1.1.1.1 (intercepted)", "sent": 1797590287.0518222}
+{"name": "cgvaojkpo4tb4rnbeb4q1c04zn4bgjfup.oast.live", "tag": "1c", "desc": "tcp-8.8.8.8 (control)", "sent": 1797590287.18047}
+{"name": "cgvaojkpo4tb4rnbeb4q1d0m33abkbgwh.oast.live", "tag": "1d", "desc": "tcp-1.1.1.1 (control)", "sent": 1797590287.331558}
+{"name": "cgvaojkpo4tb4rnbeb4q1e0z36nuyjver.oast.live", "tag": "1e", "desc": "dot-1.1.1.1 (control)", "sent": 1797590287.406833}
+{"name": "cgvaojkpo4tb4rnbeb4q1a16q2sw6h8qh.oast.live", "tag": "1a", "desc": "udp-8.8.8.8 (intercepted)", "sent": 1797590289.73202}
+{"name": "cgvaojkpo4tb4rnbeb4q1b1q2jv28pptc.oast.live", "tag": "1b", "desc": "udp-1.1.1.1 (intercepted)", "sent": 1797590289.9343228}
+{"name": "cgvaojkpo4tb4rnbeb4q1c16rdhbnp5v4.oast.live", "tag": "1c", "desc": "tcp-8.8.8.8 (control)", "sent": 1797590289.9961522}
+{"name": "cgvaojkpo4tb4rnbeb4q1d132r97kcjzw.oast.live", "tag": "1d", "desc": "tcp-1.1.1.1 (control)", "sent": 1797590290.0992582}
+{"name": "cgvaojkpo4tb4rnbeb4q1e1qv9c63q32d.oast.live", "tag": "1e", "desc": "dot-1.1.1.1 (control)", "sent": 1797590290.172657}
+{"name": "cgvaojkpo4tb4rnbeb4q1a2rjabueqvjy.oast.live", "tag": "1a", "desc": "udp-8.8.8.8 (intercepted)", "sent": 1797590292.4988549}
+{"name": "cgvaojkpo4tb4rnbeb4q1b226v6cujbcx.oast.live", "tag": "1b", "desc": "udp-1.1.1.1 (intercepted)", "sent": 1797590292.564096}
+{"name": "cgvaojkpo4tb4rnbeb4q1c262rq79xmbj.oast.live", "tag": "1c", "desc": "tcp-8.8.8.8 (control)", "sent": 1797590292.6242728}
+{"name": "cgvaojkpo4tb4rnbeb4q1d2be5th2a6mv.oast.live", "tag": "1d", "desc": "tcp-1.1.1.1 (control)", "sent": 1797590292.707916}
+{"name": "cgvaojkpo4tb4rnbeb4q1e29pbufpc8ay.oast.live", "tag": "1e", "desc": "dot-1.1.1.1 (control)", "sent": 1797590292.783694}
+{"name": "cgvaojkpo4tb4rnbeb4q9ucwqwuhzgzt.oast.live", "tag": "9u", "desc": "dig +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8", "sent": 1797591218.107862}
+{"name": "cgvaojkpo4tb4rnbeb4q9tqwfpbdsprq.oast.live", "tag": "9t", "desc": "dig +tcp +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8", "sent": 1797591218.174597}
+{"name": "cgvaojkpo4tb4rnbeb4q9u0kvwdckfzmy.oast.live", "tag": "9u0", "desc": "dig +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8", "sent": 1797591311.806505}
+{"name": "cgvaojkpo4tb4rnbeb4q9t0xkeatmgzrz.oast.live", "tag": "9t0", "desc": "dig +tcp +time=3 +tries=1 +subnet=1.2.3.0/24 @8.8.8.8", "sent": 1797591311.8782542}

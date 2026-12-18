@@ -1,0 +1,72 @@
+=== 2026-12-18 18:35:04 WITA ===
+$ for s in 1.1.1.1 8.8.8.8 9.9.9.9 192.0.2.1; do for n in id.server hostname.bind version.bind version.server; do printf "udp %-10s %-15s %s
+" $s $n "$(dig +time=3 +tries=1 +short CH TXT $n @$s)"; done; done
+udp 1.1.1.1    id.server       "dns-btv-redirect"
+udp 1.1.1.1    hostname.bind   "dns-btv-redirect"
+udp 1.1.1.1    version.bind    "unbound 1.19.2"
+udp 1.1.1.1    version.server  "unbound 1.19.2"
+udp 8.8.8.8    id.server       "dns-btv-redirect"
+udp 8.8.8.8    hostname.bind   "dns-btv-redirect"
+udp 8.8.8.8    version.bind    "unbound 1.19.2"
+udp 8.8.8.8    version.server  "unbound 1.19.2"
+udp 9.9.9.9    id.server       "dns-btv-redirect"
+udp 9.9.9.9    hostname.bind   "dns-btv-redirect"
+udp 9.9.9.9    version.bind    "unbound 1.19.2"
+udp 9.9.9.9    version.server  "unbound 1.19.2"
+udp 192.0.2.1  id.server       "dns-btv-redirect"
+udp 192.0.2.1  hostname.bind   "dns-btv-redirect"
+udp 192.0.2.1  version.bind    "unbound 1.19.2"
+udp 192.0.2.1  version.server  "unbound 1.19.2"
+[exit 0]
+
+=== 2026-12-18 18:35:05 WITA ===
+$ for s in 1.1.1.1 8.8.8.8; do for n in id.server hostname.bind version.bind; do printf "tcp %-10s %-15s %s
+" $s $n "$(dig +tcp +time=3 +tries=1 +short CH TXT $n @$s)"; done; done
+tcp 1.1.1.1    id.server       "cgk02"
+tcp 1.1.1.1    hostname.bind   
+tcp 1.1.1.1    version.bind    
+tcp 8.8.8.8    id.server       
+tcp 8.8.8.8    hostname.bind   
+tcp 8.8.8.8    version.bind    
+[exit 0]
+
+=== 2026-12-18 18:35:05 WITA ===
+$ dig +time=3 +tries=1 +nsid example.com @8.8.8.8 | grep -E "flags|NSID"; dig +tcp +time=3 +tries=1 +nsid example.com @8.8.8.8 | grep -E "flags|NSID"
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 512
+; NSID: 67 70 64 6e 73 2d 73 69 6e ("gpdns-sin")
+[exit 0]
+
+=== 2026-12-18 18:35:05 WITA ===
+$ for s in 8.8.8.8 1.1.1.1; do echo "$s udp o-o: $(dig +short +time=3 +tries=1 TXT o-o.myaddr.l.google.com @$s)  whoami.akamai: $(dig +short +time=3 +tries=1 whoami.akamai.net @$s)"; done
+8.8.8.8 udp o-o: "2404:8000:11:3:250:56ff:feaa:602d"  whoami.akamai: 203.142.84.221
+1.1.1.1 udp o-o: "2404:8000:11:3:250:56ff:feaa:602d"  whoami.akamai: 203.142.84.221
+[exit 0]
+
+=== 2026-12-18 18:35:06 WITA ===
+$ ../round2-local/venv/bin/python scripts/q.py dot 1.1.1.1 id.server TXT CH cloudflare-dns.com
+dot 1.1.1.1 id.server TXT/CH: NOERROR flags=QR RD RA 101ms ans=[0 TXT "cgk01"]
+[exit 0]
+
+=== 2026-12-18 18:35:06 WITA ===
+$ ../round2-local/venv/bin/python scripts/q.py dot 8.8.8.8 example.com A IN dns.google
+dot 8.8.8.8 example.com A/IN: NOERROR flags=QR RD RA 157ms ans=[300 A 104.20.23.154 | 172.66.147.243]
+[exit 0]
+
+=== 2026-12-18 18:35:06 WITA ===
+$ ../round2-local/venv/bin/python scripts/q.py dot 9.9.9.9 example.com A IN dns.quad9.net
+dot 9.9.9.9 example.com A/IN: NOERROR flags=QR RD RA 95ms ans=[274 A 104.20.23.154 | 172.66.147.243]
+[exit 0]
+
+=== 2026-12-18 18:35:06 WITA ===
+$ ../round2-local/venv/bin/python scripts/q.py dot 1.1.1.1 whoami.cloudflare TXT CH cloudflare-dns.com
+dot 1.1.1.1 whoami.cloudflare TXT/CH: NOERROR flags=QR RD RA 138ms ans=[0 TXT "112.78.x.x"]
+[exit 0]
+
+=== 2026-12-18 18:35:07 WITA ===
+$ dig +tcp +short +time=3 +tries=1 CH TXT whoami.cloudflare @1.1.1.1
+"112.78.x.x"
+[exit 0]
+

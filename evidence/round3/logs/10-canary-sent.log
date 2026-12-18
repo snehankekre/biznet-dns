@@ -1,0 +1,45 @@
+2026-12-18 18:38:07 1a0 udp-8.8.8.8 (intercepted) cgvaojkpo4tb4rnbeb4q1a0k9gk7gwtqg.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1a0k9gk7gwtqg.oast.live A
+  178.128.210.172
+2026-12-18 18:38:07 1b0 udp-1.1.1.1 (intercepted) cgvaojkpo4tb4rnbeb4q1b0bjfqmzrmgu.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1b0bjfqmzrmgu.oast.live A
+  178.128.210.172
+2026-12-18 18:38:07 1c0 tcp-8.8.8.8 (control) cgvaojkpo4tb4rnbeb4q1c04zn4bgjfup.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1c04zn4bgjfup.oast.live A
+  178.128.210.172
+2026-12-18 18:38:07 1d0 tcp-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1d0m33abkbgwh.oast.live
+  $ dig +tcp +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1d0m33abkbgwh.oast.live A
+  178.128.210.172
+2026-12-18 18:38:07 1e0 dot-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1e0z36nuyjver.oast.live
+  $ python scripts/q.py dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e0z36nuyjver.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e0z36nuyjver.oast.live A/IN: NOERROR flags=QR RD RA 157ms ans=[3600 A 178.128.210.172]
+2026-12-18 18:38:09 1a1 udp-8.8.8.8 (intercepted) cgvaojkpo4tb4rnbeb4q1a16q2sw6h8qh.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1a16q2sw6h8qh.oast.live A
+  178.128.210.172
+2026-12-18 18:38:09 1b1 udp-1.1.1.1 (intercepted) cgvaojkpo4tb4rnbeb4q1b1q2jv28pptc.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1b1q2jv28pptc.oast.live A
+  178.128.210.172
+2026-12-18 18:38:10 1c1 tcp-8.8.8.8 (control) cgvaojkpo4tb4rnbeb4q1c16rdhbnp5v4.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1c16rdhbnp5v4.oast.live A
+  178.128.210.172
+2026-12-18 18:38:10 1d1 tcp-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1d132r97kcjzw.oast.live
+  $ dig +tcp +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1d132r97kcjzw.oast.live A
+  178.128.210.172
+2026-12-18 18:38:10 1e1 dot-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1e1qv9c63q32d.oast.live
+  $ python scripts/q.py dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e1qv9c63q32d.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e1qv9c63q32d.oast.live A/IN: NOERROR flags=QR RD RA 156ms ans=[3600 A 178.128.210.172]
+2026-12-18 18:38:12 1a2 udp-8.8.8.8 (intercepted) cgvaojkpo4tb4rnbeb4q1a2rjabueqvjy.oast.live
+  $ dig +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1a2rjabueqvjy.oast.live A
+  178.128.210.172
+2026-12-18 18:38:12 1b2 udp-1.1.1.1 (intercepted) cgvaojkpo4tb4rnbeb4q1b226v6cujbcx.oast.live
+  $ dig +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1b226v6cujbcx.oast.live A
+  178.128.210.172
+2026-12-18 18:38:12 1c2 tcp-8.8.8.8 (control) cgvaojkpo4tb4rnbeb4q1c262rq79xmbj.oast.live
+  $ dig +tcp +time=3 +tries=1 @8.8.8.8 +short cgvaojkpo4tb4rnbeb4q1c262rq79xmbj.oast.live A
+  178.128.210.172
+2026-12-18 18:38:12 1d2 tcp-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1d2be5th2a6mv.oast.live
+  $ dig +tcp +time=3 +tries=1 @1.1.1.1 +short cgvaojkpo4tb4rnbeb4q1d2be5th2a6mv.oast.live A
+  178.128.210.172
+2026-12-18 18:38:13 1e2 dot-1.1.1.1 (control) cgvaojkpo4tb4rnbeb4q1e29pbufpc8ay.oast.live
+  $ python scripts/q.py dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e29pbufpc8ay.oast.live A IN cloudflare-dns.com
+  dot 1.1.1.1 cgvaojkpo4tb4rnbeb4q1e29pbufpc8ay.oast.live A/IN: NOERROR flags=QR RD RA 117ms ans=[3600 A 178.128.210.172]

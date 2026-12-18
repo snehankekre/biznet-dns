@@ -84,6 +84,10 @@ evidence/round2/      tests T21 to T37, 17 Dec 2026, 22:40 to 23:44 WITA
   EVIDENCE2.md
   logs/               includes text dumps of the packet captures
   scripts/
+evidence/round3/      tests T38 to T50, 18 Dec 2026, 18:34 to 19:30 WITA, after Biznet was asked for comment
+  EVIDENCE3.md
+  logs/               includes a snapshot of the weekend sampler log
+  scripts/
 evidence/atlas/       public RIPE Atlas data, Jan 2014 to Dec 2026
   ATLAS.md
   classifications.csv one row per probe, sample date and measurement (20,578 rows)
@@ -98,7 +102,7 @@ Each evidence file starts with a note on what was left out of this repo and why.
 
 ## What the evidence shows
 
-Test numbers (T01 to T37) refer to `evidence/round1/EVIDENCE.md` and `evidence/round2/EVIDENCE2.md`. Receipts (r1 to r6) refer to `evidence/atlas/ATLAS.md`.
+Test numbers (T01 to T50) refer to `evidence/round1/EVIDENCE.md`, `evidence/round2/EVIDENCE2.md` and `evidence/round3/EVIDENCE3.md`. Receipts (r1 to r6) refer to `evidence/atlas/ATLAS.md`.
 
 ### Proven
 
@@ -110,9 +114,9 @@ Test numbers (T01 to T37) refer to `evidence/round1/EVIDENCE.md` and `evidence/r
 6. A UDP query addressed to a domain's own authoritative server never arrives there. The interceptor answers it, non-authoritatively, while claiming the authoritative server's address. Over TCP the query arrives from my address, byte for byte as sent. [T29]
 7. Blocked names get 202.169.44.80, which redirects to Biznet's "Safesurf" page citing Law 36/1999 on Telecommunications, Article 21. Biznet's published resolvers and the ONT's resolver return the same block address. [T05, T06, T25, T31]
 8. The interceptor replaces the resolver you chose. AdGuard's filtering (`doubleclick.net` to 0.0.0.0) disappears on UDP/53 to AdGuard's address and comes back over TCP/53 and DoT. [T04, T11]
-9. The interceptor validates DNSSEC but never sets AD and ignores CD. It serves TTLs up to 3600 where the authoritative TTL is 60 to 1800, HTTPS and ECH records included. ECH configs pass through byte for byte. [T07, T08, T23]
+9. The interceptor validates DNSSEC but never sets AD. A query on its own is handled as the CD bit asks (unvalidated answer with CD, SERVFAIL without), but a second query for the same name within about one to two seconds gets the first query's result whatever its own CD bit says, so a query without CD can receive bogus, unvalidated data. [T43] It serves TTLs up to 3600 where the authoritative TTL is 60 to 1800, HTTPS and ECH records included. ECH configs pass through byte for byte. [T07, T08, T23]
 10. It strips the client's EDNS options (ECS, NSID, cookie, unknown options), refuses RD=0 queries and UDP zone transfers, and answers ANY from its cache. One query can be resolved upstream from two to five cache addresses at once. [T24, T28]
-11. Answers larger than the client's buffer come back empty with TC set, and the client's TCP retry reaches the real resolver. [T22]
+11. Answers larger than 1232 bytes come back empty with TC set, even when the client offers a 4096-byte buffer (tested from 1237 to 4856 bytes), and the client's TCP retry reaches the real resolver. [T22, T46, T50]
 12. NXDOMAIN is passed through unchanged, and none of the tested DNS-provider or VPN-provider domains are DNS-blocked. [T05]
 13. UDP/53 to Biznet's published resolvers (203.142.72.98, 182.253.196.238) is not intercepted. [T25]
 14. No HTTP Host-header, TLS SNI or QUIC SNI filtering was seen for ten DNS-blocked names. pornhub.com (66.254.114.41) and bet365.com (5.226.179.10) are also dropped at the IP level. [T20, T32, T33, T34]
@@ -126,10 +130,11 @@ Test numbers (T01 to T37) refer to `evidence/round1/EVIDENCE.md` and `evidence/r
 - Whether the AdGuard DoT failure from 22:15 to 22:19 was a deliberate port block. It lifted by itself within 14 minutes and did not recur in the following hour. A degraded, load-balanced path through Cogent to CDN77 Singapore fits the data as well. [T13, T18, T21]
 - That the interceptor runs on VMware. This rests on the 00:50:56 OUI in its IPv6 addresses. [T02, T37]
 - That unbound is configured with `cache-min-ttl: 3600`. Inferred from served TTLs. [T08]
-- Why the interceptor catches some destinations and not others. 192.0.2.1 is caught, 198.51.100.1 and a Biznet customer address are not. Interception at one hop, for packets routed past it, fits. Biznet's routing tables were not seen. [T01, T18, T37]
-- That two routes divert UDP/53 to one front end. Inferred from destinations splitting by latency (21 ms and 33 ms) and catch hop (7 and 8) while replies share one IP ID counter. [T37]
+- Why the interceptor catches some destinations and not others. 192.0.2.1 is caught. 198.51.100.1 and 112.78.100.100 (PT Cyber Network Indonesia's, not announced in BGP) are not, and both fall into a 202.169.59.77/.78 loop at hop 5. Round 3 found 69 of 99 destinations intercepted. The rest were unannounced addresses in the same loop or Biznet routers before the interception hop. Interception at one hop, for packets routed past it, fits. Biznet's routing tables were not seen. [T01, T18, T37, T42, T44]
+- That two routes divert UDP/53 to one front end. Destinations split by latency (21 and 33 ms in T37, 27 and 39 ms in T48) while replies share one IP ID counter. The catch hop does not follow the latency split. On 18 Dec 8.8.8.8 was caught at hop 7 while staying in the slower group, and each hop probe is a new flow, so load balancing across paths of different length can explain 7 and 8. [T37, T38, T48]
 - That Biznet source-NATs traffic to AdGuard. Round 1 claimed it, and round 2 withdrew it. AdGuard sends ECS 203.142.82.0/24 for my line, but the reported address changes per query and once named a Biznet mail host. [T03, T36]
-- Query logging or replay. Unique names drew no second query within about an hour of sending. Passive collection, or a replay that never reaches the authoritative server, would not show up. [T30]
+- Whether one subscriber's CD query can hand bogus data to another. The timing effect in T43 was seen from one line only.
+- Query logging or replay. Unique names drew no second query within about an hour of sending (round 2) or within 18 minutes (round 3, still being polled). Passive collection, or a replay that never reaches the authoritative server, would not show up. [T30]
 - That interception is network-wide. Atlas covers 7 Biznet probes after the switch in four cities, which is consistent with a network-wide policy and does not prove one. Monthly samples are one hour each. [ATLAS.md]
 - What `noc-dev`, `dns-redirect-2` and `dns-btv-redirect` mean, and how many machines sit behind them.
 - Which regulation, if any, requires this. Community sources say Kominfo (now Komdigi) has required ISPs to redirect port 53 since 2015. I found no regulation text. [round 1, Context]

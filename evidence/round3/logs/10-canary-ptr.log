@@ -1,0 +1,20 @@
+=== 2026-12-18 18:56:40 WITA ===
+$ for a in 203.142.82.203 203.142.82.212 203.142.82.205 203.142.82.208 203.142.82.211 203.142.84.216 203.142.84.221 203.142.82.202; do r=$(echo $a | awk -F. '{print $4"."$3"."$2"."$1".in-addr.arpa"}'); echo "$a $(../round2-local/venv/bin/python scripts/q.py dot 1.1.1.1 $r PTR IN cloudflare-dns.com | sed 's/.*ans=//')"; done
+203.142.82.203 [38400 PTR dns-cache1c.biz.net.id.]
+203.142.82.212 [86400 PTR dns-cache1.biz.net.id.]
+203.142.82.205 [84689 PTR dns-cache1e.biz.net.id.]
+203.142.82.208 [86400 PTR dns-cache1h.biz.net.id.]
+203.142.82.211 [] auth=[82.142.203.in-addr.arpa. 38400 IN SOA jktns1.biz.net.id. admin.biz.net.id. 2026020600 10800 3600 604800 38400]
+203.142.84.216 [86400 PTR dns-cache2e.biz.net.id.]
+203.142.84.221 [] auth=[84.142.203.in-addr.arpa. 38400 IN SOA jktns1.biz.net.id. hostmaster.biz.net.id. 2025111400 10800 3600 604800 38400]
+203.142.82.202 [38400 PTR dns-cache1b.biz.net.id.]
+[exit 0]
+
+=== 2026-12-18 18:56:42 WITA ===
+$ ../round2-local/venv/bin/python -c "
+import sys; sys.path.insert(0,'scripts'); import canary3, json
+hits=[json.loads(l) for l in open('logs/10-canary-hits.jsonl')]
+print('hits', len(hits), 'late_or_unknown', canary3.late_hits(hits))"
+hits 19 late_or_unknown []
+[exit 0]
+

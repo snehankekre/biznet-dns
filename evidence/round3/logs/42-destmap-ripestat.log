@@ -1,0 +1,41 @@
+=== 2026-12-18 18:50:47 WITA ===
+$ for ip in 1.8.14.18 23.162.50.142 43.52.60.232 62.185.57.55 101.208.64.218 103.222.90.2 150.51.201.51 160.121.81.221 185.46.156.146 112.78.100.100 2.15.27.35 5.36.66.86 125.126.126.126; do printf "%-16s %s
+" $ip "$(curl -s -m 10 "https://stat.ripe.net/data/network-info/data.json?resource=$ip" | python3 -c "import sys,json; d=json.load(sys.stdin)[\"data\"]; print(\"prefix\", d.get(\"prefix\") or \"none (not announced)\", \"asns\", d.get(\"asns\"))")"; sleep 0.5; done
+1.8.14.18        prefix none (not announced) asns []
+23.162.50.142    prefix none (not announced) asns []
+43.52.60.232     prefix none (not announced) asns []
+62.185.57.55     prefix none (not announced) asns []
+101.208.64.218   prefix none (not announced) asns []
+103.222.90.2     prefix none (not announced) asns []
+150.51.201.51    prefix none (not announced) asns []
+160.121.81.221   prefix none (not announced) asns []
+185.46.156.146   prefix none (not announced) asns []
+112.78.100.100   prefix none (not announced) asns []
+2.15.27.35       prefix 2.15.0.0/16 asns ['3215']
+5.36.66.86       prefix 5.36.0.0/17 asns ['28885']
+125.126.126.126  prefix 125.112.0.0/12 asns ['4134']
+[exit 0]
+
+=== 2026-12-18 18:51:11 WITA ===
+$ for ip in 112.78.1.1 112.78.174.229 112.78.x.x 182.253.1.1 202.169.32.1 203.142.64.1 202.169.59.77 116.199.193.217; do printf "%-16s %s
+" $ip "$(curl -s -m 10 "https://stat.ripe.net/data/network-info/data.json?resource=$ip" | python3 -c "import sys,json; d=json.load(sys.stdin)[\"data\"]; print(\"prefix\", d.get(\"prefix\") or \"none (not announced)\", \"asns\", d.get(\"asns\"))")"; sleep 0.5; done
+112.78.1.1       prefix 112.78.1.0/24 asns ['45538']
+112.78.174.229   prefix 112.78.174.0/24 asns ['17451']
+112.78.x.x     prefix 112.78.x.0/24 asns ['17451']
+182.253.1.1      prefix 182.253.1.0/24 asns ['38482']
+202.169.32.1     prefix 202.169.32.0/24 asns ['17451']
+203.142.64.1     prefix 203.142.64.0/24 asns ['17451']
+202.169.59.77    prefix 202.169.59.0/24 asns ['17451']
+116.199.193.217  prefix none (not announced) asns []
+[exit 0]
+
+=== 2026-12-18 18:51:20 WITA ===
+$ curl -s -m 10 "https://stat.ripe.net/data/network-info/data.json?resource=112.78.100.0" | head -c 300; echo; curl -s -m 10 "https://stat.ripe.net/data/routing-history/data.json?resource=112.78.100.100&max_rows=5" | python3 -c "import sys,json; d=json.load(sys.stdin)[\"data\"]; [print(o.get(\"origin\"), [(p[\"prefix\"], p[\"timelines\"][-1]) for p in o[\"prefixes\"]][:3]) for o in d.get(\"by_origin\",[])]"
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T10:51:36.478167","query_id":"20261218105121-336ec051-7b82-40bc-a4d3-00755d95b6a4","process_time":15,"server_id":"app186","build_version":"v0.13.0-2026.12.16
+1299 [('0.0.0.0/1', {'starttime': '2008-05-05T00:00:00', 'endtime': '2008-05-16T23:59:59', 'full_peers_seeing': 58.0})]
+9121 [('64.0.0.0/2', {'starttime': '2004-10-05T00:00:00', 'endtime': '2004-10-16T23:59:59', 'full_peers_seeing': 34.0})]
+9498 [('96.0.0.0/3', {'starttime': '2024-12-31T00:00:00', 'endtime': '2025-01-11T23:59:59', 'full_peers_seeing': 93.5})]
+19962 [('112.0.0.0/8', {'starttime': '2004-03-15T00:00:00', 'endtime': '2004-03-26T23:59:59', 'full_peers_seeing': 11.0})]
+27034 [('112.0.0.0/8', {'starttime': '2008-02-23T00:00:00', 'endtime': '2008-03-05T23:59:59', 'full_peers_seeing': 68.0})]
+[exit 0]
+

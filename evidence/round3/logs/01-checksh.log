@@ -1,0 +1,45 @@
+=== 2026-12-18 18:34:55 WITA ===
+$ sh ~/Downloads/biznet-dns/check.sh; echo "check.sh exit $?"
+1. Server identity (CHAOS TXT). The same name on UDP for every address means one machine answers for all of them.
+  udp  1.1.1.1          hostname.bind  NOERROR   "dns-btv-redirect"
+  udp  8.8.8.8          hostname.bind  NOERROR   "dns-btv-redirect"
+  udp  192.0.2.1        hostname.bind  NOERROR   "dns-btv-redirect"
+  tcp  1.1.1.1          hostname.bind  REFUSED   -
+  tcp  8.8.8.8          hostname.bind  SERVFAIL  -
+  udp  1.1.1.1          id.server      NOERROR   "dns-btv-redirect"
+  udp  8.8.8.8          id.server      NOERROR   "dns-btv-redirect"
+  udp  192.0.2.1        id.server      NOERROR   "dns-btv-redirect"
+  tcp  1.1.1.1          id.server      NOERROR   "cgk02"
+  tcp  8.8.8.8          id.server      SERVFAIL  -
+  udp  1.1.1.1          version.bind   NOERROR   "unbound 1.19.2"
+  udp  8.8.8.8          version.bind   NOERROR   "unbound 1.19.2"
+  udp  192.0.2.1        version.bind   NOERROR   "unbound 1.19.2"
+  tcp  1.1.1.1          version.bind   REFUSED   -
+  tcp  8.8.8.8          version.bind   SERVFAIL  -
+
+2. example.com A over UDP to a.root-servers.net (198.41.0.4). A root server never offers recursion, so RA must be off.
+  udp  198.41.0.4       status NOERROR, flags [qr rd ra], answer 104.20.23.154 172.66.147.243
+
+3. Who reaches Google's authoritative servers when you ask 8.8.8.8 (TXT o-o.myaddr.l.google.com).
+  udp  "2404:8000:11:3:250:56ff:feaa:602d"
+  tcp  "172.253.211.27" "edns0-client-subnet 112.78.x.0/24"
+  doh  edns0-client-subnet 112.78.x.0/24 192.178.38.147  (Google over HTTPS, for comparison)
+
+4. TCP port 853 (DNS over TLS). Informational: if these connect, encrypted DNS is an option on this line.
+  1.1.1.1        853/tcp open
+  9.9.9.9        853/tcp open
+  8.8.8.8        853/tcp open
+  94.140.14.14   853/tcp open
+
+VERDICT: INTERCEPTED. The interceptor calls itself dns-btv-redirect.
+Evidence:
+  - UDP/53 to 192.0.2.1, a reserved address with no server, got a reply (NOERROR, hostname.bind "dns-btv-redirect").
+  - hostname.bind from 1.1.1.1 is "dns-btv-redirect" over UDP and empty over TCP.
+  - hostname.bind from 8.8.8.8 is "dns-btv-redirect" over UDP and empty over TCP.
+  - a.root-servers.net (198.41.0.4) replied over UDP with the RA flag set and an answer (104.20.23.154 172.66.147.243). The real root returns a referral without RA.
+  - Over UDP, Google's authoritative servers were reached from "2404:8000:11:3:250:56ff:feaa:602d". Over TCP, from Google's resolver ("172.253.211.27" "edns0-client-subnet 112.78.x.0/24").
+Something on your path (your router, a local DNS filter, or your ISP) answers UDP/53 itself.
+To find out which, run this again from another network or with your router's DNS redirect off.
+check.sh exit 1
+[exit 0]
+

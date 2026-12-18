@@ -1,0 +1,125 @@
+=== 2026-12-18 18:53:16 WITA ===
+$ for b in 512 1232 4096; do printf "udp +ignore bufsize=%-5s %s
+" $b "$(dig +ignore +bufsize=$b +time=3 +tries=1 TXT microsoft.com @8.8.8.8 | grep -E "^;; flags|MSG SIZE|udp:" | tr "
+" " ")"; done
+udp +ignore bufsize=512   ;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;; MSG SIZE  rcvd: 42 
+udp +ignore bufsize=1232  ;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;; MSG SIZE  rcvd: 42 
+udp +ignore bufsize=4096  ;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 ; EDNS: version: 0, flags:; udp: 1232 ;; MSG SIZE  rcvd: 42 
+[exit 0]
+
+=== 2026-12-18 18:53:16 WITA ===
+$ dig +ignore +noedns +time=3 +tries=1 TXT microsoft.com @8.8.8.8 | grep -E "^;; flags|MSG SIZE" | tr "
+" " "; echo
+;; flags: qr tc rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 0 ;; MSG SIZE  rcvd: 31 
+[exit 0]
+
+=== 2026-12-18 18:53:16 WITA ===
+$ dig +bufsize=1232 +nsid +time=3 +tries=1 TXT microsoft.com @8.8.8.8 | grep -E "Truncated|^;; flags|NSID|MSG SIZE"
+;; Truncated, retrying in TCP mode.
+;; flags: qr rd ra; QUERY: 1, ANSWER: 63, AUTHORITY: 0, ADDITIONAL: 1
+; NSID: 67 70 64 6e 73 2d 73 69 6e ("gpdns-sin")
+;; MSG SIZE  rcvd: 4856
+[exit 0]
+
+=== 2026-12-18 18:53:16 WITA ===
+$ for z in org se com; do printf "DNSKEY %-4s udp: %s
+" $z "$(dig +dnssec +bufsize=1232 +time=3 +tries=1 DNSKEY $z @8.8.8.8 | grep -E "Truncated|^;; flags|NSID|MSG SIZE" | tr "
+" " ")"; done
+DNSKEY org  udp: ;; flags: qr rd ra; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1 ;; MSG SIZE  rcvd: 1171 
+DNSKEY se   udp: ;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 ;; MSG SIZE  rcvd: 873 
+DNSKEY com  udp: ;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1 ;; MSG SIZE  rcvd: 291 
+[exit 0]
+
+=== 2026-12-18 18:53:17 WITA ===
+$ dig +nsid +cookie +time=3 +tries=1 example.com @8.8.8.8 | grep -E "^;; flags|NSID|COOKIE|udp:"; echo ---; dig +nsid +cookie +time=3 +tries=1 example.com @1.1.1.1 | grep -E "^;; flags|NSID|COOKIE|udp:"
+Invalid option: +cookie
+Usage:  dig [@global-server] [domain] [q-type] [q-class] {q-opt}
+            {global-d-opt} host [@local-server] {local-d-opt}
+            [ host [@local-server] {local-d-opt} [...]]
+
+Use "dig -h" (or "dig -h | more") for complete list of options
+---
+Invalid option: +cookie
+Usage:  dig [@global-server] [domain] [q-type] [q-class] {q-opt}
+            {global-d-opt} host [@local-server] {local-d-opt}
+            [ host [@local-server] {local-d-opt} [...]]
+
+Use "dig -h" (or "dig -h | more") for complete list of options
+[exit 1]
+
+=== 2026-12-18 18:53:17 WITA ===
+$ for t in "" +tcp; do for s in 8.8.8.8 1.1.1.1; do printf "%-4s %-8s subnet=1.2.3.0/24 o-o: %s | akahelp: %s | whoami.akamai: %s
+" "${t:-udp}" $s "$(dig $t +subnet=1.2.3.0/24 +short +time=3 +tries=1 TXT o-o.myaddr.l.google.com @$s | tr "
+" " ")" "$(dig $t +subnet=1.2.3.0/24 +short +time=3 +tries=1 TXT whoami.ds.akahelp.net @$s | tr "
+" " ")" "$(dig $t +short +time=3 +tries=1 whoami.akamai.net @$s)"; done; done
+udp  8.8.8.8  subnet=1.2.3.0/24 o-o: "2404:8000:11:3:250:56ff:feaa:f81e"  | akahelp: "ns" "203.142.82.202"  | whoami.akamai: 203.142.82.208
+udp  1.1.1.1  subnet=1.2.3.0/24 o-o: "2404:8000:11:3:250:56ff:feaa:f81e"  | akahelp: "ns" "203.142.82.202"  | whoami.akamai: 203.142.82.208
++tcp 8.8.8.8  subnet=1.2.3.0/24 o-o: "74.114.28.24" "edns0-client-subnet 1.2.3.0/24"  | akahelp:  | whoami.akamai: 172.217.44.221
++tcp 1.1.1.1  subnet=1.2.3.0/24 o-o: "2400:cb00:218:1024::ac44:993c"  | akahelp: "ecs" "112.78.x.0/24/24" "ns" "2400:cb00:218:1024::ac44:995a" "ip" "112.78.x.x"  | whoami.akamai: 172.68.153.115
+[exit 0]
+
+=== 2026-12-18 18:53:17 WITA ===
+$ dig +time=3 +tries=1 ExAmPlE.CoM A @8.8.8.8 | grep -A1 "QUESTION SECTION" ; dig +time=3 +tries=1 ExAmPlE.CoM A @8.8.8.8 | grep -A3 "ANSWER SECTION"; dig +tcp +time=3 +tries=1 ExAmPlE.CoM A @8.8.8.8 | grep -A3 "ANSWER SECTION"
+;; QUESTION SECTION:
+;ExAmPlE.CoM.			IN	A
+;; ANSWER SECTION:
+ExAmPlE.CoM.		3585	IN	A	172.66.147.243
+ExAmPlE.CoM.		3585	IN	A	104.20.23.154
+
+;; ANSWER SECTION:
+ExAmPlE.CoM.		300	IN	A	104.20.23.154
+ExAmPlE.CoM.		300	IN	A	172.66.147.243
+
+[exit 0]
+
+=== 2026-12-18 18:53:17 WITA ===
+$ dig +time=3 +tries=1 ANY cloudflare.com @8.8.8.8 | grep -E "^;; flags|^cloudflare"; echo ---; dig +tcp +time=3 +tries=1 ANY cloudflare.com @8.8.8.8 | grep -E "^;; flags|^cloudflare"
+;; flags: qr rd ra; QUERY: 1, ANSWER: 11, AUTHORITY: 0, ADDITIONAL: 1
+cloudflare.com.		3600	IN	A	104.16.133.229
+cloudflare.com.		3600	IN	A	104.16.132.229
+cloudflare.com.		3600	IN	RRSIG	A 13 2 300 20261219114830 20261217094830 34505 cloudflare.com. MPUmRV5SCfPwTqvK01aLmM3taCwYhaQbMh3VmYvFQG9nb89S0jEAgzci oRyTZAm8afohgt0mwbgwQbYJ4uHDZg==
+cloudflare.com.		3600	IN	AAAA	2606:4700::6810:85e5
+cloudflare.com.		3600	IN	AAAA	2606:4700::6810:84e5
+cloudflare.com.		3600	IN	RRSIG	AAAA 13 2 300 20261219115130 20261217095130 34505 cloudflare.com. 1CP5cElyIcIY8M6sGyhx2xtU8EtgFysxKUKyGFnR2XmKmz+sKtxsqgsr eO/4ERbI8X/x3A38Mzf+QYfKSF5K2Q==
+cloudflare.com.		3600	IN	MX	5 mxb-canary.global.inbound.cf-emailsecurity.net.
+cloudflare.com.		3600	IN	MX	10 mxa.global.inbound.cf-emailsecurity.net.
+cloudflare.com.		3600	IN	MX	10 mxb.global.inbound.cf-emailsecurity.net.
+cloudflare.com.		3600	IN	MX	5 mxa-canary.global.inbound.cf-emailsecurity.net.
+cloudflare.com.		3600	IN	RRSIG	MX 13 2 1800 20261219112402 20261217092402 34505 cloudflare.com. viID43BPdSaXi2j7U+oJmMQtoQO/OKc26Up1pWKQzbeQDwVjasobt38R rNgqh0jjVqAccpHZ1RiTX92E5/24Sg==
+---
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cloudflare.com.		3600	IN	HINFO	"RFC8482" ""
+cloudflare.com.		3600	IN	RRSIG	HINFO 13 2 3600 20261219115318 20261217095318 34505 cloudflare.com. BpINB0ziPL7pGHPwaWdLM3jVpmYRo6+KT6Iakqy44wdf1vaBz2v3634Z v0UxyCDahAMpqrVQoHMld5XEeyhCEA==
+[exit 0]
+
+=== 2026-12-18 18:53:18 WITA ===
+$ for z in google.com detik.com example.com biznetnetworks.com kompas.com; do n=nx-$(head -c4 /dev/urandom | od -An -tx1 | tr -d ' 
+').$z; printf '%-36s udp %s | dot %s
+' $n "$(dig +time=3 +tries=1 $n A @8.8.8.8 | grep -oE 'status: [A-Z]+|ANSWER: [0-9]+' | tr '
+' ' ')" "$(../round2-local/venv/bin/python scripts/q.py dot 1.1.1.1 $n A IN cloudflare-dns.com | grep -oE ': [A-Z]+ |ans=\[[^]]*\]' | tr '
+' ' ')"; done
+nx-1a2e2424.google.com               udp status: NXDOMAIN ANSWER: 0  | dot : NXDOMAIN  ans=[] 
+nx-bf333901.detik.com                udp status: NXDOMAIN ANSWER: 0  | dot : NXDOMAIN  ans=[] 
+nx-e14966bd.example.com              udp status: NOERROR ANSWER: 0  | dot : NOERROR  ans=[] 
+nx-a0fbfc99.biznetnetworks.com       udp status: NXDOMAIN ANSWER: 0  | dot : NXDOMAIN  ans=[] 
+nx-e0f58e09.kompas.com               udp status: NXDOMAIN ANSWER: 0  | dot : NXDOMAIN  ans=[] 
+[exit 0]
+
+=== 2026-12-18 18:53:34 WITA ===
+$ ../round2-local/venv/bin/python scripts/edns.py cookie 8.8.8.8
+udp 8.8.8.8: NOERROR flags=QR RD RA client_cookie=b6ebb238b8e1eb31 reply_options=[]
+tcp 8.8.8.8: NOERROR flags=QR RD RA client_cookie=b6ebb238b8e1eb31 reply_options=[]
+[exit 0]
+
+=== 2026-12-18 18:53:34 WITA ===
+$ ../round2-local/venv/bin/python scripts/edns.py cookie 1.1.1.1
+udp 1.1.1.1: NOERROR flags=QR RD RA client_cookie=0f6678d786e0a8f5 reply_options=[]
+tcp 1.1.1.1: NOERROR flags=QR RD RA client_cookie=0f6678d786e0a8f5 reply_options=[]
+[exit 0]
+
+=== 2026-12-18 18:53:34 WITA ===
+$ ../round2-local/venv/bin/python scripts/edns.py cookie 192.0.2.1
+udp 192.0.2.1: NOERROR flags=QR RD RA client_cookie=0ec1cc12b5ecee4f reply_options=[]
+tcp 192.0.2.1: ERROR Timeout The DNS operation timed out.
+[exit 0]
+

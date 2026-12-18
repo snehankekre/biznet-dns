@@ -1,0 +1,57 @@
+=== 2026-12-18 18:57:43 WITA ===
+$ for i in 1 2 3; do dig +cd +dnssec +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E "status|^;; flags"| tr "
+" " "; echo; done
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48005 ;; flags: qr rd ra cd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1244 ;; flags: qr rd ra cd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25747 ;; flags: qr rd ra cd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 
+[exit 0]
+
+=== 2026-12-18 18:57:43 WITA ===
+$ for i in 1 2 3; do ../round2-local/venv/bin/python scripts/q.py udp 8.8.8.8 dnssec-failed.org A IN dnssec | cut -c1-120; done
+udp 8.8.8.8 dnssec-failed.org A/IN: NOERROR flags=QR RD RA 35ms ans=[3599 A 96.99.227.255; 3599 RRSIG A 13 2 300 2026122
+udp 8.8.8.8 dnssec-failed.org A/IN: NOERROR flags=QR RD RA 34ms ans=[3599 A 96.99.227.255; 3599 RRSIG A 13 2 300 2026122
+udp 8.8.8.8 dnssec-failed.org A/IN: NOERROR flags=QR RD RA 34ms ans=[3599 A 96.99.227.255; 3599 RRSIG A 13 2 300 2026122
+[exit 0]
+
+=== 2026-12-18 18:57:44 WITA ===
+$ ../round2-local/venv/bin/python -c "
+import dns.message, dns.query, dns.flags, dns.rcode
+for cdbit in (True, False):
+  for edns_do in (True, False):
+    q = dns.message.make_query('dnssec-failed.org', 'A', want_dnssec=edns_do)
+    if cdbit: q.flags |= dns.flags.CD
+    r = dns.query.udp(q, '8.8.8.8', timeout=3)
+    print('dnspython udp cd=%s do=%s -> %s flags=%s ans=%d' % (cdbit, edns_do, dns.rcode.to_text(r.rcode()), dns.flags.to_text(r.flags), sum(len(x) for x in r.answer)))
+"
+dnspython udp cd=True do=True -> NOERROR flags=QR RD RA CD ans=2
+dnspython udp cd=True do=False -> NOERROR flags=QR RD RA CD ans=1
+dnspython udp cd=False do=True -> NOERROR flags=QR RD RA ans=2
+dnspython udp cd=False do=False -> NOERROR flags=QR RD RA ans=1
+[exit 0]
+
+=== 2026-12-18 18:57:44 WITA ===
+$ dig +cd +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E "status|^;; flags" | tr "
+" " "; echo; dig +cd +dnssec +bufsize=1232 +time=3 +tries=1 dnssec-failed.org A @8.8.8.8 | grep -E "status|^;; flags" | tr "
+" " "; echo
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 34663 ;; flags: qr rd ra cd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1 
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35659 ;; flags: qr rd ra cd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 
+[exit 0]
+
+=== 2026-12-18 18:58:03 WITA ===
+$ for s in 8.8.8.8 1.1.1.1; do for t in +notcp +tcp; do printf "%-8s %-6s nocd: %s
+" $s $t "$(dig $t +dnssec +time=3 +tries=1 dnssec-failed.org A @$s | grep -E "status|^;; flags|^dnssec-failed.org.*\sA\s" | tr "
+" " " | sed -E "s/;; ->>HEADER<<- opcode: QUERY, //; s/, id: [0-9]+//")"; done; done
+8.8.8.8  +notcp nocd: status: SERVFAIL ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 
+8.8.8.8  +tcp   nocd: status: SERVFAIL ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 
+1.1.1.1  +notcp nocd: status: SERVFAIL ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 
+1.1.1.1  +tcp   nocd: status: SERVFAIL ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 
+[exit 0]
+
+=== 2026-12-18 18:58:03 WITA ===
+$ for s in 9.9.9.9 192.0.2.1; do printf "%-9s udp nocd: %s
+" $s "$(dig +dnssec +time=3 +tries=1 dnssec-failed.org A @$s | grep -E "status|^dnssec-failed.org.*\sA\s" | tr "
+" " " | sed -E "s/;; ->>HEADER<<- opcode: QUERY, //; s/, id: [0-9]+//")"; done
+9.9.9.9   udp nocd: status: SERVFAIL 
+192.0.2.1 udp nocd: status: SERVFAIL 
+[exit 0]
+
