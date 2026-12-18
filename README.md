@@ -1,6 +1,6 @@
 # Biznet DNS interception
 
-Biznet (AS17451), a home fibre ISP in Indonesia, answers every plain DNS query sent over UDP port 53 itself, whatever address the query was sent to. Ask 1.1.1.1, 8.8.8.8, a root server, or 192.0.2.1 (a reserved address with no server behind it), and the reply comes from one unbound resolver inside Biznet that calls itself `dns-btv-redirect`. It forges the source address of whichever server you asked. TCP port 53 and encrypted DNS still reach the real servers.
+Biznet (AS17451), a home fibre ISP in Indonesia, answers plain DNS queries sent over UDP port 53 to outside servers itself. Every routed outside address I tried was intercepted, 69 in all, and the exceptions were Biznet's own resolvers and routers and addresses with no route. Ask 1.1.1.1, 8.8.8.8, a root server, or 192.0.2.1 (a reserved address with no server behind it), and the reply comes from one unbound resolver inside Biznet that calls itself `dns-btv-redirect`. It forges the source address of whichever server you asked. TCP port 53 and encrypted DNS still reach the real servers.
 
 Public RIPE Atlas data dates the switch-on to 21 January 2025, between 02:17 and 03:11 UTC (09:17 to 10:11 WIB). Before that day, Biznet probes got genuine root-server answers.
 
