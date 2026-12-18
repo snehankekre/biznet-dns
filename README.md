@@ -111,7 +111,7 @@ Test numbers (T01 to T50) refer to `evidence/round1/EVIDENCE.md`, `evidence/roun
 3. One host forges every intercepted reply. Replies claiming ten unrelated source addresses share one IP TTL (57) and one IP ID counter. It sits about seven hops from my laptop, five past the ONT, inside Biznet. [T10, T16, T37]
 4. Only UDP with destination port 53 is caught. TCP/53 reaches the real servers unmodified, and DNS on other UDP ports to 8.8.8.8 is untouched. [T01, T04, T05, T08]
 5. Unique names sent over UDP to 8.8.8.8 or 1.1.1.1 reach the authoritative server only from 17 Biznet addresses with PTRs `dns-cache1b` to `dns-cache1j` and `dns-cache2a` to `dns-cache2j.biz.net.id`. Over TCP and DoT they arrive from Google and Cloudflare. [T27]
-6. A UDP query addressed to a domain's own authoritative server never arrives there. The interceptor answers it, non-authoritatively, while claiming the authoritative server's address. Over TCP the query arrives from my address, byte for byte as sent. [T29]
+6. A UDP query addressed to a domain's own authoritative server never arrives there. The interceptor answers it, non-authoritatively, while claiming the authoritative server's address. Over TCP the query arrives from my line's public NAT address, byte for byte as sent. [T29]
 7. Blocked names get 202.169.44.80, which redirects to Biznet's "Safesurf" page citing Law 36/1999 on Telecommunications, Article 21. Biznet's published resolvers and the ONT's resolver return the same block address. [T05, T06, T25, T31]
 8. The interceptor replaces the resolver you chose. AdGuard's filtering (`doubleclick.net` to 0.0.0.0) disappears on UDP/53 to AdGuard's address and comes back over TCP/53 and DoT. [T04, T11]
 9. The interceptor validates DNSSEC but never sets AD. A query on its own is handled as the CD bit asks (unvalidated answer with CD, SERVFAIL without), but a second query for the same name within about one to two seconds gets the first query's result whatever its own CD bit says, so a query without CD can receive bogus, unvalidated data. [T43] It serves TTLs up to 3600 where the authoritative TTL is 60 to 1800, HTTPS and ECH records included. ECH configs pass through byte for byte. [T07, T08, T23]
@@ -157,7 +157,7 @@ The copies in `evidence/atlas/raw/receipts/` have the `from` and `src_addr` fiel
 
 ## What was masked
 
-My public IPv4 address shows as `112.78.x.x`. Local paths are shortened to `~`. MAC addresses, the router's SSH key fingerprint, the Mac's Tailscale details and the interactsh correlation ID (`<cid>`) are masked. Private LAN addresses (192.168.x.x) are left as they were. The interactsh registration was deregistered at the end of round 2.
+The line sits behind Biznet's carrier-grade NAT, and the ONT's WAN address is a private 10.109.x.x address. The public IPv4 address that outside servers see shows as `112.78.x.x`. Local paths are shortened to `~`. MAC addresses, the router's SSH key fingerprint, the Mac's Tailscale details and the interactsh correlation ID (`<cid>`) are masked. Private LAN addresses (192.168.x.x) are left as they were. The interactsh registration was deregistered at the end of round 2.
 
 ## Licence
 

@@ -2,9 +2,9 @@
 
 > In this repo: this file was `round2-local/EVIDENCE2.md` in my working folder and now lives in `evidence/round2/`, with `logs/` and `scripts/` beside it. Not included: the Python `venv/`, the binary capture `logs/41-http-tls.pcap` (its text dump `41-http-tls.pcap.txt` and summary are here), and the canary's state file and still-encrypted poll data. The interactsh correlation ID is replaced by `<cid>` in every file, logs included, so the mixed-case query names in T28 show `<cid>` where the original carried the ID in the case it was sent.
 
-All times are WITA (UTC+8). Same vantage point as round 1: MacBook (192.168.50.205) behind the Asus RT-AX52 (192.168.50.1, Strict DoT to Cloudflare and Quad9), behind the Biznet ONT (192.168.18.1), Biznet Home, AS17451, public IPv4 112.78.x.x (masked), Denpasar. No outside vantage point this round (no Mullvad).
+All times are WITA (UTC+8). Same vantage point as round 1: MacBook (192.168.50.205) behind the Asus RT-AX52 (192.168.50.1, Strict DoT to Cloudflare and Quad9), behind the Biznet ONT (192.168.18.1, PPPoE, WAN 10.109.x.x) and Biznet's carrier-grade NAT, Biznet Home, AS17451, public NAT address 112.78.x.x (masked), Denpasar. The CGNAT detail was found on 18 Dec, after these tests. No outside vantage point this round (no Mullvad).
 
-Raw logs are in `logs/`, scripts in `scripts/`. Every `.log` entry carries a WITA timestamp, the exact command and its full output, written by `scripts/r.sh`. Test numbers continue from round 1 (T01 to T20). The log file for each test is named in its heading. The public IP's last two octets are masked everywhere. `tcpdump` was run without `-e`, so no MAC address appears in any capture.
+Raw logs are in `logs/`, scripts in `scripts/`. Every `.log` entry carries a WITA timestamp, the exact command and its full output, written by `scripts/r.sh`. Test numbers continue from round 1 (T01 to T20). The log file for each test is named in its heading. The last two octets of the public NAT address are masked everywhere. `tcpdump` was run without `-e`, so no MAC address appears in any capture.
 
 Tools: macOS `dig` 9.10.6, curl 8.7.1, `traceroute`, `tcpdump` (user in `access_bpf`), and a venv in `venv/` with dnspython 2.7.0, aioquic 1.9.3, cryptography and requests. Nothing was installed outside the venv. An attempt to install the interactsh client and knot (`kdig`) through Homebrew was refused by the session's permission system, so the canary in T27 to T30 uses a small interactsh client written in Python (`scripts/canary.py`) against the public server `oast.live`, which needs no account.
 
@@ -232,13 +232,13 @@ n  dig NAME @178.128.210.172                     (UDP, RD=1)
    hit from 203.142.84.211 / 203.142.84.212, flags=[cd], EDNS do, udp 1232 (unbound's query)
 ```
 
-Finding: a UDP query addressed straight to the authoritative server for the name never arrives there. With RD=0 the interceptor refuses it. With RD=1 the interceptor resolves it and the authoritative server logs a Biznet cache address and unbound's query flags, while the client gets a non-authoritative answer that claims to come from 178.128.210.172. The same query over TCP arrives from the subscriber's public address, byte for byte as dig sent it, and the answer carries AA.
+Finding: a UDP query addressed straight to the authoritative server for the name never arrives there. With RD=0 the interceptor refuses it. With RD=1 the interceptor resolves it and the authoritative server logs a Biznet cache address and unbound's query flags, while the client gets a non-authoritative answer that claims to come from 178.128.210.172. The same query over TCP arrives from the line's public NAT address, byte for byte as dig sent it, and the answer carries AA.
 
 ## T30. Canary: later queries and replay
 
 Polled every 120 s from 22:43:29 until 23:43:48, then deregistered. One poll at 23:41:33 failed on name resolution through the router; interactsh keeps unpolled records, and the polls at 23:43:33 and 23:43:48 returned nothing (log `30-canary-poll-progress.log`).
 
-`scripts/replay_check.py` (output in `logs/30-canary-replay-check.txt`) compares each hit's server timestamp with the send time of its name and checks the source against the networks expected for that path (Biznet 203.142.0.0/16 for intercepted UDP, Google, Cloudflare, AdGuard/CDN77, the two Biznet resolvers, and the subscriber's address for direct TCP).
+`scripts/replay_check.py` (output in `logs/30-canary-replay-check.txt`) compares each hit's server timestamp with the send time of its name and checks the source against the networks expected for that path (Biznet 203.142.0.0/16 for intercepted UDP, Google, Cloudflare, AdGuard/CDN77, the two Biznet resolvers, and the line's public NAT address for direct TCP).
 
 ```
 hits: 135; names sent: 73; hits for names not in send logs: 0
@@ -381,7 +381,7 @@ q.py doh https://dns.adguard-dns.com/dns-query      "ip" "203.142.82.242" "ns" "
 PTR 203.142.82.3 = mx2-hosting.biz.net.id;  .219, .225, .242 have no PTR
 ```
 
-Finding: Cloudflare, OpenDNS, Google and Quad9 see the subscriber's address or /24 over TCP and DoT. AdGuard, over TCP/53, DoT and DoH alike, sends the ECS subnet 203.142.82.0/24 for this client, and the `ip` field changes on every query (.225 in round 1, then .242, .219, .3, and AdGuard's resolver address over DoT). One of those addresses is a Biznet mail host. Round 1 read the AdGuard result as "traffic to AdGuard leaves Biznet from 203.142.82.0/24" (round 1 Proven #11). That reading does not hold up: a NAT pool that includes `mx2-hosting.biz.net.id` is unlikely, and the `ip` value moves between queries on one TCP-connection-per-query path. AdGuard choosing a representative subnet for the client's network fits the data at least as well. Without a way to see the source address AdGuard receives, this stays unresolved, and round 1 Proven #11 should be downgraded to "AdGuard's resolvers send ECS 203.142.82.0/24 for this client".
+Finding: Cloudflare, OpenDNS, Google and Quad9 see the line's public NAT address or its /24 over TCP and DoT. AdGuard, over TCP/53, DoT and DoH alike, sends the ECS subnet 203.142.82.0/24 for this client, and the `ip` field changes on every query (.225 in round 1, then .242, .219, .3, and AdGuard's resolver address over DoT). One of those addresses is a Biznet mail host. Round 1 read the AdGuard result as "traffic to AdGuard leaves Biznet from 203.142.82.0/24" (round 1 Proven #11). That reading does not hold up: a NAT pool that includes `mx2-hosting.biz.net.id` is unlikely, and the `ip` value moves between queries on one TCP-connection-per-query path. AdGuard choosing a representative subnet for the client's network fits the data at least as well. Without a way to see the source address AdGuard receives, this stays unresolved, and round 1 Proven #11 should be downgraded to "AdGuard's resolvers send ECS 203.142.82.0/24 for this client".
 
 ## T37. One front end, two interception points
 
@@ -431,7 +431,7 @@ Failures do not cluster because there were none. The only irregularity is four s
 
 ## Proven
 
-1. UDP/53 queries addressed to a domain's authoritative server never arrive there. With RD=1 the authoritative server instead logs a query from a Biznet `dns-cache` address with unbound's flags, and the client gets a non-authoritative answer that claims to come from the authoritative address. Over TCP the same query arrives from the subscriber's address, unchanged. [T29]
+1. UDP/53 queries addressed to a domain's authoritative server never arrive there. With RD=1 the authoritative server instead logs a query from a Biznet `dns-cache` address with unbound's flags, and the client gets a non-authoritative answer that claims to come from the authoritative address. Over TCP the same query arrives from the line's public NAT address, unchanged. [T29]
 2. Unique names sent over UDP to 8.8.8.8 and 1.1.1.1 reach authoritative servers only from 17 Biznet addresses in 203.142.82.202-211 and 203.142.84.211-221, with PTRs `dns-cache1b` to `dns-cache1j` and `dns-cache2a` to `dns-cache2j`. Over TCP and DoT the queries arrive from Google and Cloudflare. [T27]
 3. The interceptor strips the client's EDNS options (ECS, NSID, cookie, unknown option 65001), sets CD and DO upstream, uses QNAME minimisation, preserves the client's qname case and adds no case randomisation. [T28]
 4. A single intercepted query can be resolved in parallel from two to five Biznet cache addresses. [T28]

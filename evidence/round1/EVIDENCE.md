@@ -2,11 +2,11 @@
 
 > In this repo: this file and its logs, scripts and block page were in `round1/` of my working folder and now live in `evidence/round1/`. Paths below are relative to this folder. The Python `venv/` is not included (`python3 -m venv venv && venv/bin/pip install dnspython==2.7.0` recreates it). Local paths in the logs are shortened to `~`, the router SSH key path to `~/.ssh/<router-key>`, and the router's SSH key fingerprint and the Mac's Tailscale details are masked.
 
-All times are WITA (UTC+8). Vantage point: MacBook (192.168.50.205) behind an Asus RT-AX52 (192.168.50.1, WAN 192.168.18.79), behind a Biznet ONT (192.168.18.1), Biznet Home, AS17451, public IPv4 112.78.x.x (masked), Denpasar. Outside vantage point for comparison: Mullvad WireGuard relay my-kul-wg-002, Kuala Lumpur.
+All times are WITA (UTC+8). Vantage point: MacBook (192.168.50.205) behind an Asus RT-AX52 (192.168.50.1, WAN 192.168.18.79), behind a Biznet ONT (192.168.18.1, PPPoE, WAN 10.109.x.x) and Biznet's carrier-grade NAT, Biznet Home, AS17451, public NAT address 112.78.x.x (masked), Denpasar. The CGNAT detail was found on 18 Dec, after these tests. Outside vantage point for comparison: Mullvad WireGuard relay my-kul-wg-002, Kuala Lumpur.
 
-Every test below has a raw log in `logs/`, named by test number. Each log entry carries its own timestamp, the exact command, and full output. Scripts used by the tests are in this folder: `scope.sh`, `fp.sh`, `tamper.sh`, `cap.sh`, `cap2.sh`, `q.py` (dnspython 2.7.0 client for UDP/TCP/DoT), `matrix.py`, `sni.py`, `repeat.py`, `ttlprobe.py`. In the logs, the public IP's last two octets and all MAC addresses are masked.
+Every test below has a raw log in `logs/`, named by test number. Each log entry carries its own timestamp, the exact command, and full output. Scripts used by the tests are in this folder: `scope.sh`, `fp.sh`, `tamper.sh`, `cap.sh`, `cap2.sh`, `q.py` (dnspython 2.7.0 client for UDP/TCP/DoT), `matrix.py`, `sni.py`, `repeat.py`, `ttlprobe.py`. In the logs, the last two octets of the public NAT address and all MAC addresses are masked.
 
-Tools: macOS `dig` 9.10.6, curl 8.7.1, LibreSSL 3.3.6, `tcpdump` (the user is in `access_bpf`, so capture runs without root), Python 3.14 with dnspython 2.7.0 in `venv/`. The router has no `tcpdump`, so every packet capture is from the Mac's en0, after two NAT hops.
+Tools: macOS `dig` 9.10.6, curl 8.7.1, LibreSSL 3.3.6, `tcpdump` (the user is in `access_bpf`, so capture runs without root), Python 3.14 with dnspython 2.7.0 in `venv/`. The router has no `tcpdump`, so every packet capture is from the Mac's en0, after three layers of NAT (Biznet's carrier-grade NAT, the ONT and the Asus).
 
 Home IPv6: none. `ipv6_service` on the router is `disabled` and `/proc/sys/net/ipv6/conf/eth1/disable_ipv6` is 1 (log 00). Every test below is IPv4. The interceptor's upstream side uses IPv6 (T02).
 
@@ -88,7 +88,7 @@ $ dig +short TXT whoami.ds.akahelp.net @8.8.8.8          (UDP, intercepted)
 "ns" "2404:8000:11:2:250:56ff:fe88:d741"
 ```
 
-Finding: the interceptor recurses over IPv4 from 203.142.84.212 (the `whoami.akamai.net` answer in T02), and that address has the PTR `dns-cache2i.biz.net.id`. Separately, AdGuard sees this connection arriving from 203.142.82.0/24 (Biznet), while Google and Cloudflare see the subscriber's real /24 (112.78.x.0/24). Traffic to AdGuard's addresses leaves Biznet with a different source address from traffic to Cloudflare or Google.
+Finding: the interceptor recurses over IPv4 from 203.142.84.212 (the `whoami.akamai.net` answer in T02), and that address has the PTR `dns-cache2i.biz.net.id`. Separately, AdGuard sees this connection arriving from 203.142.82.0/24 (Biznet), while Google and Cloudflare see the /24 of the line's public NAT address (112.78.x.0/24). Traffic to AdGuard's addresses leaves Biznet with a different source address from traffic to Cloudflare or Google.
 
 ## T04. Ground truth over verified DoT
 
@@ -402,7 +402,7 @@ Finding: for pornhub.com and bet365.com, Biznet also drops traffic to the real I
 8. NXDOMAIN is not rewritten, and none of the tested DNS-provider or VPN-provider domains are DNS-blocked. [T05]
 9. Between 22:15 and 22:19, TCP/853 to all five AdGuard addresses failed from both the laptop and the router while TCP/443 to the same addresses worked, and AdGuard DoT worked from Kuala Lumpur in the same minutes. [T09, T10, T11, T13, T15]
 10. The 853 failures in that window were silent SYN drops or RSTs carrying the far end's TTL. No forged RST, no ICMP, and no SNI-based filtering were observed. [T10, T12, T17]
-11. Traffic to AdGuard leaves Biznet from 203.142.82.0/24 and crosses Cogent, while traffic to Cloudflare and Google leaves from the subscriber's own /24. [T03, T18]
+11. Traffic to AdGuard leaves Biznet from 203.142.82.0/24 and crosses Cogent, while traffic to Cloudflare and Google leaves from the /24 of the line's public NAT address. [T03, T18] Withdrawn in part in round 2 (EVIDENCE2.md, T36). What holds is that AdGuard's resolvers send ECS 203.142.82.0/24 for this line.
 12. ControlD refuses 853 on its anycast IPs from both Biznet and Mullvad, so ControlD's DoT result is unrelated to Biznet. [T09, T10, T11]
 13. Mullvad DNS 194.242.2.2 is unreachable from Biznet because of a routing loop between 202.169.59.77 and 202.169.59.78. [T01, T09, T12, T18]
 14. Biznet drops traffic to the real IPs of pornhub.com and bet365.com, in addition to the DNS block. [T12, T20]
