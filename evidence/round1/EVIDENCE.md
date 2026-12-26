@@ -424,7 +424,7 @@ Finding: for pornhub.com and bet365.com, Biznet also drops traffic to the real I
 
 ## Context (background only)
 
-- Community lists say Kominfo (now Komdigi) has required home and mobile ISPs to redirect port 53 since 2015, and the bebasid table lists Biznet Home as redirecting port 53 for international and local destinations: https://github.com/bebasid/KominFudge/blob/main/README.en.md
+- Community lists say Kominfo (now Komdigi) has required home and mobile ISPs to redirect port 53 since 2015, and the bebasid table lists Biznet Home as redirecting port 53 for international and local destinations: https://github.com/bebasid/KominFudge/blob/main/README.en.md (26 Dec 2026: the 2015 order is ministry letter 283/KOMINFO/AI.02.02/03/2015, see ../regulation/README.md)
 - net4people issue #319 (opened 30 Dec 2023) reports DoH/DoT blocking by some Indonesian ISPs: Netciti port-blocking 443/853 to Cloudflare, Google, Quad9 and AdGuard; Mora blackholing 8.8.8.8/8.8.4.4 by BGP; Lintasarta blocking AdGuard and others and redirecting port 53 at IP transit. Biznet is not mentioned: https://github.com/net4people/bbs/issues/319
 - Komdigi's blocklist checker is trustpositif.komdigi.go.id, and some ISP resolvers mark blocks with Extended DNS Error 15: https://github.com/H0llyW00dzZ/nawala-checker
 - In November 2025 Komdigi threatened to block Cloudflare over PSE registration. I found no report that the block was carried out: https://medium.com/@nadasophiaa/indonesia-wants-to-block-cloudflare-heres-why-that-s-a-problem-for-all-of-us-27ce03128023

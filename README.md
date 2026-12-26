@@ -88,6 +88,7 @@ evidence/round3/      tests T38 to T50, 18 Dec 2026, 18:34 to 19:30 WITA, after 
   EVIDENCE3.md
   logs/               includes a snapshot of the weekend sampler log
   scripts/
+evidence/regulation/  the 2015 ministry letter that orders DNS redirection, with sources
 evidence/atlas/       public RIPE Atlas data, Jan 2014 to Dec 2026
   ATLAS.md
   classifications.csv one row per probe, sample date and measurement (20,578 rows)
@@ -135,9 +136,9 @@ Test numbers (T01 to T50) refer to `evidence/round1/EVIDENCE.md`, `evidence/roun
 - That Biznet source-NATs traffic to AdGuard. Round 1 claimed it, and round 2 withdrew it. AdGuard sends ECS 203.142.82.0/24 for my line, but the reported address changes per query and once named a Biznet mail host. [T03, T36]
 - Whether one subscriber's CD query can hand bogus data to another. The timing effect in T43 was seen from one line only.
 - Query logging or replay. Unique names drew no second query within about an hour of sending (round 2) or within 18 minutes (round 3, still being polled). Passive collection, or a replay that never reaches the authoritative server, would not show up. [T30]
-- That interception is network-wide. Atlas covers 7 Biznet probes after the switch in four cities, which is consistent with a network-wide policy and does not prove one. Monthly samples are one hour each. [ATLAS.md]
+- That interception is network-wide, from the measurements alone. Atlas covers 7 Biznet probes after the switch in four cities, which is consistent with a network-wide policy and does not prove one. Monthly samples are one hour each. [ATLAS.md] Biznet said on 24 December 2026 that the policy applies to all its customers. Its full reply is in the [write-up](https://snehankekre.com/posts/biznet-dns-interception#right-of-reply).
 - What `noc-dev`, `dns-redirect-2` and `dns-btv-redirect` mean, and how many machines sit behind them.
-- Which regulation, if any, requires this. Community sources say Kominfo (now Komdigi) has required ISPs to redirect port 53 since 2015. I found no regulation text. [round 1, Context]
+- Whether a rule in force today requires this. A 2015 letter from the communications minister told network operators to redirect all customer DNS traffic by 31 May 2015. I found no later order that repeats or withdraws it, and Biznet did not cite it in its reply of 24 December 2026. [evidence/regulation]
 - Not tested: IPv6 (my line has none), source ports below 1024, HTTP/3 requests beyond the handshake, and rate limits above 50 queries in 2 ms.
 
 ## Reproduce the RIPE Atlas receipts
